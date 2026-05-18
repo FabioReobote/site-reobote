@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
+import logoReobote from "./assets/logos/logo_horizontal_original.png";
 import {
   ArrowRight,
   BarChart3,
@@ -10,7 +11,8 @@ import {
   Layers3,
   LineChart,
   Lock,
-  Network,
+  Mail,
+  MessageCircle,
   PlugZap,
   Server,
   ShieldCheck,
@@ -18,6 +20,12 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
+
+const WHATSAPP_NUMBER = "5511941166964";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Olá, quero falar com a Reobote sobre integração, dashboard ou tecnologia para operação."
+)}`;
+const EMAIL = "comercial@reobote.dev.br";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -125,15 +133,29 @@ const metrics = [
   { label: "Cobertura estoque", value: "74 dias", delta: "saudável" },
 ];
 
-function Button({ children, variant = "primary", className = "" }) {
+function Button({ children, variant = "primary", className = "", href, type = "button", onClick }) {
   const base =
-    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-cyan-300/40";
+    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-violet-300/40";
   const styles =
     variant === "primary"
-      ? "bg-cyan-300 text-slate-950 hover:bg-cyan-200"
+      ? "bg-violet-400 text-slate-950 hover:bg-violet-300 shadow-lg shadow-violet-500/20"
       : "border border-white/15 bg-white/[0.03] text-white hover:bg-white/10";
 
-  return <button className={`${base} ${styles} ${className}`}>{children}</button>;
+  const classes = `${base} ${styles} ${className}`;
+
+  if (href) {
+    return (
+      <a className={classes} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}>
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <button type={type} onClick={onClick} className={classes}>
+      {children}
+    </button>
+  );
 }
 
 function Card({ children, className = "" }) {
@@ -143,19 +165,111 @@ function Card({ children, className = "" }) {
 function Glow() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute left-1/2 top-[-120px] h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[120px]" />
+      <div className="absolute left-1/2 top-[-120px] h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-violet-500/25 blur-[120px]" />
       <div className="absolute right-[-180px] top-[380px] h-[360px] w-[520px] rounded-full bg-blue-700/20 blur-[130px]" />
-      <div className="absolute bottom-[600px] left-[-220px] h-[420px] w-[520px] rounded-full bg-slate-400/10 blur-[150px]" />
+      <div className="absolute bottom-[600px] left-[-220px] h-[420px] w-[520px] rounded-full bg-violet-400/10 blur-[150px]" />
     </div>
   );
 }
 
 function SectionLabel({ children }) {
   return (
-    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-medium uppercase tracking-[0.22em] text-cyan-200/80">
-      <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-medium uppercase tracking-[0.22em] text-violet-200/90">
+      <span className="h-1.5 w-1.5 rounded-full bg-violet-300" />
       {children}
     </div>
+  );
+}
+
+function ContactForm() {
+  const [form, setForm] = useState({
+    nome: "",
+    empresa: "",
+    email: "",
+    mensagem: "",
+  });
+
+  function updateField(event) {
+    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const subject = "Contato pelo site da Reobote";
+    const body = [
+      `Nome: ${form.nome}`,
+      `Empresa: ${form.empresa || "Não informado"}`,
+      `E-mail: ${form.email}`,
+      "",
+      "Mensagem:",
+      form.mensagem,
+    ].join("\n");
+
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="rounded-[2rem] border border-white/10 bg-slate-950/70 p-6 shadow-2xl shadow-violet-950/20 backdrop-blur">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-slate-400">Nome</label>
+          <input
+            required
+            name="nome"
+            value={form.nome}
+            onChange={updateField}
+            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-300/50"
+            placeholder="Seu nome"
+          />
+        </div>
+        <div>
+          <label className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-slate-400">Empresa</label>
+          <input
+            name="empresa"
+            value={form.empresa}
+            onChange={updateField}
+            className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-300/50"
+            placeholder="Nome da empresa"
+          />
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <label className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-slate-400">E-mail</label>
+        <input
+          required
+          type="email"
+          name="email"
+          value={form.email}
+          onChange={updateField}
+          className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-300/50"
+          placeholder="voce@empresa.com.br"
+        />
+      </div>
+
+      <div className="mt-4">
+        <label className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-slate-400">Mensagem</label>
+        <textarea
+          required
+          name="mensagem"
+          value={form.mensagem}
+          onChange={updateField}
+          rows={5}
+          className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-300/50"
+          placeholder="Conte rapidamente o que você precisa integrar, medir ou automatizar."
+        />
+      </div>
+
+      <Button type="submit" className="mt-5 w-full">
+        Enviar por e-mail
+        <Mail className="ml-2 h-4 w-4" />
+      </Button>
+
+      <p className="mt-4 text-center text-xs leading-6 text-slate-500">
+        Este formulário abre seu cliente de e-mail com a mensagem pronta para envio. Para envio automático no site, o próximo passo é conectar Formspree, Resend ou uma API própria.
+      </p>
+    </form>
   );
 }
 
@@ -166,27 +280,24 @@ export default function App() {
         <Glow />
 
         <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-cyan-300/20 bg-white/[0.04] shadow-2xl shadow-cyan-500/10">
-              <Network className="h-5 w-5 text-cyan-200" />
-            </div>
-            <div>
-              <div className="text-lg font-semibold tracking-tight">Reobote</div>
-              <div className="text-xs text-slate-400">Integração · Dados · Operação</div>
-            </div>
-          </div>
+          <a href="#topo" className="flex items-center" aria-label="Reobote">
+            <img src={logoReobote} alt="Reobote" className="h-25 w-auto object-contain brightness-0 invert" />
+          </a>
 
           <nav className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
             <a href="#solucoes" className="transition hover:text-white">Soluções</a>
             <a href="#dashboards" className="transition hover:text-white">Dashboards</a>
             <a href="#tecnologia" className="transition hover:text-white">Tecnologia</a>
             <a href="#clientes" className="transition hover:text-white">Clientes</a>
+            <a href="#contato" className="transition hover:text-white">Contato</a>
           </nav>
 
-          <Button className="hidden sm:inline-flex">Agendar diagnóstico</Button>
+          <Button href={WHATSAPP_URL} className="hidden sm:inline-flex">
+            Agendar diagnóstico
+          </Button>
         </header>
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:pb-32 lg:pt-24">
+        <section id="topo" className="relative z-10 mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:pb-32 lg:pt-24">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.div variants={fadeUp}>
               <SectionLabel>ERP Millennium · Shopify · BI Operacional</SectionLabel>
@@ -201,11 +312,14 @@ export default function App() {
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Button>
-                Falar com especialista
-                <ArrowRight className="ml-2 h-4 w-4" />
+              <Button href={WHATSAPP_URL}>
+                Falar no WhatsApp
+                <MessageCircle className="ml-2 h-4 w-4" />
               </Button>
-              <Button variant="secondary">Conhecer soluções</Button>
+              <Button href={`mailto:${EMAIL}`} variant="secondary">
+                Enviar e-mail
+                <Mail className="ml-2 h-4 w-4" />
+              </Button>
             </motion.div>
 
             <motion.div variants={fadeUp} className="mt-12 grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-4">
@@ -213,15 +327,15 @@ export default function App() {
                 <div key={metric.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur">
                   <div className="text-xl font-semibold tracking-tight">{metric.value}</div>
                   <div className="mt-1 text-xs text-slate-400">{metric.label}</div>
-                  <div className="mt-3 text-xs text-cyan-200">{metric.delta}</div>
+                  <div className="mt-3 text-xs text-violet-200">{metric.delta}</div>
                 </div>
               ))}
             </motion.div>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 30, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative">
-            <div className="absolute inset-0 rounded-[2rem] bg-cyan-400/10 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 shadow-2xl shadow-cyan-950/40 backdrop-blur-xl">
+            <div className="absolute inset-0 rounded-[2rem] bg-violet-400/10 blur-3xl" />
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 shadow-2xl shadow-violet-950/40 backdrop-blur-xl">
               <div className="border-b border-white/10 px-6 py-5">
                 <div className="flex items-center justify-between">
                   <div>
@@ -235,12 +349,12 @@ export default function App() {
               <div className="grid gap-4 p-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-                    <Gauge className="h-5 w-5 text-cyan-200" />
+                    <Gauge className="h-5 w-5 text-violet-200" />
                     <div className="mt-6 text-3xl font-semibold tracking-tight">99,8%</div>
                     <div className="mt-1 text-sm text-slate-400">Pedidos processados</div>
                   </div>
                   <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-                    <LineChart className="h-5 w-5 text-cyan-200" />
+                    <LineChart className="h-5 w-5 text-violet-200" />
                     <div className="mt-6 text-3xl font-semibold tracking-tight">+23%</div>
                     <div className="mt-1 text-sm text-slate-400">Crescimento mensal</div>
                   </div>
@@ -252,14 +366,14 @@ export default function App() {
                       <div className="text-sm font-medium">Performance por hora</div>
                       <div className="text-xs text-slate-400">Filial NIGT · Hoje</div>
                     </div>
-                    <BarChart3 className="h-5 w-5 text-cyan-200" />
+                    <BarChart3 className="h-5 w-5 text-violet-200" />
                   </div>
                   <div className="space-y-3">
                     {[72, 46, 88, 62, 95, 54].map((width, index) => (
                       <div key={index} className="flex items-center gap-3">
                         <span className="w-9 text-xs text-slate-400">{String(index + 10).padStart(2, "0")}h</span>
                         <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
-                          <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-blue-400" style={{ width: `${width}%` }} />
+                          <div className="h-full rounded-full bg-gradient-to-r from-violet-300 to-blue-400" style={{ width: `${width}%` }} />
                         </div>
                       </div>
                     ))}
@@ -294,8 +408,8 @@ export default function App() {
               {expertise.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <Card key={item.title} className="p-6 transition hover:border-cyan-300/30 hover:bg-white/[0.05]">
-                    <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-300/10 text-cyan-200">
+                  <Card key={item.title} className="p-6 transition hover:border-violet-300/30 hover:bg-white/[0.05]">
+                    <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-300/10 text-violet-200">
                       <Icon className="h-6 w-6" />
                     </div>
                     <h3 className="text-xl font-semibold text-white">{item.title}</h3>
@@ -318,16 +432,16 @@ export default function App() {
 
           <div className="grid gap-5 lg:grid-cols-2">
             {services.map((service) => (
-              <Card key={service.title} className="p-7 transition hover:border-cyan-300/30">
+              <Card key={service.title} className="p-7 transition hover:border-violet-300/30">
                 <div className="mb-6 flex items-center justify-between">
                   <h3 className="text-2xl font-semibold text-white">{service.title}</h3>
-                  <ArrowRight className="h-5 w-5 text-cyan-200" />
+                  <ArrowRight className="h-5 w-5 text-violet-200" />
                 </div>
                 <p className="leading-7 text-slate-300">{service.description}</p>
                 <div className="mt-7 grid gap-3 sm:grid-cols-2">
                   {service.points.map((point) => (
                     <div key={point} className="flex items-center gap-3 text-sm text-slate-300">
-                      <ShieldCheck className="h-4 w-4 text-cyan-200" />
+                      <ShieldCheck className="h-4 w-4 text-violet-200" />
                       {point}
                     </div>
                   ))}
@@ -375,7 +489,7 @@ export default function App() {
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[[Boxes, "Estoque e cobertura"], [LineChart, "Vendas por hora"], [Gauge, "Metas e performance"], [Database, "CRM e clientes"]].map(([Icon, label]) => (
                   <div key={label} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-slate-300">
-                    <Icon className="h-5 w-5 text-cyan-200" />
+                    <Icon className="h-5 w-5 text-violet-200" />
                     {label}
                   </div>
                 ))}
@@ -390,17 +504,17 @@ export default function App() {
                       <div className="font-medium">Curva ABC</div>
                       <div className="text-sm text-slate-400">Distribuição por relevância de venda</div>
                     </div>
-                    <Layers3 className="h-5 w-5 text-cyan-200" />
+                    <Layers3 className="h-5 w-5 text-violet-200" />
                   </div>
                   <div className="space-y-4">
                     {[["A", "71%", "71%"], ["B", "21%", "21%"], ["C", "8%", "8%"]].map(([label, value, width]) => (
                       <div key={label}>
                         <div className="mb-2 flex justify-between text-sm">
                           <span className="text-slate-300">Curva {label}</span>
-                          <span className="text-cyan-200">{value}</span>
+                          <span className="text-violet-200">{value}</span>
                         </div>
                         <div className="h-2 rounded-full bg-white/10">
-                          <div className="h-2 rounded-full bg-cyan-300" style={{ width }} />
+                          <div className="h-2 rounded-full bg-violet-300" style={{ width }} />
                         </div>
                       </div>
                     ))}
@@ -416,7 +530,7 @@ export default function App() {
                   <div className="rounded-3xl bg-slate-950/80 p-6">
                     <div className="text-sm text-slate-400">Clientes inativos</div>
                     <div className="mt-3 text-3xl font-semibold">392</div>
-                    <div className="mt-3 text-xs text-cyan-200">Alto valor sem compra há 90 dias</div>
+                    <div className="mt-3 text-xs text-violet-200">Alto valor sem compra há 90 dias</div>
                   </div>
                 </div>
               </div>
@@ -437,7 +551,7 @@ export default function App() {
             </div>
 
             <div className="relative rounded-[2rem] border border-white/10 bg-slate-950/70 p-6">
-              <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-cyan-300/10 via-transparent to-blue-500/10" />
+              <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-violet-300/10 via-transparent to-blue-500/10" />
               <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {stack.map((item) => (
                   <div key={item} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center text-sm text-slate-200">
@@ -448,7 +562,7 @@ export default function App() {
               <div className="relative mt-6 grid gap-4 md:grid-cols-3">
                 {[[Server, "Infraestrutura"], [Lock, "Segurança"], [Cpu, "Processamento"]].map(([Icon, label]) => (
                   <div key={label} className="rounded-3xl border border-white/10 bg-black/20 p-5">
-                    <Icon className="h-5 w-5 text-cyan-200" />
+                    <Icon className="h-5 w-5 text-violet-200" />
                     <div className="mt-4 font-medium">{label}</div>
                     <div className="mt-2 text-sm text-slate-400">Base para escala, controle e continuidade operacional.</div>
                   </div>
@@ -469,7 +583,7 @@ export default function App() {
 
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {clients.map((client) => (
-              <div key={client} className="flex h-28 items-center justify-center rounded-3xl border border-white/10 bg-white/[0.03] px-4 text-center text-sm font-medium text-slate-300 transition hover:border-cyan-300/30 hover:text-white">
+              <div key={client} className="flex h-28 items-center justify-center rounded-3xl border border-white/10 bg-white/[0.03] px-4 text-center text-sm font-medium text-slate-300 transition hover:border-violet-300/30 hover:text-white">
                 {client}
               </div>
             ))}
@@ -477,19 +591,58 @@ export default function App() {
         </div>
       </section>
 
-      <section className="px-6 pb-10 lg:px-8">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-cyan-300/15 via-slate-950 to-blue-700/20 p-8 md:p-12 lg:p-16">
+      <section id="contato" className="border-t border-white/10 bg-white/[0.02] py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:items-start">
+          <div>
+            <SectionLabel>Contato</SectionLabel>
+            <h2 className="text-4xl font-semibold tracking-[-0.04em] md:text-5xl">Vamos diagnosticar onde sua operação está perdendo escala.</h2>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+              Fale com a Reobote para discutir integração Millennium, Shopify, dashboards, automações ou arquitetura operacional.
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-violet-300/30 hover:bg-white/[0.05]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-300/10 text-violet-200">
+                  <MessageCircle className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="font-medium text-white">WhatsApp</div>
+                  <div className="text-sm text-slate-400">11 94116-6964</div>
+                </div>
+              </a>
+
+              <a href={`mailto:${EMAIL}`} className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-violet-300/30 hover:bg-white/[0.05]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-300/10 text-violet-200">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="font-medium text-white">E-mail</div>
+                  <div className="text-sm text-slate-400">{EMAIL}</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <ContactForm />
+        </div>
+      </section>
+
+      <section className="px-6 py-14 lg:px-8">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-violet-400/15 via-slate-950 to-blue-700/20 p-8 md:p-12 lg:p-16">
           <div className="max-w-3xl">
             <h2 className="text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Tecnologia sem operação é só custo.</h2>
             <p className="mt-6 text-lg leading-8 text-slate-300">
               A Reobote conecta sistemas, dados e processos para escalar o varejo com inteligência, governança e eficiência operacional.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Button>
+              <Button href={WHATSAPP_URL}>
                 Agendar diagnóstico
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              <Button variant="secondary">Ver soluções</Button>
+              <Button href={`mailto:${EMAIL}`} variant="secondary">
+                Enviar e-mail
+                <Mail className="ml-2 h-4 w-4" />
+              </Button>
             </div>
           </div>
         </div>
@@ -497,11 +650,15 @@ export default function App() {
 
       <footer className="border-t border-white/10 px-6 py-10 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 text-sm text-slate-400 md:flex-row md:items-center">
-          <div>© {new Date().getFullYear()} Reobote. Integração, dados e operação.</div>
-          <div className="flex gap-6">
+          <div className="flex items-center gap-3">
+            <img src={logoReobote} alt="Reobote" className="h-8 w-auto object-contain brightness-0 invert opacity-80" />
+            <span>© {new Date().getFullYear()} Reobote. Integração, dados e operação.</span>
+          </div>
+          <div className="flex flex-wrap gap-6">
             <a href="#solucoes" className="hover:text-white">Soluções</a>
             <a href="#dashboards" className="hover:text-white">Dashboards</a>
             <a href="#tecnologia" className="hover:text-white">Tecnologia</a>
+            <a href="#contato" className="hover:text-white">Contato</a>
           </div>
         </div>
       </footer>
