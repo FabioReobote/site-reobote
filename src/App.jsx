@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import logoReobote from "./assets/logos/logo_horizontal_original.png";
+import dashboardHero from "./assets/images/mock_dashboard_suite.webp";
+import salesMock from "./assets/images/mock_sales_intelligence.webp";
+import stockMock from "./assets/images/mock_stock_coverage.webp";
+import kpiMock from "./assets/images/mock_executive_kpis.webp";
+import performanceMock from "./assets/images/mock_commercial_performance.webp";
 import {
   ArrowRight,
   BarChart3,
@@ -281,7 +286,7 @@ export default function App() {
 
         <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
           <a href="#topo" className="flex items-center" aria-label="Reobote">
-            <img src={logoReobote} alt="Reobote" className="h-25 w-auto object-contain brightness-0 invert" />
+            <img src={logoReobote} alt="Reobote" className="h-11 w-auto object-contain brightness-0 invert md:h-12" />
           </a>
 
           <nav className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
@@ -333,60 +338,22 @@ export default function App() {
             </motion.div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 30, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative">
-            <div className="absolute inset-0 rounded-[2rem] bg-violet-400/10 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 shadow-2xl shadow-violet-950/40 backdrop-blur-xl">
-              <div className="border-b border-white/10 px-6 py-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="text-sm font-medium text-white">Dashboard Operacional</div>
-                    <div className="text-xs text-slate-400">Vendas · Margem · Estoque · Logística</div>
-                  </div>
-                  <div className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs text-emerald-200">Online</div>
-                </div>
-              </div>
-
-              <div className="grid gap-4 p-6">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-                    <Gauge className="h-5 w-5 text-violet-200" />
-                    <div className="mt-6 text-3xl font-semibold tracking-tight">99,8%</div>
-                    <div className="mt-1 text-sm text-slate-400">Pedidos processados</div>
-                  </div>
-                  <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-                    <LineChart className="h-5 w-5 text-violet-200" />
-                    <div className="mt-6 text-3xl font-semibold tracking-tight">+23%</div>
-                    <div className="mt-1 text-sm text-slate-400">Crescimento mensal</div>
-                  </div>
-                </div>
-
-                <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-                  <div className="mb-5 flex items-center justify-between">
-                    <div>
-                      <div className="text-sm font-medium">Performance por hora</div>
-                      <div className="text-xs text-slate-400">Filial NIGT · Hoje</div>
-                    </div>
-                    <BarChart3 className="h-5 w-5 text-violet-200" />
-                  </div>
-                  <div className="space-y-3">
-                    {[72, 46, 88, 62, 95, 54].map((width, index) => (
-                      <div key={index} className="flex items-center gap-3">
-                        <span className="w-9 text-xs text-slate-400">{String(index + 10).padStart(2, "0")}h</span>
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
-                          <div className="h-full rounded-full bg-gradient-to-r from-violet-300 to-blue-400" style={{ width: `${width}%` }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-4">
-                  {[["Curva A", "71%"], ["CMV", "38%"], ["SLA", "96%"]].map(([label, value]) => (
-                    <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center">
-                      <div className="text-lg font-semibold">{value}</div>
-                      <div className="mt-1 text-xs text-slate-400">{label}</div>
-                    </div>
-                  ))}
+          <motion.div
+            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="relative"
+          >
+            <div className="absolute inset-0 rounded-[2rem] bg-violet-400/20 blur-3xl" />
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 p-3 shadow-2xl shadow-violet-950/40 backdrop-blur-xl">
+              <img
+                src={dashboardHero}
+                alt="Dashboard Reobote com dados demonstrativos de vendas, estoque, KPIs e performance comercial"
+                className="h-full w-full rounded-[1.5rem] object-cover"
+              />
+              <div className="pointer-events-none absolute inset-x-3 bottom-3 rounded-b-[1.5rem] bg-gradient-to-t from-slate-950/80 to-transparent p-6">
+                <div className="inline-flex rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-medium text-violet-100 backdrop-blur">
+                  Dados demonstrativos · Interface real
                 </div>
               </div>
             </div>
@@ -480,9 +447,11 @@ export default function App() {
       <section id="dashboards" className="py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionLabel>Dashboard Reobote</SectionLabel>
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
-              <h2 className="text-4xl font-semibold tracking-[-0.04em] md:text-5xl">Dados operacionais em tempo real, sem depender de planilhas soltas.</h2>
+              <h2 className="text-4xl font-semibold tracking-[-0.04em] md:text-5xl">
+                Dados operacionais em tempo real, sem depender de planilhas soltas.
+              </h2>
               <p className="mt-6 text-lg leading-8 text-slate-300">
                 O Dashboard Reobote transforma dados do Millennium em indicadores executivos e operacionais: venda líquida, margem, CMV, estoque, curva ABC, ranking de produtos, clientes, vendedores, filiais e logística.
               </p>
@@ -496,45 +465,29 @@ export default function App() {
               </div>
             </div>
 
-            <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-5">
-              <div className="grid gap-4">
-                <div className="rounded-3xl bg-slate-950/80 p-6">
-                  <div className="mb-5 flex items-center justify-between">
-                    <div>
-                      <div className="font-medium">Curva ABC</div>
-                      <div className="text-sm text-slate-400">Distribuição por relevância de venda</div>
-                    </div>
-                    <Layers3 className="h-5 w-5 text-violet-200" />
-                  </div>
-                  <div className="space-y-4">
-                    {[["A", "71%", "71%"], ["B", "21%", "21%"], ["C", "8%", "8%"]].map(([label, value, width]) => (
-                      <div key={label}>
-                        <div className="mb-2 flex justify-between text-sm">
-                          <span className="text-slate-300">Curva {label}</span>
-                          <span className="text-violet-200">{value}</span>
-                        </div>
-                        <div className="h-2 rounded-full bg-white/10">
-                          <div className="h-2 rounded-full bg-violet-300" style={{ width }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-3 shadow-2xl shadow-violet-950/20">
+              <img
+                src={salesMock}
+                alt="Dashboard de inteligência de vendas por hora"
+                className="w-full rounded-[1.5rem] object-cover"
+              />
+            </div>
+          </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-3xl bg-slate-950/80 p-6">
-                    <div className="text-sm text-slate-400">Produtos críticos</div>
-                    <div className="mt-3 text-3xl font-semibold">148</div>
-                    <div className="mt-3 text-xs text-amber-200">Venda alta + estoque baixo</div>
-                  </div>
-                  <div className="rounded-3xl bg-slate-950/80 p-6">
-                    <div className="text-sm text-slate-400">Clientes inativos</div>
-                    <div className="mt-3 text-3xl font-semibold">392</div>
-                    <div className="mt-3 text-xs text-violet-200">Alto valor sem compra há 90 dias</div>
-                  </div>
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            {[
+              { image: kpiMock, title: "KPIs Executivos", text: "Venda líquida, CMV, ticket, devoluções, margem e indicadores consolidados." },
+              { image: stockMock, title: "Operação & Estoque", text: "Cobertura, ruptura, giro, excesso e priorização de abastecimento." },
+              { image: performanceMock, title: "Performance Comercial", text: "Metas, realizado, projeções e evolução por unidade operacional." },
+            ].map((item) => (
+              <div key={item.title} className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-3 transition hover:border-violet-300/30">
+                <img src={item.image} alt={item.title} className="aspect-[16/10] w-full rounded-[1.4rem] object-cover" />
+                <div className="p-4">
+                  <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">{item.text}</p>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
