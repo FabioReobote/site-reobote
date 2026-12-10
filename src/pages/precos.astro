@@ -1,0 +1,191 @@
+---
+import Base from "../layouts/Base.astro";
+import Introducao from "../components/Introducao.astro";
+import CartoesPlanos from "../components/CartoesPlanos.astro";
+import ChamadaFinal from "../components/ChamadaFinal.astro";
+import Check from "../components/Check.astro";
+import Faq from "../components/Faq.astro";
+import { CADASTRO_ABERTO, AVISO_ABERTURA, EMPRESA } from "../config";
+import { softwareApplication, faqPage } from "../data/jsonld";
+
+type Celula = boolean | string;
+const tabela: { grupo: string; linhas: [string, Celula, Celula, Celula][] }[] = [
+  {
+    grupo: "Preço",
+    linhas: [
+      ["Mensalidade", "R$ 119", "R$ 179", "R$ 399"],
+      ["Cliente fundador (12 primeiros meses)", "R$ 83", "R$ 125", "R$ 279"],
+    ],
+  },
+  {
+    grupo: "Limites",
+    linhas: [
+      ["Usuários", "até 3", "até 10", "até 30"],
+      ["Notas fiscais por mês (NF-e + NFC-e)", "não emite", "500", "1.500"],
+      ["Assistente e automações de IA (limite diário de uso)", "incluído", "incluído", "incluído, em dobro"],
+      ["Várias empresas na mesma conta", false, false, true],
+      ["Pedidos de venda", "sem limite", "sem limite", "sem limite"],
+    ],
+  },
+  {
+    grupo: "Funcionalidades",
+    linhas: [
+      ["Catálogo de produtos e estoque", true, true, true],
+      ["Importar e exportar produtos por planilha", true, true, true],
+      ["Bling e Tiny (produtos, preços e estoque)", true, true, true],
+      ["Mercado Livre e Nuvemshop", true, true, true],
+      ["Entrada de nota de compra pelo XML", false, true, true],
+      ["Clientes e pedidos de venda", false, true, true],
+      ["NF-e e NFC-e (somente Simples Nacional)", false, true, true],
+      ["Frente de caixa (PDV) no navegador", false, true, true],
+    ],
+  },
+  {
+    grupo: "Atendimento",
+    linhas: [
+      ["Meta de primeira resposta do suporte", "1 dia útil", "1 dia útil", "4 horas úteis"],
+      ["Incidente crítico (sistema fora do ar, nota que não sai, PDV parado)", "2 horas úteis", "2 horas úteis", "2 horas úteis"],
+      ["Sessão de boas-vindas de 30 min", "só fundadores", "só fundadores", true],
+      ["Implantação self-service (passo a passo, artigos e vídeos)", "grátis", "grátis", "grátis"],
+      ["Implantação assistida (opcional)", "R$ 690", "R$ 690", "R$ 990"],
+    ],
+  },
+];
+
+const regras = [
+  {
+    titulo: "Teste grátis de 14 dias",
+    itens: [
+      "Não pede cartão e não vira cobrança sozinho.",
+      "Libera os módulos do plano escolhido, com os limites da tabela.",
+      "Ao fim do teste sem assinar, a conta fica só para consulta. Nada é apagado no fim do teste.",
+      "A conta fica em somente consulta por 90 dias. Antes de qualquer exclusão, avisamos por e-mail com pelo menos 15 dias de antecedência (veja os Termos de Uso).",
+    ],
+  },
+  {
+    titulo: "Pagamento e renovação",
+    itens: [
+      "Preços em reais, por mês. Por enquanto, só existe o plano mensal.",
+      "A assinatura renova automaticamente todo mês, pelo mesmo plano, até você cancelar.",
+      "Pagamento processado pelo Mercado Pago.",
+      "Reajuste no máximo uma vez a cada 12 meses, com aviso de 30 dias. Quem não concordar cancela sem multa.",
+      "Para assinar, conferimos o CNPJ da empresa pelo certificado A1 ou por aprovação manual em até 1 dia útil.",
+    ],
+  },
+  {
+    titulo: "Cancelamento e desistência",
+    itens: [
+      "Você cancela pela tela “Meu plano”, sem multa e sem fidelidade.",
+      "O acesso completo continua até o fim do mês já pago.",
+      "Na primeira contratação paga, você pode desistir em até 7 dias e recebe o valor integral de volta.",
+      "Depois dos 7 dias, não há reembolso do mês já iniciado.",
+    ],
+  },
+  {
+    titulo: "Notas fiscais e limites",
+    itens: [
+      "NF-e e NFC-e somente para empresas do Simples Nacional, com certificado digital A1.",
+      "Avisamos quando você chega a 80% e a 100% do limite de notas do mês.",
+      "A NFC-e do caixa não é bloqueada no meio do mês por causa do limite.",
+      "No lançamento, notas acima do limite do plano não são cobradas. Se isso mudar, avisaremos antes.",
+      "A Reobote configura o que o seu contador informar. A tributação e o NCM são responsabilidade dele.",
+    ],
+  },
+];
+
+const faq = [
+  { p: "Posso trocar de plano depois?", r: "Sim. Subir de plano vale na hora, com cobrança proporcional. Descer de plano vale no mês seguinte. Se os seus dados passarem do limite do plano novo, nada é apagado; só novas inclusões acima do limite ficam bloqueadas." },
+  { p: "Tem plano anual?", r: "Ainda não. No lançamento, só o plano mensal." },
+  { p: "O que é a implantação assistida?", r: "São duas sessões de 1 hora por vídeo, com preparo: conexão do Bling ou do Tiny, importação de produtos e clientes, cadastro do certificado A1 e a primeira nota em homologação junto com você. Não inclui decidir a tributação nem o NCM dos produtos. Temos 4 vagas por mês. Custa R$ 690 (Conecta e Loja) ou R$ 990 (Completo ou várias empresas)." },
+  { p: "Quem usa Millennium pode contratar?", r: 'A integração com o Millennium é um serviço à parte, sob orçamento. Veja a página de <a href="/consultoria">consultoria</a>.' },
+  { p: "A IA tem custo extra?", r: "Não. O assistente e as automações de IA estão incluídos em todos os planos, com um limite diário de uso. Quando o limite do dia acaba, as regras automáticas continuam e os textos feitos pela IA voltam no dia seguinte." },
+];
+---
+<Base
+  titulo="Preços e planos"
+  descricao="Conecta R$ 119, Loja R$ 179 e Completo R$ 399 por mês. Teste de 14 dias sem cartão, cancelamento pela tela sem multa e 7 dias de desistência. NF-e e NFC-e somente para o Simples Nacional."
+  jsonLd={[softwareApplication, faqPage(faq)]}
+>
+  <Introducao
+    trilha={[{ href: "", rotulo: "Preços" }]}
+    titulo="Preços simples, por mês, sem fidelidade."
+    texto="Três planos. Todos com assistente de IA incluído e teste de 14 dias sem cartão."
+  >
+    {!CADASTRO_ABERTO && (
+      <p class="mt-5 inline-flex rounded-lg border border-violet-200 bg-white px-4 py-2 text-sm font-semibold text-marca">{AVISO_ABERTURA} Entre na lista de espera e garanta a condição de fundador.</p>
+    )}
+  </Introducao>
+
+  <section class="container-site py-12 sm:py-16">
+    <CartoesPlanos />
+    <p class="mt-6 text-sm text-slate-600">
+      Preços em reais, cobrados por mês, com renovação automática. NF-e e NFC-e somente para empresas do Simples Nacional.
+      A condição de fundador vale para as 30 primeiras empresas pagantes. <a href="/clientes-fundadores" class="link">Ver regras</a>.
+    </p>
+  </section>
+
+  <section class="border-y border-borda bg-fundo">
+    <div class="container-site py-12 sm:py-16">
+      <h2 class="titulo-secao">Compare os planos</h2>
+      <div class="mt-8 overflow-x-auto rounded-xl border border-borda bg-white">
+        <table class="w-full min-w-[40rem] text-left text-sm">
+          <caption class="sr-only">Comparação dos planos Conecta, Loja e Completo</caption>
+          <thead class="bg-white">
+            <tr class="border-b border-borda">
+              <th scope="col" class="p-4 font-semibold">Item</th>
+              <th scope="col" class="p-4 text-center font-semibold">Conecta</th>
+              <th scope="col" class="bg-marca-suave p-4 text-center font-semibold text-marca">Loja</th>
+              <th scope="col" class="p-4 text-center font-semibold">Completo</th>
+            </tr>
+          </thead>
+          {tabela.map((g) => (
+            <tbody>
+              <tr><th scope="colgroup" colspan="4" class="bg-fundo px-4 py-2 text-xs font-semibold tracking-wide text-slate-600 uppercase">{g.grupo}</th></tr>
+              {g.linhas.map(([rotulo, ...cels]) => (
+                <tr class="border-t border-borda">
+                  <th scope="row" class="p-4 font-normal text-slate-700">{rotulo}</th>
+                  {cels.map((c, i) => (
+                    <td class:list={["p-4 text-center", i === 1 && "bg-marca-suave/60"]}>
+                      {c === true ? <span class="inline-flex"><Check /><span class="sr-only">Sim</span></span> : c === false ? <span class="inline-flex"><Check tipo="nao" /><span class="sr-only">Não</span></span> : c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-slate-600">
+        Prazos de resposta do suporte são <strong>metas</strong>, não garantia contratual, e contam em horário útil: {EMPRESA.horario.toLowerCase()}.
+        <strong>Não há atendimento no fim de semana.</strong> Não oferecemos garantia de disponibilidade (SLA).
+      </p>
+    </div>
+  </section>
+
+  <section class="container-site py-12 sm:py-16">
+    <h2 class="titulo-secao">Tudo o que você precisa saber antes de assinar</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {regras.map((r) => (
+        <div class="cartao">
+          <h3 class="text-lg font-semibold">{r.titulo}</h3>
+          <ul class="mt-4 space-y-2.5 text-sm leading-6 text-slate-700">
+            {r.itens.map((i) => <li class="flex gap-2"><Check class="mt-0.5 h-4 w-4" /><span>{i}</span></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-slate-600">
+      As regras completas estão nos <a href="/termos" class="link">Termos de Uso</a> e na <a href="/privacidade" class="link">Política de Privacidade</a>.
+      O que ainda não existe no sistema não faz parte da contratação: <a href="/o-que-vem-ai" class="link">veja o que vem aí</a>.
+    </p>
+  </section>
+
+  <section class="border-t border-borda bg-fundo">
+    <div class="container-site py-12 sm:py-16">
+      <h2 class="titulo-secao">Perguntas sobre preço</h2>
+      <div class="mt-8 max-w-3xl"><Faq itens={faq} /></div>
+    </div>
+  </section>
+
+  <ChamadaFinal plano="loja" />
+</Base>
