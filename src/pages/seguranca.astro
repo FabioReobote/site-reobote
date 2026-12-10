@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import Introducao from "../components/Introducao.astro";
+import { EMAIL } from "../config";
+
+const medidas = [
+  ["Dados isolados por empresa", "Cada empresa só enxerga os próprios dados. Os usuários de uma empresa não têm acesso aos dados de outra."],
+  ["Conexão protegida (HTTPS)", "Os dados trafegam criptografados entre o seu navegador e o sistema."],
+  ["Verificação em duas etapas (2FA)", "Além da senha, o acesso pede um código de verificação."],
+  ["Senhas guardadas só como hash", "Não guardamos a sua senha em texto: guardamos apenas uma versão embaralhada que não pode ser revertida."],
+  ["Segredos cifrados", "Chaves de acesso das integrações (Bling, Tiny, Mercado Livre, Nuvemshop) e dados do certificado ficam cifrados."],
+  ["Certificado digital conferido", "O certificado A1 é validado na cadeia ICP-Brasil e precisa ser do mesmo CNPJ da empresa cadastrada."],
+  ["Limite de tentativas", "Tentativas repetidas de acesso são limitadas."],
+  ["Cópias de segurança", "O banco de dados tem cópias de segurança. Mesmo assim, guarde os XMLs das suas notas fiscais, que a lei exige manter por 5 anos."],
+  ["Acesso interno restrito", "Só acessamos a conta de um cliente para prestar suporte, com autorização do cliente."],
+];
+---
+<Base titulo="Segurança" descricao="Como a Reobote protege os dados: isolamento por empresa, HTTPS, verificação em duas etapas, senhas em hash, segredos cifrados e cópias de segurança.">
+  <Introducao trilha={[{ href: "", rotulo: "Segurança" }]} titulo="Como cuidamos dos seus dados" texto="Aqui está o que o sistema faz hoje para proteger os dados da sua empresa. Nenhum sistema é 100% imune, e por isso não prometemos isso." />
+
+  <section class="container-site py-12 sm:py-16">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {medidas.map(([t, d]) => <div class="cartao"><h2 class="font-semibold">{t}</h2><p class="mt-2 text-sm leading-6 text-slate-600">{d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="border-t border-borda bg-fundo">
+    <div class="container-site grid gap-8 py-12 sm:py-16 lg:grid-cols-2">
+      <div>
+        <h2 class="titulo-secao">Onde os dados ficam</h2>
+        <p class="mt-4 text-slate-700">O servidor principal fica em São Paulo. Alguns fornecedores, como a rede de proteção (Cloudflare) e os serviços de inteligência artificial, podem tratar dados fora do Brasil, como explicado na <a href="/privacidade" class="link">Política de Privacidade</a>.</p>
+      </div>
+      <div>
+        <h2 class="titulo-secao">Se algo acontecer</h2>
+        <p class="mt-4 text-slate-700">Em caso de incidente de segurança que possa causar risco ou dano relevante, comunicamos a ANPD e os titulares afetados, como manda a LGPD. Se você encontrar uma falha de segurança, escreva para <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <p class="mt-4 text-sm text-slate-600">Não temos certificações de segurança e não oferecemos garantia de disponibilidade (SLA). Os detalhes estão nos <a href="/termos" class="link">Termos de Uso</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

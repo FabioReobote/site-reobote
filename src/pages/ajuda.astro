@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+import Introducao from "../components/Introducao.astro";
+import Faq from "../components/Faq.astro";
+import { AVISO_ABERTURA, EMAIL, WHATSAPP_EXIBICAO, EMPRESA } from "../config";
+import { linkWhatsApp } from "../lib/cta";
+import { faqPage } from "../data/jsonld";
+
+const grupos = [
+  {
+    titulo: "Começando",
+    itens: [
+      { p: "Quando posso começar a usar?", r: `${AVISO_ABERTURA} Até lá, você pode entrar na lista de espera dos <a href="/clientes-fundadores">clientes fundadores</a> pelo WhatsApp ou por e-mail.` },
+      { p: "Preciso de cartão para testar?", r: "Não. O teste é grátis por 14 dias, sem cartão. Ao fim, a conta fica só para consulta até você assinar. Nada é apagado no fim do teste." },
+      { p: "Vocês fazem a implantação?", r: "Você mesmo configura, com um passo a passo dentro do sistema. Se preferir ajuda, existe a implantação assistida paga (R$ 690 no Conecta e no Loja, R$ 990 no Completo), com 4 vagas por mês. No plano Completo e para clientes fundadores, há uma sessão de boas-vindas de 30 minutos, grátis." },
+      { p: "Quantos usuários posso ter?", r: "Depende do plano: até 3 no Conecta, até 10 no Loja e até 30 no Completo." },
+    ],
+  },
+  {
+    titulo: "Bling e Tiny",
+    itens: [
+      { p: "Já uso Bling ou Tiny. Preciso abandonar?", r: "Não. Você pode conectar e usar a Reobote junto com o sistema atual. Produtos, preços e estoque vêm automaticamente." },
+      { p: "Vocês migram meus dados do Bling ou do Tiny?", r: "Produtos, preços e estoque, sim, pela conexão. Clientes, por planilha. O histórico de pedidos e as notas fiscais antigas não são migrados: guarde os XMLs no sistema antigo (a lei exige guardar por 5 anos)." },
+    ],
+  },
+  {
+    titulo: "Nota fiscal e PDV",
+    itens: [
+      { p: "Emite nota fiscal?", r: "Sim: NF-e e NFC-e somente para empresas do <strong>Simples Nacional</strong>, com certificado digital A1, nos planos Loja e Completo. Lucro Presumido e Lucro Real ainda não. A NFS-e (nota de serviço) ainda não está disponível: está em desenvolvimento, começando por São Paulo, e não faz parte da contratação até ser liberada." },
+      { p: "Vocês definem meus impostos?", r: "Não. Configuramos o que o seu contador informar. A tributação e o NCM são responsabilidade dele e da sua empresa, que é a emitente das notas." },
+      { p: "Tem PDV para loja física?", r: "Sim, no navegador, com NFC-e e fechamento cego do caixa. Ainda <strong>não funciona sem internet</strong> e ainda não tem integração com maquininha (TEF): o pagamento com cartão é registrado manualmente." },
+    ],
+  },
+  {
+    titulo: "O que tem e o que não tem",
+    itens: [
+      { p: "Tem financeiro (contas a pagar e receber, conciliação)?", r: "Ainda não. Não assine contando com ele." },
+      { p: "Quais marketplaces e lojas virtuais integra?", r: "Mercado Livre e Nuvemshop. Shopee, Amazon e Magalu ainda não." },
+      { p: "Tem aplicativo de celular?", r: "Ainda não. O sistema funciona no navegador do celular, mas a tela é pensada para o computador." },
+      { p: "O que a IA faz de verdade?", r: "Ela sugere a reposição de estoque, aponta produtos parados e sugere promoção que respeita sua margem, melhora títulos e descrições, rascunha respostas para o Mercado Livre, avisa sobre problemas (nota rejeitada, pedido parado, queda de vendas) e manda um resumo do negócio. Mudanças de preço e compras nunca são feitas sozinhas: você aprova." },
+      { p: "A IA tem limite?", r: "Sim, cada plano tem um limite diário de uso, sem custo extra. Quando ele acaba, as regras automáticas continuam e o texto feito pela IA volta no dia seguinte." },
+    ],
+  },
+  {
+    titulo: "Suporte",
+    itens: [
+      { p: "Como funciona o suporte?", r: `O atendimento humano é pelo sistema, por e-mail ou por WhatsApp, de segunda a sexta, das 9h às 18h (horário de Brasília), exceto feriados nacionais. A meta de primeira resposta é de até 1 dia útil (até 4 horas úteis no plano Completo). <strong>Não há atendimento no fim de semana.</strong>` },
+      { p: "E se a nota parar de sair ou o sistema cair?", r: "Isso é prioridade máxima em qualquer plano: a meta é responder em até 2 horas úteis. É uma meta de resposta, não um prazo de solução." },
+    ],
+  },
+  {
+    titulo: "Conta, cobrança e dados",
+    itens: [
+      { p: "Tem fidelidade ou multa para cancelar?", r: 'Não. Você cancela pelo próprio sistema, na tela "Meu plano". Na primeira contratação paga, você tem 7 dias para desistir e receber o valor integral de volta.' },
+      { p: "Se eu cancelar, perco meus dados?", r: 'Antes de cancelar, você pode exportar seus produtos por planilha; os demais dados, sob pedido ao suporte. Depois do cancelamento, a conta fica só para consulta por 90 dias. Antes de qualquer exclusão, avisamos por e-mail com pelo menos 15 dias de antecedência. As regras completas estão nos <a href="/termos">Termos de Uso</a>.' },
+      { p: "Meus dados estão seguros?", r: 'Cada empresa só enxerga os próprios dados, e as senhas e chaves das integrações ficam protegidas. O servidor principal fica em São Paulo. A Reobote só acessa sua conta para suporte, com sua autorização. Veja a página de <a href="/seguranca">segurança</a>.' },
+    ],
+  },
+];
+const todos = grupos.flatMap((g) => g.itens);
+---
+<Base titulo="Ajuda e perguntas frequentes" descricao="Perguntas frequentes sobre o Reobote: teste grátis, Bling e Tiny, nota fiscal no Simples Nacional, PDV, IA, suporte, cancelamento e dados." jsonLd={[faqPage(todos)]}>
+  <Introducao trilha={[{ href: "", rotulo: "Ajuda" }]} titulo="Ajuda e perguntas frequentes" texto="Respostas diretas, inclusive sobre o que o sistema ainda não faz." />
+
+  <section class="container-site grid gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_18rem]">
+    <div class="space-y-12">
+      {grupos.map((g) => (
+        <div>
+          <h2 class="titulo-secao">{g.titulo}</h2>
+          <div class="mt-6"><Faq itens={g.itens} /></div>
+        </div>
+      ))}
+    </div>
+    <aside class="cartao h-fit lg:sticky lg:top-24">
+      <h2 class="text-lg font-bold">Fale com a gente</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li>E-mail: <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        <li>WhatsApp: <a class="link" href={linkWhatsApp("Olá! Tenho uma dúvida sobre a Reobote.")} target="_blank" rel="noopener">{WHATSAPP_EXIBICAO}</a></li>
+        <li class="text-slate-600">{EMPRESA.horario}.</li>
+        <li class="font-medium">Não há atendimento no fim de semana.</li>
+      </ul>
+    </aside>
+  </section>
+</Base>

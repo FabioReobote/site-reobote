@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import Introducao from "../components/Introducao.astro";
+import ChamadaFinal from "../components/ChamadaFinal.astro";
+import Check from "../components/Check.astro";
+
+const colunas = [
+  {
+    titulo: "Já funciona",
+    nota: "Pronto no sistema. Abre para os primeiros clientes em janeiro de 2027.",
+    cor: "border-green-200 bg-ok-clara/50",
+    itens: [
+      "Cadastro de produtos e estoque",
+      "Importar e exportar produtos por planilha",
+      "Entrada de nota de compra pelo XML",
+      "Clientes e pedidos de venda",
+      "NF-e e NFC-e (somente Simples Nacional)",
+      "Frente de caixa (PDV) no navegador",
+      "Mercado Livre e Nuvemshop",
+      "Bling e Tiny (produtos, preços e estoque)",
+      "Assistente e automações de IA",
+    ],
+  },
+  {
+    titulo: "Próximos meses",
+    nota: "Em desenvolvimento, previsto para o 1º trimestre de 2027. Sem data exata.",
+    cor: "border-violet-200 bg-marca-suave",
+    itens: [
+      "Nota fiscal de serviço (NFS-e) para São Paulo e notas recorrentes mensais",
+      "Cadastro único de clientes, fornecedores, funcionários e transportadoras",
+      "Nova interface",
+      "Relatórios e CRM com as vendas feitas no próprio sistema",
+      "Primeiros passos guiados dentro do sistema",
+      "Exportar clientes e pedidos pelo próprio sistema",
+      "Opção de pagamento anual",
+    ],
+  },
+  {
+    titulo: "Estudando",
+    nota: "Ideias que estamos avaliando. Sem data e sem compromisso.",
+    cor: "border-borda bg-fundo",
+    itens: [
+      "Financeiro (contas a pagar e receber, conciliação)",
+      "Shopee, Amazon e Magalu",
+      "PDV sem internet e maquininha integrada",
+      "Lucro Presumido",
+      "Aplicativo de celular",
+      "Etiquetas e envios",
+    ],
+  },
+];
+---
+<Base titulo="O que vem aí" descricao="O que a Reobote já faz, o que está em desenvolvimento para os próximos meses e o que estamos estudando. Sem datas exatas e sem promessas.">
+  <Introducao trilha={[{ href: "", rotulo: "O que vem aí" }]} titulo="O que já funciona, o que vem nos próximos meses e o que estamos estudando." texto="Um item só sobe para “Já funciona” quando está pronto para uso. Nada daqui de baixo tem data exata." />
+
+  <section class="container-site py-12 sm:py-16">
+    <div class="grid gap-6 lg:grid-cols-3">
+      {colunas.map((c, i) => (
+        <section class:list={["rounded-xl border p-6", c.cor]} aria-labelledby={`col-${i}`}>
+          <h2 id={`col-${i}`} class="text-xl font-bold">{c.titulo}</h2>
+          <p class="mt-1 text-sm text-slate-600">{c.nota}</p>
+          <ul class="mt-5 space-y-2.5 text-slate-800">
+            {c.itens.map((it) => <li class="flex gap-2">{i === 0 ? <Check class="mt-0.5" /> : <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>}<span>{it}</span></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <p class="mt-8 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-slate-800">
+      <strong>Importante:</strong> o que está em “Próximos meses” e “Estudando” não faz parte da contratação e não muda o preço. Não assine contando com esses itens. Prazos podem mudar, inclusive porque algumas entregas dependem de aprovação de terceiros (prefeituras, Sefaz, marketplaces).
+    </p>
+  </section>
+
+  <ChamadaFinal />
+</Base>

@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import Introducao from "../components/Introducao.astro";
+import { EMAIL, WHATSAPP_EXIBICAO } from "../config";
+import { linkWhatsApp, linkEmail } from "../lib/cta";
+
+const msg = "Olá! Quero falar com a Reobote sobre um projeto sob medida (consultoria).";
+const especialidades = [
+  { titulo: "Integração ERP", texto: "Sincronização entre ERP, estoque, pedidos, clientes e faturamento." },
+  { titulo: "Shopify", texto: "Arquitetura, implantação e operação para marcas em crescimento." },
+  { titulo: "Dashboards gerenciais", texto: "Indicadores de vendas, margem, estoque, logística e desempenho comercial." },
+  { titulo: "Automação operacional", texto: "Padronização de processos e redução de retrabalho entre sistemas." },
+];
+const solucoes = [
+  { titulo: "Millennium + Shopify", texto: "Integração entre o ERP Millennium e a Shopify para pedidos, produtos, clientes, estoque e faturamento." },
+  { titulo: "BI e CRM para quem usa Millennium", texto: "Painéis de indicadores, tabela dinâmica e CRM de clientes conectados aos dados do Millennium, para transformar dados em decisão." },
+  { titulo: "Integração do Millennium com a Reobote", texto: "Serviço assistido: a conexão do Millennium é configurada pela nossa equipe, não pelo cliente." },
+  { titulo: "Consultoria operacional", texto: "Diagnóstico, estruturação e melhoria de fluxos para varejo, atacado, showroom e omnichannel." },
+  { titulo: "Soluções sob medida", texto: "Middlewares, APIs, sincronizadores, automações e painéis administrativos sob medida." },
+];
+---
+<Base titulo="Consultoria e projetos sob medida: Millennium, Shopify e BI" descricao="Projetos sob medida da Reobote: integração ERP Millennium e Shopify, BI e CRM para quem usa Millennium, automação operacional e soluções customizadas. Sob orçamento.">
+  <Introducao trilha={[{ href: "", rotulo: "Consultoria" }]} sobretitulo="Projetos sob medida" titulo="Integração, dados e operação para o varejo." texto="Além do sistema para lojas, a Reobote faz projetos sob medida para empresas que usam o ERP Millennium e a Shopify. Cada projeto é orçado à parte.">
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href={linkWhatsApp(msg)} target="_blank" rel="noopener" class="btn-primario">Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+      <a href={linkEmail("Consultoria - projeto sob medida", msg)} class="btn-secundario">Enviar e-mail</a>
+    </div>
+  </Introducao>
+
+  <section class="container-site py-12 sm:py-16">
+    <h2 class="titulo-secao">Especialidades</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {especialidades.map((e) => <div class="cartao"><h3 class="font-semibold">{e.titulo}</h3><p class="mt-2 text-sm leading-6 text-slate-600">{e.texto}</p></div>)}
+    </div>
+  </section>
+
+  <section class="border-y border-borda bg-fundo">
+    <div class="container-site py-12 sm:py-16">
+      <h2 class="titulo-secao">Soluções</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {solucoes.map((s) => <div class="cartao"><h3 class="text-lg font-semibold">{s.titulo}</h3><p class="mt-2 leading-7 text-slate-600">{s.texto}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-12 sm:py-16">
+    <div class="max-w-3xl">
+      <h2 class="titulo-secao">Como funciona</h2>
+      <ul class="mt-6 space-y-3 text-slate-700">
+        <li>· Todo projeto é <strong>sob orçamento</strong>, depois de uma conversa para entender a operação.</li>
+        <li>· A consultoria tem <strong>contrato de prestação de serviço próprio</strong>, separado dos Termos de Uso do sistema para lojas.</li>
+        <li>· Contato: <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a> ou WhatsApp <a class="link" href={linkWhatsApp(msg)} target="_blank" rel="noopener">{WHATSAPP_EXIBICAO}</a>, de segunda a sexta, das 9h às 18h.</li>
+      </ul>
+      <p class="mt-8 text-sm text-slate-600">Procurando o sistema de gestão para loja pequena? <a href="/" class="link">Veja o sistema da Reobote</a>.</p>
+    </div>
+  </section>
+</Base>
