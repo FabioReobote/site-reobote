@@ -21,22 +21,21 @@ const grupos = [
     titulo: "Vindo de outro sistema",
     itens: [
       { p: "Uso outro sistema de gestão. Consigo trocar pela Reobote?", r: 'Sim. A gente traz seus produtos, preços e estoque (direto de alguns sistemas ou por planilha), e os clientes entram por planilha. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
-      { p: "Vocês migram meus dados?", r: "Produtos, preços e estoque, sim. Clientes, por planilha. O histórico de pedidos e as notas fiscais antigas não são migrados: guarde os XMLs no sistema antigo (a lei exige guardar por 5 anos)." },
+      { p: "Vocês migram meus dados?", r: "Produtos (com variações, código de barras, preço, marca, categoria, fotos e saldo de estoque), sim. Clientes e fornecedores, por planilha. Pedidos, histórico de vendas, notas fiscais antigas, contas a pagar e receber, configuração fiscal e certificado A1 não são trazidos: guarde os XMLs no sistema antigo (a lei exige guardar por 5 anos)." },
     ],
   },
   {
     titulo: "Nota fiscal e PDV",
     itens: [
-      { p: "Emite nota fiscal?", r: "Sim: NF-e e NFC-e somente para empresas do <strong>Simples Nacional</strong>, com certificado digital A1, em todos os planos. Lucro Presumido e Lucro Real ainda não. A NFS-e (nota de serviço) ainda não está disponível: está em desenvolvimento, começando por São Paulo, e não faz parte da contratação até ser liberada." },
+      { p: "Emite nota fiscal?", r: "Sim: NF-e e NFC-e somente para empresas do <strong>Simples Nacional</strong>, com certificado digital A1, em todos os planos. Lucro Presumido e Lucro Real ainda não." },
       { p: "Vocês definem meus impostos?", r: "Não. Configuramos o que o seu contador informar. A tributação e o NCM são responsabilidade dele e da sua empresa, que é a emitente das notas." },
-      { p: "Tem PDV para loja física?", r: "Sim, no navegador, com NFC-e e fechamento cego do caixa. Ainda <strong>não funciona sem internet</strong> e ainda não tem integração com maquininha (TEF): o pagamento com cartão é registrado manualmente." },
+      { p: "Tem PDV para loja física?", r: "Sim, nos planos Loja e Completo (o Essencial não tem frente de caixa). Funciona no navegador, com NFC-e e fechamento cego do caixa. Ainda <strong>não funciona sem internet</strong> e ainda não tem integração com maquininha (TEF): o pagamento com cartão é registrado manualmente." },
     ],
   },
   {
     titulo: "O que tem e o que não tem",
     itens: [
-      { p: "Tem financeiro (contas a pagar e receber, conciliação)?", r: "Ainda não. Não assine contando com ele." },
-      { p: "Quais marketplaces e lojas virtuais integra?", r: "Mercado Livre e Nuvemshop. Shopee, Amazon e Magalu ainda não." },
+            { p: "Quais marketplaces e lojas virtuais integra?", r: "Mercado Livre e Nuvemshop. Shopee, Amazon e Magalu ainda não." },
       { p: "Tem aplicativo de celular?", r: "Ainda não. O sistema funciona no navegador do celular, mas a tela é pensada para o computador." },
       { p: "O que a IA faz de verdade?", r: "Ela sugere a reposição de estoque, aponta produtos parados e sugere promoção que respeita sua margem, melhora títulos e descrições, rascunha respostas para o Mercado Livre, avisa sobre problemas (nota rejeitada, pedido parado, queda de vendas) e manda um resumo do negócio. Mudanças de preço e compras nunca são feitas sozinhas: você aprova." },
       { p: "A IA tem limite?", r: "Sim, cada plano tem um limite diário de uso, sem custo extra. Quando ele acaba, as regras automáticas continuam e o texto feito pela IA volta no dia seguinte." },

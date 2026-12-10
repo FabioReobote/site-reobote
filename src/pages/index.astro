@@ -20,7 +20,7 @@ const dores = [
 const modulos = [
   { href: "/funcionalidades/estoque-e-produtos", titulo: "Estoque e produtos", texto: "Cadastre uma vez e use na loja, no Mercado Livre e na Nuvemshop. Entrada de mercadoria pelo XML da nota de compra." },
   { href: "/funcionalidades/nota-fiscal", titulo: "Nota fiscal", texto: "Emita NF-e e NFC-e direto do pedido ou do caixa. Somente para empresas do Simples Nacional." },
-  { href: "/funcionalidades/pdv", titulo: "PDV no navegador", texto: "Caixa com NFC-e e fechamento cego, sem instalar nada. Precisa de internet." },
+  { href: "/funcionalidades/pdv", titulo: "PDV no navegador", texto: "Caixa com NFC-e e fechamento cego, sem instalar nada. Precisa de internet. Planos Loja e Completo." },
   { href: "/funcionalidades/mercado-livre-e-nuvemshop", titulo: "Mercado Livre e Nuvemshop", texto: "Publique produtos, mantenha preço e estoque sincronizados e receba os pedidos no sistema." },
   { href: "/funcionalidades/ia", titulo: "Assistente de IA", texto: "Sugere reposição, aponta o que está parado e rascunha respostas. Você aprova." },
   { href: "/trocar-de-sistema", titulo: "Trocar de sistema", texto: "A gente traz seus produtos, preços e estoque do sistema atual. Clientes, por planilha." },
@@ -39,17 +39,15 @@ const jaFaz = [
   "Cadastro de produtos e estoque",
   "Entrada de nota de compra pelo XML",
   "Pedidos de venda, NF-e e NFC-e (somente Simples Nacional)",
-  "Frente de caixa (PDV) no navegador",
+  "Frente de caixa (PDV) no navegador (Loja e Completo)",
   "Mercado Livre e Nuvemshop",
   "Trazer produtos, preços e estoque de outro sistema",
   "Assistente e automações de IA",
 ];
 const aindaNao = [
-  "Financeiro (contas a pagar e receber, conciliação)",
   "Etiquetas e envios",
   "Shopee, Amazon e Magalu",
   "Lucro Presumido e Lucro Real",
-  "Nota fiscal de serviço (NFS-e)",
   "PDV sem internet e maquininha integrada",
   "Aplicativo de celular",
 ];
@@ -65,7 +63,6 @@ const faq = [
   { p: "Preciso de cartão para testar?", r: "Não. O teste é grátis por 14 dias, sem cartão. Ao fim, a conta fica só para consulta até você assinar. Nada é apagado no fim do teste." },
   { p: "Quando posso começar?", r: `${AVISO_ABERTURA} Até lá, você pode entrar na lista de espera dos <a href="/clientes-fundadores">clientes fundadores</a> pelo WhatsApp ou por e-mail.` },
   { p: "Serve para Lucro Presumido ou Lucro Real?", r: "Ainda não. A emissão de NF-e e NFC-e é somente para empresas do Simples Nacional." },
-  { p: "Emite nota de serviço (NFS-e)?", r: "Ainda não. Está em desenvolvimento, começando por São Paulo, e não faz parte da contratação até ser liberada." },
   { p: "Funciona sem internet?", r: "Ainda não. O sistema e o PDV funcionam no navegador e precisam de internet." },
   { p: "Uso outro sistema. Perco meus dados se trocar?", r: "A gente traz seus produtos, preços e estoque (direto de alguns sistemas ou por planilha); os clientes entram por planilha. O histórico de pedidos e as notas antigas ficam no sistema antigo: exporte os XMLs antes de encerrar a conta lá. Durante o teste, você pode manter o sistema antigo ligado." },
   { p: "Posso cancelar quando quiser?", r: "Sim, pela própria tela do sistema, sem multa e sem fidelidade. Na primeira contratação paga, você ainda tem 7 dias para desistir e receber o valor de volta." },
