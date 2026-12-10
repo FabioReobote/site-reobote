@@ -3,7 +3,7 @@ import "@fontsource-variable/inter";
 import "../styles/global.css";
 import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
-import { CADASTRO_ABERTO, SITE_URL, EMPRESA, EMAIL, WHATSAPP } from "../config";
+import { CADASTRO_ABERTO, INDEXAR, SITE_URL, EMPRESA, EMPRESA_NOME, PRODUTO, DESCRITOR, EMAIL, WHATSAPP } from "../config";
 
 interface Props {
   titulo: string;
@@ -19,14 +19,15 @@ interface Props {
 const { titulo, descricao, tituloOg, imagemOg = "/og.png", jsonLd = [], semIndexar = false } = Astro.props;
 const caminho = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
 const canonical = caminho === "" ? `${SITE_URL}/` : `${SITE_URL}${caminho}`;
-const tituloCompleto = titulo.includes("Reobote") ? titulo : `${titulo} | Reobote`;
+const tituloCompleto = titulo.includes(PRODUTO) ? titulo : `${titulo} | ${PRODUTO}`;
+const robots = !INDEXAR || semIndexar ? "noindex, nofollow" : undefined;
 const og = new URL(imagemOg, SITE_URL).toString();
 
 const organizacao = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${SITE_URL}/#organizacao`,
-  name: "Reobote",
+  name: EMPRESA_NOME,
   legalName: EMPRESA.razaoSocial,
   taxID: EMPRESA.cnpj,
   url: `${SITE_URL}/`,
@@ -52,7 +53,7 @@ const blocos = [organizacao, ...jsonLd];
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={canonical} />
-    {semIndexar && <meta name="robots" content="noindex" />}
+    {robots && <meta name="robots" content={robots} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -60,14 +61,14 @@ const blocos = [organizacao, ...jsonLd];
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Reobote" />
+    <meta property="og:site_name" content={PRODUTO} />
     <meta property="og:title" content={tituloOg ?? tituloCompleto} />
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Reobote — Sistema de gestão com IA para lojas" />
+    <meta property="og:image:alt" content={`${PRODUTO} — ${DESCRITOR}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={tituloOg ?? tituloCompleto} />
     <meta name="twitter:description" content={descricao} />

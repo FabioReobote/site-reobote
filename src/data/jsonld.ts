@@ -1,10 +1,10 @@
 import { PLANOS } from "./planos";
-import { SITE_URL, DESCRITOR } from "../config";
+import { SITE_URL, DESCRITOR, PRODUTO } from "../config";
 
 export const softwareApplication = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Reobote",
+  name: PRODUTO,
   description: `${DESCRITOR}: estoque, nota fiscal (NF-e e NFC-e somente Simples Nacional), PDV, Mercado Livre e Nuvemshop, com assistente de IA.`,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",

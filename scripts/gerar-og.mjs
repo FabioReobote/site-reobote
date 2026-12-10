@@ -1,7 +1,11 @@
-// Gera public/og.png (1200x630) a partir de um SVG simples com a marca e o título.
+// Gera public/og.png (1200x630) a partir de um SVG simples com a marca "Reobote Nexo" e o título.
 // Rodar com: npm run og  (o PNG gerado fica versionado; não roda no build).
 import sharp from "sharp";
 import { readFile } from "node:fs/promises";
+
+const logoBruto = sharp(await readFile("public/logo-reobote.png")).resize({ height: 84 });
+const logo = await logoBruto.toBuffer();
+const larguraLogo = (await sharp(logo).metadata()).width;
 
 const L = 1200, A = 630;
 const svg = `
@@ -17,11 +21,11 @@ const svg = `
     <text x="80" y="300" font-size="62" font-weight="700">O sistema da sua loja,</text>
     <text x="80" y="378" font-size="62" font-weight="700">com uma IA que avisa o que fazer.</text>
     <text x="80" y="450" font-size="30" fill="#334155">Estoque · Nota fiscal · PDV · Mercado Livre · Nuvemshop</text>
-    <text x="80" y="540" font-size="26" font-weight="600" fill="#6D28D9">Sistema de gestão com IA para lojas · reobote.dev.br</text>
+    <text x="${80 + larguraLogo + 18}" y="164" font-size="76" font-weight="700" fill="#6D28D9">Nexo</text>
+    <text x="80" y="540" font-size="26" font-weight="600" fill="#6D28D9">Sistema de gestão com IA para lojas · reobotenexo.com.br</text>
   </g>
 </svg>`;
 
-const logo = await sharp(await readFile("public/logo-reobote.png")).resize({ height: 84 }).toBuffer();
 await sharp(Buffer.from(svg))
   .composite([{ input: logo, top: 96, left: 80 }])
   .png({ compressionLevel: 9 })
