@@ -2,6 +2,7 @@
 import { EMAIL, EMAIL_PRIVACIDADE, EMPRESA, EMPRESA_NOME, PRODUTO, WHATSAPP_EXIBICAO, ASSINATURA } from "../config";
 import { linkWhatsApp } from "../lib/cta";
 import Logo from "./Logo.astro";
+import { DOCUMENTOS } from "../lib/legal";
 
 const colunas = [
   {
@@ -63,9 +64,7 @@ const ano = new Date().getFullYear();
       </div>
       <nav aria-label="Documentos legais">
         <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-          <li><a href="/termos" class="text-slate-700 hover:text-marca">Termos de Uso</a></li>
-          <li><a href="/privacidade" class="text-slate-700 hover:text-marca">Privacidade</a></li>
-          <li><a href="/cookies" class="text-slate-700 hover:text-marca">Cookies</a></li>
+          {DOCUMENTOS.map((d) => <li><a href={d.href} class="text-slate-700 hover:text-marca">{d.rotulo}</a></li>)}
           <li><a href="/seguranca" class="text-slate-700 hover:text-marca">Segurança</a></li>
         </ul>
       </nav>

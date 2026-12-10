@@ -10,5 +10,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "never",
   build: { format: "file" },
+  // Textos legais: o Markdown vira HTML sem trocar aspas e travessões (o texto não pode mudar).
+  markdown: { smartypants: false },
   vite: { plugins: [tailwindcss()] },
 });

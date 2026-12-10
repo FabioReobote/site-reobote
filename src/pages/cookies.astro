@@ -1,25 +1,5 @@
 ---
-import Base from "../layouts/Base.astro";
-import { EMAIL_PRIVACIDADE } from "../config";
+import DocumentoLegal from "../components/DocumentoLegal.astro";
+import * as doc from "../legal/politica-de-cookies.md";
 ---
-<Base titulo="Política de Cookies" descricao="Este site não usa cookies de medição nem de publicidade. Podem existir apenas cookies estritamente necessários da Cloudflare.">
-  <article class="container-site max-w-3xl py-12 sm:py-16">
-    <div class="prosa">
-      <h1>Política de Cookies</h1>
-      <p>Cookies são pequenos arquivos que um site guarda no seu navegador.</p>
-      <h2>O que este site usa hoje</h2>
-      <ul>
-        <li><strong>Não usamos cookies de medição</strong> (como Google Analytics) <strong>nem de publicidade</strong> (como Google Ads ou Pixel da Meta).</li>
-        <li>O site não usa ferramentas de publicidade nem de medição com cookies.</li>
-        <li>Podem existir apenas <strong>cookies estritamente necessários</strong> à segurança e à entrega do site, colocados pela Cloudflare, que hospeda e protege o site. Eles não servem para identificar você para marketing.</li>
-      </ul>
-      <p>Por isso, hoje não mostramos banner de consentimento: não há cookie opcional para você aceitar ou recusar.</p>
-      <h2>Se isso mudar</h2>
-      <p>Se passarmos a usar ferramentas de medição ou de anúncios, elas só serão ativadas depois do seu consentimento, com opção de aceitar, recusar ou escolher, e esta página será atualizada antes.</p>
-      <h2>Como controlar</h2>
-      <p>Você pode apagar ou bloquear cookies nas configurações do seu navegador. Bloquear os cookies estritamente necessários pode fazer partes do site não funcionarem.</p>
-      <h2>Dúvidas</h2>
-      <p>Fale com o nosso canal de privacidade: <a href={`mailto:${EMAIL_PRIVACIDADE}`}>{EMAIL_PRIVACIDADE}</a>. Veja também a <a href="/privacidade">Política de Privacidade</a>.</p>
-    </div>
-  </article>
-</Base>
+<DocumentoLegal doc={doc} href="/cookies" descricao="Política de Cookies do site e do sistema Reobote Nexo." />

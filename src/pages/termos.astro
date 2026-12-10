@@ -1,11 +1,5 @@
 ---
-import Base from "../layouts/Base.astro";
-import original from "../legal/termos.html?raw";
-import { conteudoPrincipal } from "../lib/legal";
-const conteudo = conteudoPrincipal(original);
+import DocumentoLegal from "../components/DocumentoLegal.astro";
+import * as doc from "../legal/termos-de-uso.md";
 ---
-<Base titulo="Termos de Uso" descricao="Termos de Uso e Contrato de Assinatura da Plataforma Reobote, sistema de gestão (ERP) em nuvem.">
-  <article class="container-site max-w-3xl py-12 sm:py-16">
-    <div class="prosa" set:html={conteudo} />
-  </article>
-</Base>
+<DocumentoLegal doc={doc} href="/termos" descricao="Termos de Uso e Contrato de Assinatura do Reobote Nexo, com o Anexo I (Acordo de Tratamento de Dados Pessoais)." />
