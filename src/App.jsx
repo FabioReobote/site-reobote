@@ -338,6 +338,12 @@ export default function App() {
           <img src={logoReobote} alt="Reobote" className="h-8 w-auto object-contain brightness-0 invert opacity-70" />
           <span>© {new Date().getFullYear()} Reobote. Integração, dados e operação.</span>
         </div>
+
+        <div className="mt-6 flex flex-col items-center justify-center gap-2 text-xs text-slate-500 sm:flex-row sm:gap-6">
+          <span>REOBOTE SISTEMAS E INTEGRACAO LTDA · CNPJ 58.312.210/0001-03</span>
+          <a href="/termos" className="hover:text-slate-300">Termos de Uso</a>
+          <a href="/privacidade" className="hover:text-slate-300">Política de Privacidade</a>
+        </div>
       </footer>
     </main>
   );
