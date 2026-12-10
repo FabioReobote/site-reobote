@@ -17,12 +17,41 @@ import {
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
+import { CASOS } from "../data/casos";
 import { faqDuracao, faqNoTeste, faqQuando, faqFimTeste } from "../data/faqTeste";
 
-const dores = [
-  ["Vendeu no balcão e no Mercado Livre o mesmo último item", "Estoque em lugares diferentes vira venda que você não consegue entregar."],
-  ["Nota fiscal virou tarefa de fim de expediente", "Digitar de novo o que já foi vendido toma tempo e abre espaço para erro."],
-  ["Você só descobre o produto parado quando já perdeu dinheiro", "Sem ninguém olhando o estoque todo dia, o problema aparece tarde."],
+// Perfis de loja: cenários ilustrativos (não são clientes). Depoimentos reais ficam em src/data/casos.ts.
+const perfis = [
+  {
+    perfil: "Loja de moda com muitas variações",
+    tela: "estoque",
+    alt: "Lista de produtos com variações de cor e tamanho e saldo por local",
+    antes: "Cada cor e tamanho numa linha da planilha, e o saldo de cada variação conferido na mão.",
+    depois: "Cada variação tem SKU e código de barras próprios, com estoque por local e histórico de cada movimento. A mercadoria entra pelo XML da nota de compra.",
+    recurso: "Estoque e produtos",
+    href: "/funcionalidades/estoque-e-produtos",
+    planos: "Todos os planos",
+  },
+  {
+    perfil: "Loja física com caixa e Mercado Livre",
+    tela: "pdv",
+    alt: "Frente de caixa com venda em andamento e NFC-e",
+    antes: "Vendeu no balcão o último item que ainda estava anunciado no Mercado Livre.",
+    depois: "O caixa no navegador e o Mercado Livre usam o mesmo estoque: vendeu de um lado, o saldo muda do outro. A NFC-e sai no caixa (Simples Nacional).",
+    recurso: "PDV e Mercado Livre",
+    href: "/funcionalidades/pdv",
+    planos: "Loja e Completo",
+  },
+  {
+    perfil: "Loja online na Nuvemshop",
+    tela: "canais",
+    alt: "Pedidos da Nuvemshop e do Mercado Livre dentro do sistema",
+    antes: "Pedido da loja virtual redigitado no sistema para emitir a nota no fim do dia.",
+    depois: "O pedido da Nuvemshop chega como pedido de venda, a NF-e sai a partir dele e a IA avisa quando um pedido fica parado.",
+    recurso: "Nuvemshop e nota fiscal",
+    href: "/funcionalidades/mercado-livre-e-nuvemshop",
+    planos: "Todos os planos",
+  },
 ];
 
 const blocos = [
@@ -142,17 +171,56 @@ const faq = [
     </div>
   </section>
 
-  <!-- 4. A dor -->
-  <section class="container-site py-16 sm:py-20">
-    <h2 class="titulo-secao max-w-2xl">Planilha, três abas abertas e estoque que não bate?</h2>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
-      {dores.map(([t, d]) => (
-        <div class="cartao">
-          <h3 class="font-semibold">{t}</h3>
-          <p class="mt-2 text-sm leading-6 text-slate-600">{d}</p>
-        </div>
+  <!-- 4. A dor + perfis de loja (cenários ilustrativos) e, quando existirem, casos reais -->
+  <section aria-labelledby="titulo-perfis" class="container-site py-16 sm:py-20">
+    <p class="text-sm font-semibold text-marca">Planilha, três abas abertas e estoque que não bate?</p>
+    <h2 id="titulo-perfis" class="titulo-secao mt-2 max-w-2xl">Feito para o dia a dia de lojas como a sua</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {perfis.map((p) => (
+        <article class="flex flex-col overflow-hidden rounded-xl border border-borda bg-white">
+          <div class="relative aspect-[16/10] overflow-hidden border-b border-borda bg-fundo">
+            <img src={`/telas/${p.tela}.webp`} alt={p.alt} width="2880" height="1800" loading="lazy" decoding="async" class="h-full w-full object-cover object-left-top" />
+            <span class="selo-ilustracao">Cenário ilustrativo · dados de demonstração</span>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-semibold">{p.perfil}</h3>
+            <dl class="mt-3 space-y-3 text-sm leading-6">
+              <div>
+                <dt class="font-semibold text-slate-500">Antes</dt>
+                <dd class="text-slate-700">{p.antes}</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-ok">Com o sistema</dt>
+                <dd class="text-slate-700">{p.depois}</dd>
+              </div>
+            </dl>
+            <p class="mt-auto pt-4 text-sm">
+              <a href={p.href} class="link">{p.recurso}</a>
+              <span class="text-slate-500"> · {p.planos}</span>
+            </p>
+          </div>
+        </article>
       ))}
     </div>
+    {CASOS.length > 0 && (
+      <div class="mt-12">
+        <h3 class="text-xl font-bold tracking-tight">O que dizem os clientes</h3>
+        <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {CASOS.map((c) => (
+            <figure class="cartao flex flex-col">
+              <blockquote class="text-slate-800">“{c.citacao}”</blockquote>
+              <figcaption class="mt-4 flex items-center gap-3 text-sm">
+                {c.foto && <img src={c.foto} alt="" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover" />}
+                <span>
+                  <span class="block font-semibold text-tinta">{c.quem ? `${c.quem}, ${c.empresa}` : c.empresa}</span>
+                  <span class="block text-slate-600">{c.segmento} · {c.cidade}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
   </section>
 
   <!-- 5. O sistema em blocos (zigue-zague) -->

@@ -1,5 +1,5 @@
 ---
-import { EMAIL, EMAIL_PRIVACIDADE, EMPRESA, EMPRESA_NOME, PRODUTO, WHATSAPP_EXIBICAO, ASSINATURA } from "../config";
+import { COOKIES_OPCIONAIS, EMAIL, EMAIL_PRIVACIDADE, EMPRESA, EMPRESA_NOME, PRODUTO, WHATSAPP_EXIBICAO, ASSINATURA } from "../config";
 import { linkWhatsApp } from "../lib/cta";
 import Logo from "./Logo.astro";
 import { DOCUMENTOS } from "../lib/legal";
@@ -66,6 +66,9 @@ const ano = new Date().getFullYear();
         <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {DOCUMENTOS.map((d) => <li><a href={d.href} class="text-slate-700 hover:text-marca">{d.rotulo}</a></li>)}
           <li><a href="/seguranca" class="text-slate-700 hover:text-marca">Segurança</a></li>
+          {COOKIES_OPCIONAIS.length > 0 && (
+            <li><button type="button" data-cookies="abrir" class="text-slate-700 underline-offset-2 hover:text-marca hover:underline">Preferências de cookies</button></li>
+          )}
         </ul>
       </nav>
     </div>

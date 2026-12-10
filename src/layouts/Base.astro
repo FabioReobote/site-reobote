@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "../styles/global.css";
 import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
+import Consentimento from "../components/Consentimento.astro";
 import { CADASTRO_ABERTO, INDEXAR, SITE_URL, EMPRESA, EMPRESA_NOME, PRODUTO, DESCRITOR, EMAIL, WHATSAPP } from "../config";
 
 interface Props {
@@ -82,6 +83,7 @@ const blocos = [organizacao, ...jsonLd];
       <slot />
     </main>
     <Rodape />
+    <Consentimento />
     {CADASTRO_ABERTO && (
       <script>
         // Repassa utm_*, gclid e fbclid da URL atual para os links de cadastro.

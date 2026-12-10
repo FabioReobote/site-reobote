@@ -1,0 +1,204 @@
+---
+// Aviso e preferências de cookies, sem biblioteca externa.
+// - Categorias e regras: Política de Cookies (src/legal/politica-de-cookies.md).
+// - "Necessários" ficam sempre ligados. As opcionais vêm de COOKIES_OPCIONAIS (config.ts);
+//   com a lista vazia (hoje), nada aparece na tela, como diz a Política.
+// - A escolha fica no localStorage com a data e a versão da Política, por até COOKIES_VALIDADE_MESES.
+// - Scripts de medição só podem ser carregados depois do consentimento. Para ligar um:
+//     window.reoboteConsentimento.permitido("medicao")  -> true/false
+//     window.addEventListener("consentimento-alterado", (e) => e.detail.medicao && carregar())
+import { COOKIES_OPCIONAIS, COOKIES_POLITICA_VERSAO, COOKIES_VALIDADE_MESES } from "../config";
+
+const DESCRICAO: Record<string, { titulo: string; texto: string }> = {
+  medicao: { titulo: "Medição", texto: "Cookies de medição, que contam as visitas e mostram como o site é usado." },
+  publicidade: { titulo: "Publicidade", texto: "Cookies de publicidade, usados para medir e exibir anúncios." },
+};
+const opcionais = COOKIES_OPCIONAIS.map((c) => ({ codigo: c, ...DESCRICAO[c] }));
+const ligado = opcionais.length > 0;
+const nomes = opcionais.map((o) => o.titulo.toLowerCase()).join(" e ");
+const botao = "btn-secundario !min-h-10 !px-2 !text-[12.5px] sm:!px-4 sm:!text-sm";
+---
+<div
+  id="consentimento"
+  data-versao={COOKIES_POLITICA_VERSAO}
+  data-meses={COOKIES_VALIDADE_MESES}
+  data-categorias={COOKIES_OPCIONAIS.join(",")}
+  hidden
+>
+  {ligado && (
+    <>
+      <section
+        id="cookies-barra"
+        aria-label="Aviso de cookies"
+        class="fixed inset-x-0 bottom-0 z-50 border-t border-borda bg-white/97 shadow-[0_-8px_30px_-12px_rgba(15,23,42,0.25)] backdrop-blur"
+        hidden
+      >
+        <div class="container-site flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between">
+          <p class="text-[13px] leading-5 text-slate-700 sm:text-sm">
+            Usamos os cookies necessários para o site funcionar. Com a sua permissão, usamos também cookies de {nomes}.{" "}
+            <a href="/cookies" class="link">Política de Cookies</a>
+          </p>
+          <div class="grid grid-cols-3 gap-2 lg:flex lg:shrink-0">
+            <button type="button" class={botao} data-cookies="aceitar">Aceitar todos</button>
+            <button type="button" class={botao} data-cookies="recusar">Recusar opcionais</button>
+            <button type="button" class={botao} data-cookies="personalizar">Personalizar</button>
+          </div>
+        </div>
+      </section>
+
+      <dialog
+        id="cookies-painel"
+        aria-labelledby="cookies-titulo"
+        aria-describedby="cookies-descricao"
+        class="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-2xl border border-borda bg-white p-0 text-tinta shadow-2xl backdrop:bg-slate-900/50"
+      >
+        <form method="dialog" class="flex max-h-[85vh] flex-col">
+          <div class="flex shrink-0 items-start justify-between gap-4 border-b border-borda p-5">
+            <div>
+              <h2 id="cookies-titulo" class="text-lg font-bold">Preferências de cookies</h2>
+              <p id="cookies-descricao" class="mt-1 text-sm text-slate-600">
+                Escolha o que podemos usar. Você pode mudar quando quiser pelo link no rodapé.{" "}
+                <a href="/cookies" class="link">Política de Cookies</a>
+              </p>
+            </div>
+            <button type="button" data-cookies="fechar" class="rounded-md p-1.5 text-slate-500 hover:bg-fundo hover:text-tinta" aria-label="Fechar sem salvar">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+          <div class="min-h-0 flex-1 overflow-y-auto">
+          <fieldset class="space-y-3 p-5">
+            <legend class="sr-only">Categorias de cookies</legend>
+            <label class="flex items-start gap-3 rounded-xl border border-borda bg-fundo p-4">
+              <input type="checkbox" checked disabled class="mt-1 h-4 w-4 accent-marca" aria-describedby="cookies-necessarios" />
+              <span>
+                <span class="block font-semibold">Necessários <span class="text-xs font-medium text-slate-500">(sempre ligados)</span></span>
+                <span id="cookies-necessarios" class="block text-sm text-slate-600">Segurança e entrega: protegem o site contra robôs e ataques e entregam as páginas (Cloudflare). Sem eles, o site não funciona.</span>
+              </span>
+            </label>
+            {opcionais.map((o) => (
+              <label class="flex items-start gap-3 rounded-xl border border-borda p-4">
+                <input type="checkbox" name={o.codigo} data-categoria={o.codigo} class="mt-1 h-4 w-4 accent-marca" aria-describedby={`cookies-${o.codigo}`} />
+                <span>
+                  <span class="block font-semibold">{o.titulo}</span>
+                  <span id={`cookies-${o.codigo}`} class="block text-sm text-slate-600">{o.texto}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          </div>
+          <div class="grid shrink-0 grid-cols-1 gap-2 border-t border-borda bg-white p-4 sm:grid-cols-3 sm:p-5">
+            <button type="button" class={botao} data-cookies="aceitar">Aceitar todos</button>
+            <button type="button" class={botao} data-cookies="recusar">Recusar opcionais</button>
+            <button type="button" class={botao} data-cookies="salvar">Salvar escolhas</button>
+          </div>
+        </form>
+      </dialog>
+    </>
+  )}
+</div>
+
+<script>
+  type Selecao = Record<string, boolean>;
+  type Escolha = { versao: string; data: string; categorias: Selecao };
+  type Api = {
+    categorias: () => Selecao;
+    permitido: (categoria: string) => boolean;
+    escolhaFeita: () => boolean;
+    abrirPreferencias: () => void;
+  };
+  declare global {
+    interface Window { reoboteConsentimento: Api }
+  }
+
+  const CHAVE = "reobote-consentimento";
+  const raiz = document.getElementById("consentimento") as HTMLElement;
+  const versao = raiz.dataset.versao ?? "";
+  const meses = Number(raiz.dataset.meses ?? 12);
+  const opcionais = (raiz.dataset.categorias ?? "").split(",").filter(Boolean);
+  const barra = document.getElementById("cookies-barra") as HTMLElement | null;
+  const painel = document.getElementById("cookies-painel") as HTMLDialogElement | null;
+  let foco: HTMLElement | null = null;
+
+  function ler(): Escolha | null {
+    try {
+      const e = JSON.parse(localStorage.getItem(CHAVE) ?? "null") as Escolha | null;
+      if (!e || e.versao !== versao) return null;
+      const limite = new Date(e.data);
+      limite.setMonth(limite.getMonth() + meses);
+      return limite > new Date() ? e : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function categorias(e = ler()): Selecao {
+    const c: Selecao = { necessarios: true };
+    for (const k of opcionais) c[k] = Boolean(e?.categorias?.[k]);
+    return c;
+  }
+
+  function mostrarBarra(mostrar: boolean) {
+    if (!barra) return;
+    barra.hidden = !mostrar;
+    raiz.hidden = !mostrar && !(painel?.open);
+    document.body.style.paddingBottom = mostrar ? `${barra.offsetHeight}px` : "";
+  }
+
+  function salvar(sel: Selecao) {
+    const escolha: Escolha = { versao, data: new Date().toISOString(), categorias: sel };
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(escolha));
+    } catch {
+      /* navegador sem armazenamento: vale só nesta página */
+    }
+    if (painel?.open) painel.close();
+    mostrarBarra(false);
+    window.dispatchEvent(new CustomEvent("consentimento-alterado", { detail: categorias(escolha) }));
+  }
+
+  const todas = (valor: boolean) => Object.fromEntries(opcionais.map((k) => [k, valor]));
+
+  function abrirPreferencias() {
+    if (!painel) return;
+    foco = document.activeElement as HTMLElement | null;
+    const atual = categorias();
+    painel.querySelectorAll<HTMLInputElement>("input[data-categoria]").forEach((i) => {
+      i.checked = atual[i.dataset.categoria ?? ""] ?? false;
+    });
+    raiz.hidden = false;
+    painel.showModal();
+  }
+
+  window.reoboteConsentimento = {
+    categorias: () => categorias(),
+    permitido: (c) => c === "necessarios" || categorias()[c] === true,
+    escolhaFeita: () => ler() !== null,
+    abrirPreferencias,
+  };
+
+  if (opcionais.length && barra && painel) {
+    document.addEventListener("click", (ev) => {
+      const alvo = (ev.target as HTMLElement).closest<HTMLElement>("[data-cookies]");
+      if (!alvo) return;
+      const acao = alvo.dataset.cookies;
+      if (acao === "aceitar") salvar(todas(true));
+      else if (acao === "recusar") salvar(todas(false));
+      else if (acao === "personalizar" || acao === "abrir") abrirPreferencias();
+      else if (acao === "fechar") painel.close();
+      else if (acao === "salvar") {
+        const sel: Selecao = {};
+        painel.querySelectorAll<HTMLInputElement>("input[data-categoria]").forEach((i) => (sel[i.dataset.categoria ?? ""] = i.checked));
+        salvar(sel);
+      }
+    });
+    // Esc fecha o painel (comportamento nativo do <dialog>); o foco volta para quem abriu.
+    painel.addEventListener("close", () => {
+      raiz.hidden = barra.hidden;
+      foco?.focus();
+    });
+    mostrarBarra(ler() === null);
+    window.addEventListener("resize", () => {
+      if (!barra.hidden) document.body.style.paddingBottom = `${barra.offsetHeight}px`;
+    });
+  }
+</script>
