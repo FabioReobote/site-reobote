@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import Introducao from "../components/Introducao.astro";
+import ChamadaFinal from "../components/ChamadaFinal.astro";
+import Cta from "../components/Cta.astro";
+import ListaSim from "../components/ListaSim.astro";
+import AindaNao from "../components/AindaNao.astro";
+import Faq from "../components/Faq.astro";
+import MockEstoque from "../components/mockups/MockEstoque.astro";
+import { PLANOS, brl, assistidaPorPlano } from "../data/planos";
+import { faqPage } from "../data/jsonld";
+
+const aPartirDe = Math.min(...PLANOS.map((p) => p.preco));
+const faq = [
+  { p: "O que vocês trazem do meu sistema atual?", r: "Produtos, preços e estoque. Alguns sistemas de gestão a Reobote lê direto, sem planilha; dos demais, você exporta uma planilha e importa aqui. Clientes entram por planilha." },
+  { p: "E o histórico de pedidos e as notas antigas?", r: "Ficam no sistema antigo. Antes de encerrar a conta lá, exporte os XMLs das notas: a lei exige guardar por 5 anos." },
+  { p: "Preciso desligar meu sistema atual para testar?", r: "Não. Durante o teste de 14 dias, você pode continuar com o sistema antigo ligado e só trocar quando estiver seguro." },
+  { p: "Vocês fazem a migração por mim?", r: `Você mesmo faz, com um passo a passo dentro do sistema. Se preferir ajuda, existe a implantação assistida paga (${assistidaPorPlano()}), que inclui a migração de produtos, preços e estoque, a importação de clientes, o certificado A1 e a primeira nota em homologação junto com você. São 4 vagas por mês.` },
+  { p: "A Reobote emite nota fiscal como o meu sistema atual?", r: "Emite NF-e e NFC-e somente para empresas do Simples Nacional, com certificado digital A1. Lucro Presumido, Lucro Real e nota de serviço (NFS-e) ainda não. Se a sua empresa precisa disso, a Reobote ainda não serve para você." },
+];
+---
+<Base
+  titulo="Trocar de sistema: mudar para a Reobote é simples"
+  descricao="Mudar para a Reobote é simples: a gente traz seus produtos, preços e estoque; clientes por planilha. Teste 14 dias sem desligar o sistema atual."
+  jsonLd={[faqPage(faq)]}
+>
+  <Introducao
+    trilha={[{ href: "", rotulo: "Trocar de sistema" }]}
+    sobretitulo="Trocar de sistema"
+    titulo="Mudar para a Reobote é simples: a gente traz seus dados."
+    texto="Vindo de outro sistema de gestão? Seus produtos, preços e estoque vêm com você; clientes, por planilha. E dá para testar sem desligar o sistema atual durante o teste."
+  >
+    <p class="mt-4 text-lg font-semibold">A partir de {brl(aPartirDe)}/mês <span class="font-normal text-slate-600">· com nota fiscal, PDV, Mercado Livre, Nuvemshop e IA</span></p>
+    <div class="mt-8"><Cta aviso /></div>
+  </Introducao>
+
+  <section class="container-site grid items-start gap-12 py-12 sm:py-16 lg:grid-cols-2">
+    <div>
+      <!-- TODO nomes concorrentes: aguardando decisão CMO/Jurídico (citar aqui de quais sistemas a Reobote traz os dados direto) -->
+      <h2 class="titulo-secao">O que vem e o que fica</h2>
+      <ListaSim class="mt-6 text-slate-700" itens={[
+        "<strong>Produtos, preços e estoque:</strong> alguns sistemas de gestão a Reobote lê direto, sem planilha; dos demais, por planilha",
+        "<strong>Clientes:</strong> entram por planilha, exportada do sistema antigo",
+        "<strong>Histórico de pedidos e notas fiscais antigas:</strong> ficam no sistema antigo. Exporte os XMLs antes de encerrar a conta lá; a lei exige guardar por 5 anos",
+      ]} />
+
+      <h2 class="titulo-secao mt-12">Como fazer a troca</h2>
+      <ol class="mt-6 space-y-4 text-slate-700">
+        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">1</span><span>Crie sua conta na Reobote e traga os produtos do seu sistema atual, direto ou por planilha.</span></li>
+        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">2</span><span>Confira os produtos, importe os clientes pela planilha e envie o certificado A1.</span></li>
+        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">3</span><span>Emita uma nota de teste em homologação e faça uma venda no PDV. Enquanto isso, o sistema antigo pode continuar ligado.</span></li>
+        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">4</span><span>Quando estiver seguro, assine a Reobote, exporte os XMLs do sistema antigo e encerre a conta lá.</span></li>
+      </ol>
+    </div>
+    <div class="space-y-6 lg:sticky lg:top-24">
+      <MockEstoque />
+      <div class="cartao text-sm text-slate-700">
+        <p class="font-semibold text-tinta">O que você passa a ter na Reobote</p>
+        <p class="mt-2">Estoque, NF-e e NFC-e (somente Simples Nacional), frente de caixa, Mercado Livre e Nuvemshop, com uma IA que sugere o que repor e o que está parado. <a href="/funcionalidades" class="link">Ver funcionalidades</a> · <a href="/precos" class="link">Ver preços</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site pb-12">
+    <AindaNao titulo="Antes de trocar, confira o que a Reobote ainda não faz" itens={[
+      "Migrar o histórico de pedidos e as notas antigas",
+      "Lucro Presumido, Lucro Real e nota de serviço (NFS-e)",
+      "Financeiro (contas a pagar e receber, conciliação)",
+      "Shopee, Amazon e Magalu",
+      "Etiquetas e envios",
+    ]} />
+  </section>
+
+  <section class="border-t border-borda bg-fundo">
+    <div class="container-site py-12 sm:py-16">
+      <h2 class="titulo-secao">Perguntas sobre a migração</h2>
+      <div class="mt-8 max-w-3xl"><Faq itens={faq} /></div>
+    </div>
+  </section>
+
+  <ChamadaFinal />
+</Base>

@@ -5,6 +5,7 @@ import Faq from "../components/Faq.astro";
 import { AVISO_ABERTURA, EMAIL, WHATSAPP_EXIBICAO, EMPRESA } from "../config";
 import { linkWhatsApp } from "../lib/cta";
 import { faqPage } from "../data/jsonld";
+import { assistidaPorPlano, usuariosPorPlano } from "../data/planos";
 
 const grupos = [
   {
@@ -12,21 +13,21 @@ const grupos = [
     itens: [
       { p: "Quando posso começar a usar?", r: `${AVISO_ABERTURA} Até lá, você pode entrar na lista de espera dos <a href="/clientes-fundadores">clientes fundadores</a> pelo WhatsApp ou por e-mail.` },
       { p: "Preciso de cartão para testar?", r: "Não. O teste é grátis por 14 dias, sem cartão. Ao fim, a conta fica só para consulta até você assinar. Nada é apagado no fim do teste." },
-      { p: "Vocês fazem a implantação?", r: "Você mesmo configura, com um passo a passo dentro do sistema. Se preferir ajuda, existe a implantação assistida paga (R$ 690 no Conecta e no Loja, R$ 990 no Completo), com 4 vagas por mês. No plano Completo e para clientes fundadores, há uma sessão de boas-vindas de 30 minutos, grátis." },
-      { p: "Quantos usuários posso ter?", r: "Depende do plano: até 3 no Conecta, até 10 no Loja e até 30 no Completo." },
+      { p: "Vocês fazem a implantação?", r: `Você mesmo configura, com um passo a passo dentro do sistema. Se preferir ajuda, existe a implantação assistida paga (${assistidaPorPlano()}), com 4 vagas por mês. No plano Completo e para clientes fundadores, há uma sessão de boas-vindas de 30 minutos, grátis.` },
+      { p: "Quantos usuários posso ter?", r: `Depende do plano: ${usuariosPorPlano()}.` },
     ],
   },
   {
-    titulo: "Bling e Tiny",
+    titulo: "Vindo de outro sistema",
     itens: [
-      { p: "Já uso Bling ou Tiny. Preciso abandonar?", r: "Não. Você pode conectar e usar a Reobote junto com o sistema atual. Produtos, preços e estoque vêm automaticamente." },
-      { p: "Vocês migram meus dados do Bling ou do Tiny?", r: "Produtos, preços e estoque, sim, pela conexão. Clientes, por planilha. O histórico de pedidos e as notas fiscais antigas não são migrados: guarde os XMLs no sistema antigo (a lei exige guardar por 5 anos)." },
+      { p: "Uso outro sistema de gestão. Consigo trocar pela Reobote?", r: 'Sim. A gente traz seus produtos, preços e estoque (direto de alguns sistemas ou por planilha), e os clientes entram por planilha. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
+      { p: "Vocês migram meus dados?", r: "Produtos, preços e estoque, sim. Clientes, por planilha. O histórico de pedidos e as notas fiscais antigas não são migrados: guarde os XMLs no sistema antigo (a lei exige guardar por 5 anos)." },
     ],
   },
   {
     titulo: "Nota fiscal e PDV",
     itens: [
-      { p: "Emite nota fiscal?", r: "Sim: NF-e e NFC-e somente para empresas do <strong>Simples Nacional</strong>, com certificado digital A1, nos planos Loja e Completo. Lucro Presumido e Lucro Real ainda não. A NFS-e (nota de serviço) ainda não está disponível: está em desenvolvimento, começando por São Paulo, e não faz parte da contratação até ser liberada." },
+      { p: "Emite nota fiscal?", r: "Sim: NF-e e NFC-e somente para empresas do <strong>Simples Nacional</strong>, com certificado digital A1, em todos os planos. Lucro Presumido e Lucro Real ainda não. A NFS-e (nota de serviço) ainda não está disponível: está em desenvolvimento, começando por São Paulo, e não faz parte da contratação até ser liberada." },
       { p: "Vocês definem meus impostos?", r: "Não. Configuramos o que o seu contador informar. A tributação e o NCM são responsabilidade dele e da sua empresa, que é a emitente das notas." },
       { p: "Tem PDV para loja física?", r: "Sim, no navegador, com NFC-e e fechamento cego do caixa. Ainda <strong>não funciona sem internet</strong> e ainda não tem integração com maquininha (TEF): o pagamento com cartão é registrado manualmente." },
     ],
@@ -59,7 +60,7 @@ const grupos = [
 ];
 const todos = grupos.flatMap((g) => g.itens);
 ---
-<Base titulo="Ajuda e perguntas frequentes" descricao="Perguntas frequentes sobre o Reobote: teste grátis, Bling e Tiny, nota fiscal no Simples Nacional, PDV, IA, suporte, cancelamento e dados." jsonLd={[faqPage(todos)]}>
+<Base titulo="Ajuda e perguntas frequentes" descricao="Perguntas frequentes sobre o Reobote: teste grátis, troca de sistema, nota fiscal no Simples Nacional, PDV, IA, suporte, cancelamento e dados." jsonLd={[faqPage(todos)]}>
   <Introducao trilha={[{ href: "", rotulo: "Ajuda" }]} titulo="Ajuda e perguntas frequentes" texto="Respostas diretas, inclusive sobre o que o sistema ainda não faz." />
 
   <section class="container-site grid gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_18rem]">

@@ -5,14 +5,14 @@ import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Cta from "../components/Cta.astro";
 import ListaSim from "../components/ListaSim.astro";
 import Faq from "../components/Faq.astro";
-import { PLANOS, brl } from "../data/planos";
+import { PLANOS, brl, fundadoresPorPlano } from "../data/planos";
 import { AVISO_ABERTURA, CADASTRO_ABERTO } from "../config";
 import { faqPage } from "../data/jsonld";
 
 const faq = [
   { p: "Quantas vagas ainda existem?", r: "Não mostramos contador. O programa vale para as 30 primeiras empresas pagantes; quando as 30 vagas acabarem, a oferta fecha e não abrimos mais vagas." },
   { p: "Entrar na lista de espera garante a vaga?", r: "Não. A lista de espera serve para avisarmos você primeiro quando abrirmos. A vaga de fundador é das 30 primeiras empresas que assinarem." },
-  { p: "O desconto vale para qualquer plano?", r: `Sim: Conecta por ${brl(83)}, Loja por ${brl(125)} e Completo por ${brl(279)} por mês, nos primeiros 12 meses.` },
+  { p: "O desconto vale para qualquer plano?", r: `Sim: ${fundadoresPorPlano()} por mês, nos primeiros 12 meses.` },
   { p: "Acumula com outras ofertas?", r: "Não. A condição de fundador não acumula com outros descontos nem com programas de indicação." },
   { p: "Sou obrigado a dar depoimento?", r: "Não. Depoimento só se você quiser, depois de 60 dias de uso, e com sua autorização por escrito." },
 ];

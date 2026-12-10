@@ -9,6 +9,7 @@ import MockInicio from "../components/mockups/MockInicio.astro";
 import MockIa from "../components/mockups/MockIa.astro";
 import { CADASTRO_ABERTO, AVISO_ABERTURA, DESCRITOR } from "../config";
 import { softwareApplication } from "../data/jsonld";
+import { usuariosPorPlano } from "../data/planos";
 
 const dores = [
   ["Vendeu no balcão e no Mercado Livre o mesmo último item", "Estoque em lugares diferentes vira venda que você não consegue entregar."],
@@ -22,7 +23,7 @@ const modulos = [
   { href: "/funcionalidades/pdv", titulo: "PDV no navegador", texto: "Caixa com NFC-e e fechamento cego, sem instalar nada. Precisa de internet." },
   { href: "/funcionalidades/mercado-livre-e-nuvemshop", titulo: "Mercado Livre e Nuvemshop", texto: "Publique produtos, mantenha preço e estoque sincronizados e receba os pedidos no sistema." },
   { href: "/funcionalidades/ia", titulo: "Assistente de IA", texto: "Sugere reposição, aponta o que está parado e rascunha respostas. Você aprova." },
-  { href: "/para/quem-usa-bling-ou-tiny", titulo: "Bling e Tiny", texto: "Traga produtos, preços e estoque do sistema que você já usa, sem desligá-lo." },
+  { href: "/trocar-de-sistema", titulo: "Trocar de sistema", texto: "A gente traz seus produtos, preços e estoque do sistema atual. Clientes, por planilha." },
 ];
 
 const ia = [
@@ -40,7 +41,7 @@ const jaFaz = [
   "Pedidos de venda, NF-e e NFC-e (somente Simples Nacional)",
   "Frente de caixa (PDV) no navegador",
   "Mercado Livre e Nuvemshop",
-  "Bling e Tiny (produtos, preços e estoque)",
+  "Trazer produtos, preços e estoque de outro sistema",
   "Assistente e automações de IA",
 ];
 const aindaNao = [
@@ -66,9 +67,9 @@ const faq = [
   { p: "Serve para Lucro Presumido ou Lucro Real?", r: "Ainda não. A emissão de NF-e e NFC-e é somente para empresas do Simples Nacional." },
   { p: "Emite nota de serviço (NFS-e)?", r: "Ainda não. Está em desenvolvimento, começando por São Paulo, e não faz parte da contratação até ser liberada." },
   { p: "Funciona sem internet?", r: "Ainda não. O sistema e o PDV funcionam no navegador e precisam de internet." },
-  { p: "Tenho Bling ou Tiny. Perco meus dados?", r: "Não. Você conecta o Bling ou o Tiny e continua usando o sistema atual. Produtos, preços e estoque vêm pela conexão. O histórico de pedidos e de notas não é migrado: ele continua no seu sistema antigo." },
+  { p: "Uso outro sistema. Perco meus dados se trocar?", r: "A gente traz seus produtos, preços e estoque (direto de alguns sistemas ou por planilha); os clientes entram por planilha. O histórico de pedidos e as notas antigas ficam no sistema antigo: exporte os XMLs antes de encerrar a conta lá. Durante o teste, você pode manter o sistema antigo ligado." },
   { p: "Posso cancelar quando quiser?", r: "Sim, pela própria tela do sistema, sem multa e sem fidelidade. Na primeira contratação paga, você ainda tem 7 dias para desistir e receber o valor de volta." },
-  { p: "Quantos usuários posso ter?", r: "Conecta: até 3. Loja: até 10. Completo: até 30." },
+  { p: "Quantos usuários posso ter?", r: `Depende do plano: ${usuariosPorPlano()}.` },
   { p: "A IA mexe nas coisas sozinha?", r: "Ela sugere e você aprova. Mudanças de preço e compras nunca são feitas sozinhas. As sugestões da IA podem errar, por isso a decisão é sempre sua." },
 ];
 ---
@@ -108,7 +109,7 @@ const faq = [
     <div class="container-site flex flex-col items-center gap-3 py-6 text-center sm:flex-row sm:justify-center sm:gap-6">
       <p class="text-sm font-semibold text-slate-600">Funciona com</p>
       <ul class="flex flex-wrap justify-center gap-2 text-sm font-medium text-slate-700">
-        {["Mercado Livre", "Nuvemshop", "Bling", "Tiny", "NF-e e NFC-e (Simples Nacional)"].map((n) => (
+        {["Mercado Livre", "Nuvemshop", "NF-e e NFC-e (Simples Nacional)"].map((n) => (
           <li class="rounded-md border border-borda bg-fundo px-3 py-1.5">{n}</li>
         ))}
       </ul>
@@ -161,18 +162,17 @@ const faq = [
     <MockIa />
   </section>
 
-  <!-- 7. Bling ou Tiny -->
+  <!-- 7. Trocar de sistema --><!-- TODO nomes concorrentes: aguardando decisão CMO/Jurídico -->
   <section class="border-y border-borda bg-marca-suave">
     <div class="container-site grid gap-8 py-14 lg:grid-cols-[1.4fr_1fr] lg:items-center">
       <div>
-        <p class="text-sm font-semibold tracking-wide text-marca uppercase">Já usa Bling ou Tiny?</p>
-        <h2 class="titulo-secao mt-2">Não precisa trocar de sistema para começar.</h2>
+        <h2 class="titulo-secao">Vindo de outro sistema? A gente traz seus dados.</h2>
         <p class="mt-4 max-w-2xl text-slate-700">
-          Conecte o Bling ou o Tiny e o Mercado Livre e a Nuvemshop. Produtos, preços e estoque em um lugar, com a IA de olho.
+          Seus produtos, preços e estoque vêm com você; clientes, por planilha. O histórico de pedidos e as notas antigas ficam lá (exporte os XMLs). Durante o teste, dá para manter o sistema antigo ligado.
         </p>
       </div>
       <div class="lg:justify-self-end">
-        <a href="/para/quem-usa-bling-ou-tiny" class="btn-primario">Conhecer o plano Conecta</a>
+        <a href="/trocar-de-sistema" class="btn-primario">Ver como trocar de sistema</a>
       </div>
     </div>
   </section>
@@ -183,7 +183,7 @@ const faq = [
     <ol class="mt-8 grid gap-4 md:grid-cols-3">
       {[
         ["Crie sua conta", CADASTRO_ABERTO ? "Teste de 14 dias, sem cartão." : "O cadastro abre em janeiro de 2027. Antes disso, entre na lista de espera."],
-        ["Traga seus produtos", "Importe uma planilha, dê entrada numa nota de compra pelo XML ou conecte o Bling, o Tiny, o Mercado Livre ou a Nuvemshop."],
+        ["Traga seus produtos", "Importe uma planilha, dê entrada numa nota de compra pelo XML, traga do seu sistema atual ou conecte o Mercado Livre e a Nuvemshop."],
         ["Venda e emita a primeira nota", "Para emitir nota, você precisa do certificado digital A1 da empresa. Dá para testar antes em ambiente de homologação."],
       ].map(([t, d], i) => (
         <li class="cartao">

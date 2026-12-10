@@ -1,7 +1,7 @@
 import { CADASTRO_ABERTO, URL_CADASTRO, WHATSAPP, EMAIL } from "../config";
-import { planoPorCodigo } from "../data/planos";
+import { planoPorCodigo, nomesDosPlanos, PLANO_PADRAO, type CodigoPlano } from "../data/planos";
 
-export type CodigoPlano = "hub" | "loja" | "completo";
+export type { CodigoPlano };
 
 function nomePlano(plano?: CodigoPlano) {
   return plano ? planoPorCodigo(plano)?.nome : undefined;
@@ -10,7 +10,7 @@ function nomePlano(plano?: CodigoPlano) {
 /** Mensagem pronta para o WhatsApp da lista de espera. */
 export function mensagemListaEspera(plano?: CodigoPlano) {
   const nome = nomePlano(plano);
-  const interesse = nome ? `Plano de interesse: ${nome}.` : "Plano de interesse: ainda estou decidindo entre Conecta, Loja e Completo.";
+  const interesse = nome ? `Plano de interesse: ${nome}.` : `Plano de interesse: ainda estou decidindo (${nomesDosPlanos()}).`;
   return `Olá! Quero entrar na lista de espera dos Clientes Fundadores da Reobote. ${interesse}`;
 }
 
@@ -36,7 +36,7 @@ export function ctaPrincipal(plano?: CodigoPlano) {
   if (CADASTRO_ABERTO) {
     return {
       rotulo: "Testar grátis por 14 dias",
-      href: `${URL_CADASTRO}?plano=${plano ?? "loja"}`,
+      href: `${URL_CADASTRO}?plano=${plano ?? PLANO_PADRAO}`,
       externo: false,
       cadastro: true,
     };

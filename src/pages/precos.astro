@@ -7,50 +7,10 @@ import Check from "../components/Check.astro";
 import Faq from "../components/Faq.astro";
 import { CADASTRO_ABERTO, AVISO_ABERTURA, EMPRESA } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
+import { PLANOS, COMPARATIVO, brl, nomesDosPlanos, assistidaPorPlano, type Celula } from "../data/planos";
 
-type Celula = boolean | string;
-const tabela: { grupo: string; linhas: [string, Celula, Celula, Celula][] }[] = [
-  {
-    grupo: "Preço",
-    linhas: [
-      ["Mensalidade", "R$ 119", "R$ 179", "R$ 399"],
-      ["Cliente fundador (12 primeiros meses)", "R$ 83", "R$ 125", "R$ 279"],
-    ],
-  },
-  {
-    grupo: "Limites",
-    linhas: [
-      ["Usuários", "até 3", "até 10", "até 30"],
-      ["Notas fiscais por mês (NF-e + NFC-e)", "não emite", "500", "1.500"],
-      ["Assistente e automações de IA (limite diário de uso)", "incluído", "incluído", "incluído, em dobro"],
-      ["Várias empresas na mesma conta", false, false, true],
-      ["Pedidos de venda", "sem limite", "sem limite", "sem limite"],
-    ],
-  },
-  {
-    grupo: "Funcionalidades",
-    linhas: [
-      ["Catálogo de produtos e estoque", true, true, true],
-      ["Importar e exportar produtos por planilha", true, true, true],
-      ["Bling e Tiny (produtos, preços e estoque)", true, true, true],
-      ["Mercado Livre e Nuvemshop", true, true, true],
-      ["Entrada de nota de compra pelo XML", false, true, true],
-      ["Clientes e pedidos de venda", false, true, true],
-      ["NF-e e NFC-e (somente Simples Nacional)", false, true, true],
-      ["Frente de caixa (PDV) no navegador", false, true, true],
-    ],
-  },
-  {
-    grupo: "Atendimento",
-    linhas: [
-      ["Meta de primeira resposta do suporte", "1 dia útil", "1 dia útil", "4 horas úteis"],
-      ["Incidente crítico (sistema fora do ar, nota que não sai, PDV parado)", "2 horas úteis", "2 horas úteis", "2 horas úteis"],
-      ["Sessão de boas-vindas de 30 min", "só fundadores", "só fundadores", true],
-      ["Implantação self-service (passo a passo, artigos e vídeos)", "grátis", "grátis", "grátis"],
-      ["Implantação assistida (opcional)", "R$ 690", "R$ 690", "R$ 990"],
-    ],
-  },
-];
+const precosDescricao = PLANOS.map((p) => `${p.nome} ${brl(p.preco)}`).join(", ");
+const valor = (l: { chave?: string; todos?: Celula }, p: (typeof PLANOS)[number]): Celula => (l.chave ? p.tabela[l.chave] : l.todos ?? "");
 
 const regras = [
   {
@@ -96,20 +56,20 @@ const regras = [
 const faq = [
   { p: "Posso trocar de plano depois?", r: "Sim. Subir de plano vale na hora, com cobrança proporcional. Descer de plano vale no mês seguinte. Se os seus dados passarem do limite do plano novo, nada é apagado; só novas inclusões acima do limite ficam bloqueadas." },
   { p: "Tem plano anual?", r: "Ainda não. No lançamento, só o plano mensal." },
-  { p: "O que é a implantação assistida?", r: "São duas sessões de 1 hora por vídeo, com preparo: conexão do Bling ou do Tiny, importação de produtos e clientes, cadastro do certificado A1 e a primeira nota em homologação junto com você. Não inclui decidir a tributação nem o NCM dos produtos. Temos 4 vagas por mês. Custa R$ 690 (Conecta e Loja) ou R$ 990 (Completo ou várias empresas)." },
+  { p: "O que é a implantação assistida?", r: `São duas sessões de 1 hora por vídeo, com preparo: migração de produtos, preços e estoque do seu sistema atual, importação de clientes, cadastro do certificado A1 e a primeira nota em homologação junto com você. Não inclui decidir a tributação nem o NCM dos produtos. Temos 4 vagas por mês. Custa ${assistidaPorPlano()}.` },
   { p: "Quem usa Millennium pode contratar?", r: 'A integração com o Millennium é um serviço à parte, sob orçamento. Veja a página de <a href="/consultoria">consultoria</a>.' },
   { p: "A IA tem custo extra?", r: "Não. O assistente e as automações de IA estão incluídos em todos os planos, com um limite diário de uso. Quando o limite do dia acaba, as regras automáticas continuam e os textos feitos pela IA voltam no dia seguinte." },
 ];
 ---
 <Base
   titulo="Preços e planos"
-  descricao="Conecta R$ 119, Loja R$ 179 e Completo R$ 399 por mês. Teste de 14 dias sem cartão, cancelamento pela tela sem multa e 7 dias de desistência. NF-e e NFC-e somente para o Simples Nacional."
+  descricao={`${precosDescricao} por mês. Teste de 14 dias sem cartão, cancelamento pela tela sem multa e 7 dias de desistência. NF-e e NFC-e somente para o Simples Nacional.`}
   jsonLd={[softwareApplication, faqPage(faq)]}
 >
   <Introducao
     trilha={[{ href: "", rotulo: "Preços" }]}
     titulo="Preços simples, por mês, sem fidelidade."
-    texto="Três planos. Todos com assistente de IA incluído e teste de 14 dias sem cartão."
+    texto={`Planos ${nomesDosPlanos()}. Todos com assistente de IA incluído e teste de 14 dias sem cartão.`}
   >
     {!CADASTRO_ABERTO && (
       <p class="mt-5 inline-flex rounded-lg border border-violet-200 bg-white px-4 py-2 text-sm font-semibold text-marca">{AVISO_ABERTURA} Entre na lista de espera e garanta a condição de fundador.</p>
@@ -128,27 +88,33 @@ const faq = [
     <div class="container-site py-12 sm:py-16">
       <h2 class="titulo-secao">Compare os planos</h2>
       <div class="mt-8 overflow-x-auto rounded-xl border border-borda bg-white">
-        <table class="w-full min-w-[40rem] text-left text-sm">
-          <caption class="sr-only">Comparação dos planos Conecta, Loja e Completo</caption>
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <caption class="sr-only">Comparação dos planos {nomesDosPlanos()}</caption>
           <thead class="bg-white">
             <tr class="border-b border-borda">
               <th scope="col" class="p-4 font-semibold">Item</th>
-              <th scope="col" class="p-4 text-center font-semibold">Conecta</th>
-              <th scope="col" class="bg-marca-suave p-4 text-center font-semibold text-marca">Loja</th>
-              <th scope="col" class="p-4 text-center font-semibold">Completo</th>
+              {PLANOS.map((p) => <th scope="col" class:list={["p-4 text-center font-semibold", p.destaque && "bg-marca-suave text-marca"]}>{p.nome}</th>)}
             </tr>
           </thead>
-          {tabela.map((g) => (
+          <tbody>
+            <tr><th scope="colgroup" colspan={PLANOS.length + 1} class="bg-fundo px-4 py-2 text-xs font-semibold tracking-wide text-slate-600 uppercase">Preço</th></tr>
+            <tr class="border-t border-borda"><th scope="row" class="p-4 font-normal text-slate-700">Mensalidade</th>{PLANOS.map((p) => <td class:list={["p-4 text-center font-semibold", p.destaque && "bg-marca-suave/60"]}>{brl(p.preco)}</td>)}</tr>
+            <tr class="border-t border-borda"><th scope="row" class="p-4 font-normal text-slate-700">Cliente fundador (12 primeiros meses)</th>{PLANOS.map((p) => <td class:list={["p-4 text-center", p.destaque && "bg-marca-suave/60"]}>{brl(p.precoFundador)}</td>)}</tr>
+          </tbody>
+          {COMPARATIVO.map((g) => (
             <tbody>
-              <tr><th scope="colgroup" colspan="4" class="bg-fundo px-4 py-2 text-xs font-semibold tracking-wide text-slate-600 uppercase">{g.grupo}</th></tr>
-              {g.linhas.map(([rotulo, ...cels]) => (
+              <tr><th scope="colgroup" colspan={PLANOS.length + 1} class="bg-fundo px-4 py-2 text-xs font-semibold tracking-wide text-slate-600 uppercase">{g.grupo}</th></tr>
+              {g.linhas.map((l) => (
                 <tr class="border-t border-borda">
-                  <th scope="row" class="p-4 font-normal text-slate-700">{rotulo}</th>
-                  {cels.map((c, i) => (
-                    <td class:list={["p-4 text-center", i === 1 && "bg-marca-suave/60"]}>
-                      {c === true ? <span class="inline-flex"><Check /><span class="sr-only">Sim</span></span> : c === false ? <span class="inline-flex"><Check tipo="nao" /><span class="sr-only">Não</span></span> : c}
-                    </td>
-                  ))}
+                  <th scope="row" class="p-4 font-normal text-slate-700">{l.rotulo}</th>
+                  {PLANOS.map((p) => {
+                    const c = valor(l, p);
+                    return (
+                      <td class:list={["p-4 text-center", p.destaque && "bg-marca-suave/60"]}>
+                        {c === true ? <span class="inline-flex"><Check /><span class="sr-only">Sim</span></span> : c === false ? <span class="inline-flex"><Check tipo="nao" /><span class="sr-only">Não</span></span> : c}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>

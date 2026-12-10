@@ -5,7 +5,7 @@ export const softwareApplication = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Reobote",
-  description: `${DESCRITOR}: estoque, nota fiscal (NF-e e NFC-e somente Simples Nacional), PDV, Mercado Livre, Nuvemshop, Bling e Tiny, com assistente de IA.`,
+  description: `${DESCRITOR}: estoque, nota fiscal (NF-e e NFC-e somente Simples Nacional), PDV, Mercado Livre e Nuvemshop, com assistente de IA.`,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   inLanguage: "pt-BR",

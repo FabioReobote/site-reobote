@@ -7,7 +7,7 @@ import Check from "./Check.astro";
 interface Props { resumido?: boolean }
 const { resumido = false } = Astro.props;
 ---
-<div class="grid gap-6 lg:grid-cols-3">
+<div class:list={["mx-auto grid gap-6", PLANOS.length >= 3 ? "lg:grid-cols-3" : "max-w-4xl md:grid-cols-2"]}>
   {PLANOS.map((p) => {
     const cta = ctaPrincipal(p.codigo);
     return (
