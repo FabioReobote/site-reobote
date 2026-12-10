@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { titulo, descricao, tituloOg, imagemOg = "/og.png", jsonLd = [], semIndexar = false } = Astro.props;
-const caminho = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+const caminho = Astro.url.pathname.replace(/\.html$/, "").replace(/(^|\/)index$/, "").replace(/\/$/, "");
 const canonical = caminho === "" ? `${SITE_URL}/` : `${SITE_URL}${caminho}`;
 const tituloCompleto = titulo.includes(PRODUTO) ? titulo : `${titulo} | ${PRODUTO}`;
 const robots = !INDEXAR || semIndexar ? "noindex, nofollow" : undefined;
