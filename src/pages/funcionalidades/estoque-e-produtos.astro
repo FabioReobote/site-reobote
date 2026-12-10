@@ -1,5 +1,6 @@
 ---
 import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import Tela from "../../components/Tela.astro";
 import MockEstoque from "../../components/mockups/MockEstoque.astro";
 ---
 <PaginaFuncionalidade
@@ -29,9 +30,8 @@ import MockEstoque from "../../components/mockups/MockEstoque.astro";
   ]}
   planos="Todos os planos."
   aindaNao={[
-    "Baixar automaticamente as notas de compra da Sefaz (hoje você envia o XML)",
     "Etiquetas e envios",
   ]}
 >
-  <MockEstoque />
+  <Tela nome="estoque" titulo="Produtos e estoque" alt="Lista de produtos com variações e saldo por local"><MockEstoque /></Tela>
 </PaginaFuncionalidade>

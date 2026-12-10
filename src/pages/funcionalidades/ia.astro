@@ -1,5 +1,6 @@
 ---
 import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import Tela from "../../components/Tela.astro";
 import MockIa from "../../components/mockups/MockIa.astro";
 ---
 <PaginaFuncionalidade
@@ -22,10 +23,11 @@ import MockIa from "../../components/mockups/MockIa.astro";
       "Responde perguntas sobre vendas, estoque e notas da sua empresa",
     ]},
     { titulo: "Como você controla", itens: [
-      "Cada automação pode só sugerir ou executar, do jeito que você configurar",
+      "Alertas e resumo podem ir direto para o painel e o e-mail. As outras automações só sugerem, e você aprova",
       "Mudanças de preço e compras sempre passam pela sua aprovação",
+      "Você liga as automações que quiser. A sugestão de reposição melhora depois das primeiras semanas de vendas no sistema",
       "A IA pode errar: revise as sugestões antes de usar",
-      "Cada plano tem um limite diário de uso. Quando ele acaba, as regras automáticas continuam e os textos feitos pela IA voltam no dia seguinte.",
+      "Cada plano tem um limite diário de uso. As automações que não usam IA continuam funcionando mesmo depois do limite, e os textos feitos pela IA voltam no dia seguinte.",
     ]},
   ]}
   planos="Assistente e automações de IA incluídos em todos os planos, com limite diário de uso. O limite cresce do Essencial para o Loja, e no Completo é o dobro do Loja."
@@ -34,5 +36,5 @@ import MockIa from "../../components/mockups/MockIa.astro";
     "Acertar sempre: a IA pode errar, e por isso a decisão final é sua",
   ]}
 >
-  <MockIa />
+  <Tela nome="ia" titulo="Sugestões da IA" alt="Reposição sugerida pela IA, aguardando aprovação"><MockIa /></Tela>
 </PaginaFuncionalidade>

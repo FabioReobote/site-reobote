@@ -1,13 +1,17 @@
-// FONTE ÚNICA dos planos do site: preços (/precos, home, cartões), tabela comparativa,
-// Clientes Fundadores e dados estruturados (JSON-LD) leem daqui.
+// FONTE ÚNICA dos planos do site: preços (/precos, home, cartões), tabela comparativa
+// e dados estruturados (JSON-LD) leem daqui.
 // Para mudar a linha de planos, edite só este arquivo. O layout aceita 2 ou 3 planos.
 //
-// Linha vigente: ADENDO de 10/12/2026 (ATA_2026-12-10_ADENDO_SEM_CONECTA.md):
-// Essencial R$ 99 · Loja R$ 179 · Completo R$ 399. O plano Conecta (código "hub") saiu:
-// a Reobote concorre com outros sistemas de gestão, que aparecem só como origem de dados
-// na troca de sistema (/trocar-de-sistema). Financeiro e NFS-e não aparecem no site até
-// o CPO verificar e estarem em produção.
+// Linha vigente (adendos de 10/12/2026): Essencial R$ 99 · Loja R$ 179 · Completo R$ 399,
+// preço de lista, sem desconto. Outros sistemas de gestão aparecem só como origem de dados
+// na troca de sistema (/trocar-de-sistema). Financeiro e NFS-e não aparecem nas páginas de
+// venda até o CPO verificar e estarem em produção (só em /o-que-vem-ai, "em validação").
 // O `codigo` é o que vai no ?plano= do cadastro.
+
+import { CONDICAO_LANCAMENTO_VIGENTE } from "../config";
+
+/** Sessão grátis de implantação no Essencial e no Loja: só pela condição de lançamento. */
+const CONDICAO: boolean | string = CONDICAO_LANCAMENTO_VIGENTE ? "condição de lançamento (até 31/03/2027)" : false;
 
 export type CodigoPlano = "essencial" | "loja" | "completo";
 
@@ -18,7 +22,6 @@ export type Plano = {
   codigo: CodigoPlano;
   nome: string;
   preco: number; // R$ por mês
-  precoFundador: number; // 30% de desconto por 12 meses (ata 2.3)
   paraQuem: string;
   destaque?: boolean;
   /** Itens do cartão de preço. */
@@ -33,7 +36,6 @@ export const PLANOS: Plano[] = [
     codigo: "essencial",
     nome: "Essencial",
     preco: 99,
-    precoFundador: 69,
     paraQuem: "Para a loja que vende principalmente no Mercado Livre e na Nuvemshop, sem caixa no balcão.",
     itens: [
       "Catálogo de produtos e estoque",
@@ -50,9 +52,8 @@ export const PLANOS: Plano[] = [
       notas: "100",
       ia: "incluído",
       pdv: false,
-      variasEmpresas: false,
       suporte: "1 dia útil",
-      sessao: "só fundadores",
+      sessao: CONDICAO,
       assistida: "R$ 690",
     },
   },
@@ -60,7 +61,6 @@ export const PLANOS: Plano[] = [
     codigo: "loja",
     nome: "Loja",
     preco: 179,
-    precoFundador: 125,
     paraQuem: "Para a loja do Simples Nacional que quer tudo num lugar: balcão, nota fiscal e internet.",
     destaque: true,
     itens: [
@@ -75,9 +75,8 @@ export const PLANOS: Plano[] = [
       notas: "500",
       ia: "incluído, limite maior",
       pdv: true,
-      variasEmpresas: false,
       suporte: "1 dia útil",
-      sessao: "só fundadores",
+      sessao: CONDICAO,
       assistida: "R$ 690",
     },
   },
@@ -85,15 +84,13 @@ export const PLANOS: Plano[] = [
     codigo: "completo",
     nome: "Completo",
     preco: 399,
-    precoFundador: 279,
-    paraQuem: "Para quem tem mais gente, mais notas ou mais de uma empresa.",
+    paraQuem: "Para a loja com mais gente, mais notas e resposta mais rápida do suporte.",
     itens: [
       "Tudo do Loja",
-      "Várias empresas na mesma conta",
       "Até 1.500 notas por mês (NF-e e NFC-e, somente Simples Nacional)",
       "Limite diário de IA em dobro, comparado ao Loja",
       "Primeira resposta do suporte em até 4 horas úteis (meta)",
-      "Sessão de boas-vindas de 30 minutos, grátis",
+      "Sessão de implantação de 30 minutos, grátis",
       "Até 30 usuários",
     ],
     tabela: {
@@ -101,7 +98,6 @@ export const PLANOS: Plano[] = [
       notas: "1.500",
       ia: "incluído, o dobro do Loja",
       pdv: true,
-      variasEmpresas: true,
       suporte: "4 horas úteis",
       sessao: true,
       assistida: "R$ 990",
@@ -117,7 +113,6 @@ export const COMPARATIVO: { grupo: string; linhas: { rotulo: string; chave?: str
       { rotulo: "Usuários", chave: "usuarios" },
       { rotulo: "Notas fiscais por mês (NF-e + NFC-e)", chave: "notas" },
       { rotulo: "Assistente e automações de IA (limite diário de uso)", chave: "ia" },
-      { rotulo: "Várias empresas na mesma conta", chave: "variasEmpresas" },
       { rotulo: "Pedidos de venda", todos: "sem limite" },
     ],
   },
@@ -131,7 +126,7 @@ export const COMPARATIVO: { grupo: string; linhas: { rotulo: string; chave?: str
       { rotulo: "NF-e e NFC-e (somente Simples Nacional)", todos: true },
       { rotulo: "Frente de caixa (PDV) no navegador", chave: "pdv" },
       { rotulo: "Mercado Livre e Nuvemshop", todos: true },
-      { rotulo: "Troca de sistema por conta própria (produtos, preços e estoque)", todos: "grátis" },
+      { rotulo: "Troca de sistema por conta própria (produtos e preços)", todos: "grátis" },
     ],
   },
   {
@@ -139,8 +134,8 @@ export const COMPARATIVO: { grupo: string; linhas: { rotulo: string; chave?: str
     linhas: [
       { rotulo: "Meta de primeira resposta do suporte", chave: "suporte" },
       { rotulo: "Incidente crítico (sistema fora do ar, nota que não sai, PDV parado)", todos: "2 horas úteis" },
-      { rotulo: "Sessão de boas-vindas de 30 min", chave: "sessao" },
-      { rotulo: "Implantação self-service (passo a passo, artigos e vídeos)", todos: "grátis" },
+      { rotulo: "Sessão de implantação de 30 min", chave: "sessao" },
+      { rotulo: "Implantação por conta própria", todos: "grátis" },
       { rotulo: "Migração e implantação assistida (opcional)", chave: "assistida" },
     ],
   },
@@ -163,12 +158,6 @@ export const nomesDosPlanos = () => {
 /** Texto dos usuários por plano, ex.: "até 10 no Loja e até 30 no Completo". */
 export const usuariosPorPlano = () => {
   const t = PLANOS.map((p) => `${p.tabela.usuarios} no ${p.nome}`);
-  return t.length > 1 ? `${t.slice(0, -1).join(", ")} e ${t[t.length - 1]}` : t[0];
-};
-
-/** Preços de fundador, ex.: "Loja por R$ 125 e Completo por R$ 279". */
-export const fundadoresPorPlano = () => {
-  const t = PLANOS.map((p) => `${p.nome} por ${brl(p.precoFundador)}`);
   return t.length > 1 ? `${t.slice(0, -1).join(", ")} e ${t[t.length - 1]}` : t[0];
 };
 

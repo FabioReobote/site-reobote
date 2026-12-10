@@ -1,6 +1,7 @@
 ---
-import { CADASTRO_ABERTO, URL_APP, DESCRITOR } from "../config";
+import { CADASTRO_ABERTO, URL_APP, PRODUTO } from "../config";
 import { ctaPrincipal } from "../lib/cta";
+import Logo from "./Logo.astro";
 
 const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
 const menu = [
@@ -12,14 +13,13 @@ const menu = [
 ];
 const ativo = (href: string) => atual === href || atual.startsWith(href + "/");
 const cta = ctaPrincipal();
-const rotuloCurto = CADASTRO_ABERTO ? "Testar grátis" : "Lista de espera";
+const novaAba = !CADASTRO_ABERTO ? " (abre o WhatsApp em nova aba)" : "";
 ---
 <header class="sticky top-0 z-40 border-b border-borda bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
   <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Pular para o conteúdo</a>
-  <div class="container-site flex h-16 items-center gap-4">
-    <a href="/" class="flex shrink-0 items-center gap-3" aria-label="Reobote, página inicial">
-      <img src="/logo-reobote.png" alt="Reobote" width="134" height="32" class="h-7 w-auto sm:h-8" />
-      <span class="hidden border-l border-borda pl-3 text-xs leading-tight text-slate-600 2xl:block">{DESCRITOR}</span>
+  <div class="container-site flex h-16 items-center gap-2 sm:gap-4">
+    <a href="/" class="shrink-0" aria-label={`${PRODUTO}, página inicial`}>
+      <Logo />
     </a>
 
     <nav aria-label="Menu principal" class="ml-auto hidden lg:block">
@@ -36,18 +36,18 @@ const rotuloCurto = CADASTRO_ABERTO ? "Testar grátis" : "Lista de espera";
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-2 lg:ml-2">
+    <div class="ml-auto flex items-center gap-1.5 sm:gap-2 lg:ml-2">
       {CADASTRO_ABERTO && <a href={URL_APP} class="hidden rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:text-marca sm:inline-flex">Entrar</a>}
       <a
         href={cta.href}
-        class="btn-primario hidden !min-h-10 !px-4 sm:inline-flex"
+        class="btn-primario !min-h-10 !px-2.5 !text-[12.5px] sm:!px-4 sm:!text-sm"
         data-cadastro={cta.cadastro ? "" : undefined}
         target={cta.externo ? "_blank" : undefined}
         rel={cta.externo ? "noopener" : undefined}
-      >{rotuloCurto}{!CADASTRO_ABERTO && <span class="sr-only"> (abre o WhatsApp em nova aba)</span>}</a>
+      >{cta.rotuloCurto}{novaAba && <span class="sr-only">{novaAba}</span>}</a>
 
       <details class="relative lg:hidden" id="menu-movel">
-        <summary class="flex h-10 w-10 items-center justify-center rounded-md border border-borda text-tinta" aria-label="Abrir menu">
+        <summary class="flex h-10 w-9 items-center justify-center rounded-md border sm:w-10 border-borda text-tinta" aria-label="Abrir menu">
           <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </summary>
         <nav aria-label="Menu" class="absolute right-0 mt-2 w-72 rounded-xl border border-borda bg-white p-2 shadow-xl">
@@ -56,11 +56,7 @@ const rotuloCurto = CADASTRO_ABERTO ? "Testar grátis" : "Lista de espera";
             {menu.map((m) => (
               <li><a href={m.href} aria-current={ativo(m.href) ? "page" : undefined} class:list={["block rounded-md px-3 py-3 font-medium hover:bg-fundo", ativo(m.href) ? "text-marca" : "text-slate-700"]}>{m.rotulo}</a></li>
             ))}
-            <li><a href="/clientes-fundadores" class="block rounded-md px-3 py-3 font-medium text-slate-700 hover:bg-fundo">Clientes Fundadores</a></li>
             {CADASTRO_ABERTO && <li><a href={URL_APP} class="block rounded-md px-3 py-3 font-medium text-slate-700 hover:bg-fundo">Entrar</a></li>}
-            <li class="p-2">
-              <a href={cta.href} class="btn-primario w-full" data-cadastro={cta.cadastro ? "" : undefined} target={cta.externo ? "_blank" : undefined} rel={cta.externo ? "noopener" : undefined}>{cta.rotulo}</a>
-            </li>
           </ul>
         </nav>
       </details>

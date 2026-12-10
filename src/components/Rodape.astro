@@ -1,6 +1,7 @@
 ---
-import { EMAIL, EMPRESA, WHATSAPP_EXIBICAO, DESCRITOR, ASSINATURA } from "../config";
+import { EMAIL, EMAIL_PRIVACIDADE, EMPRESA, EMPRESA_NOME, PRODUTO, WHATSAPP_EXIBICAO, ASSINATURA } from "../config";
 import { linkWhatsApp } from "../lib/cta";
+import Logo from "./Logo.astro";
 
 const colunas = [
   {
@@ -12,15 +13,9 @@ const colunas = [
       ["/funcionalidades/pdv", "PDV"],
       ["/funcionalidades/mercado-livre-e-nuvemshop", "Mercado Livre e Nuvemshop"],
       ["/funcionalidades/ia", "Inteligência artificial"],
+      ["/trocar-de-sistema", "Trocar de sistema"],
       ["/precos", "Preços"],
       ["/o-que-vem-ai", "O que vem aí"],
-    ],
-  },
-  {
-    titulo: "Para quem",
-    links: [
-      ["/trocar-de-sistema", "Trocar de sistema"],
-      ["/clientes-fundadores", "Clientes Fundadores"],
     ],
   },
   {
@@ -36,14 +31,14 @@ const colunas = [
 const ano = new Date().getFullYear();
 ---
 <footer class="border-t border-borda bg-fundo">
-  <div class="container-site grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
+  <div class="container-site grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
     <div class="lg:col-span-2">
-      <img src="/logo-reobote.png" alt="Reobote" width="134" height="32" class="h-8 w-auto" loading="lazy" />
-      <p class="mt-3 text-sm text-slate-600">{DESCRITOR}. {ASSINATURA}</p>
+      <Logo tamanho="grande" />
+      <p class="mt-3 text-sm text-slate-600">{ASSINATURA}</p>
       <div class="mt-6 space-y-1 text-sm text-slate-700">
         <p class="font-semibold text-tinta">Fale com a gente</p>
         <p>E-mail: <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-        <p>WhatsApp: <a class="link" href={linkWhatsApp("Olá! Vim pelo site da Reobote.")} target="_blank" rel="noopener">{WHATSAPP_EXIBICAO}</a></p>
+        <p>WhatsApp: <a class="link" href={linkWhatsApp(`Olá! Vim pelo site do ${PRODUTO}.`)} target="_blank" rel="noopener">{WHATSAPP_EXIBICAO}</a></p>
         <p class="text-slate-600">{EMPRESA.horario}. Sem atendimento no fim de semana.</p>
       </div>
     </div>
@@ -61,9 +56,10 @@ const ano = new Date().getFullYear();
   <div class="border-t border-borda">
     <div class="container-site flex flex-col gap-4 py-6 text-xs leading-5 text-slate-600 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <p><strong class="font-semibold text-slate-700">{EMPRESA.razaoSocial}</strong> · CNPJ {EMPRESA.cnpj}</p>
+        <p>{PRODUTO} é um produto da <strong class="font-semibold text-slate-700">{EMPRESA.nomeLegivel}</strong> ({EMPRESA.razaoSocial}) · CNPJ {EMPRESA.cnpj}</p>
         <p>{EMPRESA.endereco}</p>
-        <p>Canal de privacidade (encarregado): <a class="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> · © {ano} Reobote</p>
+        <p>Canal de comunicação com titulares (LGPD): <a class="underline" href={`mailto:${EMAIL_PRIVACIDADE}`}>{EMAIL_PRIVACIDADE}</a> · © {ano} {EMPRESA_NOME}</p>
+        <p class="mt-2 max-w-3xl">Mercado Livre, Nuvemshop, Shopify e Millennium são marcas de seus respectivos titulares. A {EMPRESA_NOME} não é afiliada, parceira nem endossada por essas empresas; os nomes são citados para identificar os sistemas com que você pode conectar sua conta.</p>
       </div>
       <nav aria-label="Documentos legais">
         <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm">

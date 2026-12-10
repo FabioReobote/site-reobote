@@ -8,9 +8,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/checar-palavras.mjs && astro build",
     "preview": "astro preview",
-    "og": "node scripts/gerar-og.mjs"
+    "og": "node scripts/gerar-og.mjs",
+    "checar": "node scripts/checar-palavras.mjs",
+    "telas": "node scripts/copiar-telas.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

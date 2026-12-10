@@ -1,19 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
-import { EMPRESA, EMAIL, WHATSAPP_EXIBICAO, DESCRITOR } from "../config";
+import { EMPRESA, EMAIL, WHATSAPP_EXIBICAO, DESCRITOR, PRODUTO } from "../config";
 ---
-<Base titulo="Sobre a Reobote" descricao="A Reobote é uma empresa de São Paulo que faz um sistema de gestão com IA para lojas e projetos sob medida de integração e dados para o varejo.">
-  <Introducao trilha={[{ href: "", rotulo: "Sobre" }]} titulo="Sobre a Reobote" texto={`A Reobote é uma empresa de São Paulo que faz o Reobote, ${DESCRITOR.toLowerCase()}, e projetos sob medida de integração e dados para o varejo.`} />
+<Base titulo="Sobre a Reobote" descricao="A Reobote é uma empresa de São Paulo que faz o Reobote Nexo, sistema de gestão com IA para lojas, e projetos sob medida de integração e dados para o varejo.">
+  <Introducao trilha={[{ href: "", rotulo: "Sobre" }]} titulo="Sobre a Reobote" texto={`A Reobote é uma empresa de São Paulo que faz o ${PRODUTO}, ${DESCRITOR.toLowerCase()}, e projetos sob medida de integração e dados para o varejo.`} />
 
   <section class="container-site grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
     <div class="space-y-5 text-lg leading-8 text-slate-700">
       <h2 class="titulo-secao text-tinta">O que fazemos</h2>
-      <p><strong class="text-tinta">Sistema de gestão para lojas.</strong> Estoque, nota fiscal para o Simples Nacional, frente de caixa, Mercado Livre e Nuvemshop num lugar só, com uma IA que sugere o que fazer e deixa a decisão com você. <a href="/funcionalidades" class="link">Ver funcionalidades</a>.</p>
+      <p><strong class="text-tinta">{PRODUTO}, o sistema de gestão para lojas.</strong> Estoque, nota fiscal para o Simples Nacional, frente de caixa, Mercado Livre e Nuvemshop num lugar só, com uma IA que sugere o que fazer e deixa a decisão com você. <a href="/funcionalidades" class="link">Ver funcionalidades</a>.</p>
       <p><strong class="text-tinta">Projetos sob medida.</strong> Integração com o ERP Millennium e a Shopify, painéis de dados e automações, sob orçamento. <a href="/consultoria" class="link">Ver consultoria</a>.</p>
       <h2 class="titulo-secao pt-4 text-tinta">Como trabalhamos</h2>
-      <p>Somos uma empresa pequena e dizemos isso abertamente. No começo, quem atende o suporte e faz as sessões de boas-vindas é quem constrói o sistema.</p>
-      <p>Preferimos mostrar o que o sistema faz e o que ainda não faz a prometer o que não existe. Por isso mantemos a página <a href="/o-que-vem-ai" class="link">O que vem aí</a> e não publicamos depoimentos, números ou logos de clientes que não tenhamos de verdade.</p>
+      <p>Quem atende o suporte e faz as sessões de implantação é quem constrói o sistema. Preferimos mostrar o que o sistema faz e o que ainda não faz a prometer o que não existe. Por isso mantemos a página <a href="/o-que-vem-ai" class="link">O que vem aí</a> e não publicamos depoimentos, números ou logos de clientes que não tenhamos de verdade.</p>
     </div>
     <aside class="cartao h-fit">
       <h2 class="text-lg font-bold">Dados da empresa</h2>

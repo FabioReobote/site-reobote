@@ -1,0 +1,26 @@
+---
+// Espaço de imagem do sistema. Se existir public/telas/<nome>.png (captura real da empresa de
+// demonstração, copiada de site-insumos/telas com `npm run telas`), mostra a captura numa
+// moldura de navegador com o selo "Dados de demonstração". Senão, mostra a ilustração
+// passada no slot (com o selo "Ilustração · dados fictícios").
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { PRODUTO } from "../config";
+interface Props { nome: string; titulo: string; alt: string; class?: string; prioridade?: boolean }
+const { nome, titulo, alt, prioridade = false } = Astro.props;
+const arquivo = `/telas/${nome}.png`;
+// O build roda na raiz do projeto (npm run build).
+const existe = existsSync(join(process.cwd(), "public", "telas", `${nome}.png`));
+---
+{existe ? (
+  <figure class:list={["mock", Astro.props.class]}>
+    <div class="mock-barra" aria-hidden="true">
+      <span class="ponto"></span><span class="ponto"></span><span class="ponto"></span>
+      <span class="ml-2 truncate text-[11px] font-medium text-slate-500">{PRODUTO} · {titulo}</span>
+    </div>
+    <img src={arquivo} alt={alt} class="block h-auto w-full" loading={prioridade ? "eager" : "lazy"} fetchpriority={prioridade ? "high" : undefined} decoding="async" />
+    <span class="selo-ilustracao" aria-hidden="true">Dados de demonstração</span>
+  </figure>
+) : (
+  <div class={Astro.props.class}><slot /></div>
+)}

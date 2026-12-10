@@ -1,7 +1,7 @@
 ---
 import { PLANOS, brl } from "../data/planos";
 import { ctaPrincipal } from "../lib/cta";
-import { CADASTRO_ABERTO } from "../config";
+import { CADASTRO_ABERTO, TESTE_DIAS } from "../config";
 import Check from "./Check.astro";
 
 interface Props { resumido?: boolean }
@@ -19,10 +19,7 @@ const { resumido = false } = Astro.props;
           <span class="text-4xl font-bold tracking-tight">{brl(p.preco)}</span>
           <span class="text-slate-600">/mês</span>
         </p>
-        <p class="mt-2 rounded-md bg-ok-clara px-3 py-2 text-sm text-green-900">
-          <strong>Cliente fundador: {brl(p.precoFundador)}/mês</strong> nos primeiros 12 meses.{" "}
-          <a href="/clientes-fundadores" class="underline underline-offset-2">Regras</a>
-        </p>
+        <p class="mt-2 text-sm text-slate-600">{TESTE_DIAS} dias grátis, sem cartão.</p>
         {!resumido && (
           <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
             {p.itens.map((i) => <li class="flex gap-2"><Check /><span>{i}</span></li>)}
@@ -37,7 +34,7 @@ const { resumido = false } = Astro.props;
             target={cta.externo ? "_blank" : undefined}
             rel={cta.externo ? "noopener" : undefined}
           >
-            {CADASTRO_ABERTO ? `Testar o ${p.nome} grátis` : `Quero o ${p.nome} como fundador`}
+            {cta.rotuloPlano}
             {!CADASTRO_ABERTO && <span class="sr-only"> (abre o WhatsApp em nova aba)</span>}
           </a>
         </div>

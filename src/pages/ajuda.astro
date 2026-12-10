@@ -2,64 +2,63 @@
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import Faq from "../components/Faq.astro";
-import { AVISO_ABERTURA, EMAIL, WHATSAPP_EXIBICAO, EMPRESA } from "../config";
+import { EMAIL, WHATSAPP_EXIBICAO, EMPRESA, PRODUTO } from "../config";
 import { linkWhatsApp } from "../lib/cta";
 import { faqPage } from "../data/jsonld";
-import { assistidaPorPlano, usuariosPorPlano } from "../data/planos";
+import { usuariosPorPlano } from "../data/planos";
+import { faqTeste } from "../data/faqTeste";
 
 const grupos = [
   {
     titulo: "Começando",
     itens: [
-      { p: "Quando posso começar a usar?", r: `${AVISO_ABERTURA} Até lá, você pode entrar na lista de espera dos <a href="/clientes-fundadores">clientes fundadores</a> pelo WhatsApp ou por e-mail.` },
-      { p: "Preciso de cartão para testar?", r: "Não. O teste é grátis por 14 dias, sem cartão. Ao fim, a conta fica só para consulta até você assinar. Nada é apagado no fim do teste." },
-      { p: "Vocês fazem a implantação?", r: `Você mesmo configura, com um passo a passo dentro do sistema. Se preferir ajuda, existe a implantação assistida paga (${assistidaPorPlano()}), com 4 vagas por mês. No plano Completo e para clientes fundadores, há uma sessão de boas-vindas de 30 minutos, grátis.` },
+      ...faqTeste,
       { p: "Quantos usuários posso ter?", r: `Depende do plano: ${usuariosPorPlano()}.` },
     ],
   },
   {
     titulo: "Vindo de outro sistema",
     itens: [
-      { p: "Uso outro sistema de gestão. Consigo trocar pela Reobote?", r: 'Sim. A gente traz seus produtos, preços e estoque (direto de alguns sistemas ou por planilha), e os clientes entram por planilha. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
-      { p: "Vocês migram meus dados?", r: "Produtos (com variações, código de barras, preço, marca, categoria, fotos e saldo de estoque), sim. Clientes e fornecedores, por planilha. Pedidos, histórico de vendas, notas fiscais antigas, contas a pagar e receber, configuração fiscal e certificado A1 não são trazidos: guarde os XMLs no sistema antigo (a lei exige guardar por 5 anos)." },
+      { p: `Uso outro sistema de gestão. Consigo trocar pelo ${PRODUTO}?`, r: 'Sim. Seus produtos e preços entram por importação: de alguns sistemas, direto pela conexão; de outros, pelo nosso modelo de planilha. Clientes e fornecedores entram por planilha. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
+      { p: "Vocês migram meus dados?", r: "Produtos e preços, sim. Pela conexão direta (de alguns sistemas de gestão), vêm também variações, código de barras, marca, categoria e fotos. Por planilha, vêm os produtos e os preços; as fotos e o saldo de estoque você lança depois, no sistema. Clientes e fornecedores, por planilha. Pedidos, histórico de vendas, notas fiscais antigas, contas a pagar e receber, configuração fiscal e certificado A1 não são trazidos: guarde os XMLs no sistema antigo (a lei exige guardar por 5 anos)." },
     ],
   },
   {
     titulo: "Nota fiscal e PDV",
     itens: [
       { p: "Emite nota fiscal?", r: "Sim: NF-e e NFC-e somente para empresas do <strong>Simples Nacional</strong>, com certificado digital A1, em todos os planos. Lucro Presumido e Lucro Real ainda não." },
-      { p: "Vocês definem meus impostos?", r: "Não. Configuramos o que o seu contador informar. A tributação e o NCM são responsabilidade dele e da sua empresa, que é a emitente das notas." },
+      { p: "Vocês definem meus impostos?", r: "Não. Você (de preferência com o seu contador) informa a configuração fiscal da empresa no sistema: regime, CFOP, NCM e tributação. A sua empresa é a emitente das notas e responde pelo conteúdo fiscal. A Reobote é a ferramenta de emissão e não presta consultoria contábil ou tributária." },
       { p: "Tem PDV para loja física?", r: "Sim, nos planos Loja e Completo (o Essencial não tem frente de caixa). Funciona no navegador, com NFC-e e fechamento cego do caixa. Ainda <strong>não funciona sem internet</strong> e ainda não tem integração com maquininha (TEF): o pagamento com cartão é registrado manualmente." },
     ],
   },
   {
     titulo: "O que tem e o que não tem",
     itens: [
-            { p: "Quais marketplaces e lojas virtuais integra?", r: "Mercado Livre e Nuvemshop. Shopee, Amazon e Magalu ainda não." },
+      { p: "Quais marketplaces e lojas virtuais integra?", r: "Mercado Livre e Nuvemshop. Shopee, Amazon e Magalu ainda não." },
       { p: "Tem aplicativo de celular?", r: "Ainda não. O sistema funciona no navegador do celular, mas a tela é pensada para o computador." },
       { p: "O que a IA faz de verdade?", r: "Ela sugere a reposição de estoque, aponta produtos parados e sugere promoção que respeita sua margem, melhora títulos e descrições, rascunha respostas para o Mercado Livre, avisa sobre problemas (nota rejeitada, pedido parado, queda de vendas) e manda um resumo do negócio. Mudanças de preço e compras nunca são feitas sozinhas: você aprova." },
-      { p: "A IA tem limite?", r: "Sim, cada plano tem um limite diário de uso, sem custo extra. Quando ele acaba, as regras automáticas continuam e o texto feito pela IA volta no dia seguinte." },
+      { p: "A IA tem limite?", r: "Sim, cada plano tem um limite diário de uso, sem custo extra. As automações que não usam IA continuam funcionando mesmo depois do limite, e o texto feito pela IA volta no dia seguinte." },
     ],
   },
   {
     titulo: "Suporte",
     itens: [
-      { p: "Como funciona o suporte?", r: `O atendimento humano é pelo sistema, por e-mail ou por WhatsApp, de segunda a sexta, das 9h às 18h (horário de Brasília), exceto feriados nacionais. A meta de primeira resposta é de até 1 dia útil (até 4 horas úteis no plano Completo). <strong>Não há atendimento no fim de semana.</strong>` },
+      { p: "Como funciona o suporte?", r: `O atendimento humano é por e-mail ou por WhatsApp, de segunda a sexta, das 9h às 18h (horário de Brasília), exceto feriados nacionais. A meta de primeira resposta é de até 1 dia útil (até 4 horas úteis no plano Completo). <strong>Não há atendimento no fim de semana.</strong>` },
       { p: "E se a nota parar de sair ou o sistema cair?", r: "Isso é prioridade máxima em qualquer plano: a meta é responder em até 2 horas úteis. É uma meta de resposta, não um prazo de solução." },
     ],
   },
   {
     titulo: "Conta, cobrança e dados",
     itens: [
-      { p: "Tem fidelidade ou multa para cancelar?", r: 'Não. Você cancela pelo próprio sistema, na tela "Meu plano". Na primeira contratação paga, você tem 7 dias para desistir e receber o valor integral de volta.' },
-      { p: "Se eu cancelar, perco meus dados?", r: 'Antes de cancelar, você pode exportar seus produtos por planilha; os demais dados, sob pedido ao suporte. Depois do cancelamento, a conta fica só para consulta por 90 dias. Antes de qualquer exclusão, avisamos por e-mail com pelo menos 15 dias de antecedência. As regras completas estão nos <a href="/termos">Termos de Uso</a>.' },
-      { p: "Meus dados estão seguros?", r: 'Cada empresa só enxerga os próprios dados, e as senhas e chaves das integrações ficam protegidas. O servidor principal fica em São Paulo. A Reobote só acessa sua conta para suporte, com sua autorização. Veja a página de <a href="/seguranca">segurança</a>.' },
+      { p: "Tem fidelidade ou multa para cancelar?", r: 'Não. Você cancela pelo próprio sistema, na tela "Meu plano". Na primeira contratação paga, você tem 7 dias corridos do primeiro pagamento para desistir e receber o valor integral de volta.' },
+      { p: "Se eu cancelar, perco meus dados?", r: 'Antes de cancelar, você pode exportar seus produtos e contatos por planilha; os demais dados, sob pedido ao suporte. Depois do cancelamento, a conta fica só para consulta por 90 dias. Antes de qualquer exclusão, avisamos por e-mail com pelo menos 15 dias de antecedência. As regras completas estão nos <a href="/termos">Termos de Uso</a>.' },
+      { p: "Meus dados estão seguros?", r: 'Cada empresa só enxerga os próprios dados, e as senhas e chaves das integrações ficam protegidas. A Reobote só acessa os dados da sua conta quando é necessário para o suporte que você pediu, para corrigir falhas ou por obrigação legal. Veja a página de <a href="/seguranca">segurança</a>.' },
     ],
   },
 ];
 const todos = grupos.flatMap((g) => g.itens);
 ---
-<Base titulo="Ajuda e perguntas frequentes" descricao="Perguntas frequentes sobre o Reobote: teste grátis, troca de sistema, nota fiscal no Simples Nacional, PDV, IA, suporte, cancelamento e dados." jsonLd={[faqPage(todos)]}>
+<Base titulo="Ajuda e perguntas frequentes" descricao="Perguntas frequentes sobre o Reobote Nexo: teste grátis, troca de sistema, nota fiscal no Simples Nacional, PDV, IA, suporte, cancelamento e dados." jsonLd={[faqPage(todos)]}>
   <Introducao trilha={[{ href: "", rotulo: "Ajuda" }]} titulo="Ajuda e perguntas frequentes" texto="Respostas diretas, inclusive sobre o que o sistema ainda não faz." />
 
   <section class="container-site grid gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_18rem]">
@@ -75,7 +74,7 @@ const todos = grupos.flatMap((g) => g.itens);
       <h2 class="text-lg font-bold">Fale com a gente</h2>
       <ul class="mt-4 space-y-3 text-sm">
         <li>E-mail: <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-        <li>WhatsApp: <a class="link" href={linkWhatsApp("Olá! Tenho uma dúvida sobre a Reobote.")} target="_blank" rel="noopener">{WHATSAPP_EXIBICAO}</a></li>
+        <li>WhatsApp: <a class="link" href={linkWhatsApp(`Olá! Tenho uma dúvida sobre o ${PRODUTO}.`)} target="_blank" rel="noopener">{WHATSAPP_EXIBICAO}</a></li>
         <li class="text-slate-600">{EMPRESA.horario}.</li>
         <li class="font-medium">Não há atendimento no fim de semana.</li>
       </ul>

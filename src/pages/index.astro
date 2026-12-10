@@ -1,15 +1,23 @@
 ---
+// Home em 11 seções (plano do CMO de 10/12/2026), com blocos em zigue-zague (texto e tela).
 import Base from "../layouts/Base.astro";
 import Cta from "../components/Cta.astro";
 import Check from "../components/Check.astro";
 import Faq from "../components/Faq.astro";
 import CartoesPlanos from "../components/CartoesPlanos.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
+import Tela from "../components/Tela.astro";
 import MockInicio from "../components/mockups/MockInicio.astro";
+import MockEstoque from "../components/mockups/MockEstoque.astro";
+import MockPdv from "../components/mockups/MockPdv.astro";
+import MockCanais from "../components/mockups/MockCanais.astro";
 import MockIa from "../components/mockups/MockIa.astro";
-import { CADASTRO_ABERTO, AVISO_ABERTURA, DESCRITOR } from "../config";
-import { softwareApplication } from "../data/jsonld";
-import { usuariosPorPlano } from "../data/planos";
+import {
+  PRODUTO, DESCRITOR, EMPRESA, TESTE_DIAS,
+  CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
+} from "../config";
+import { softwareApplication, faqPage } from "../data/jsonld";
+import { faqDuracao, faqNoTeste, faqQuando, faqFimTeste } from "../data/faqTeste";
 
 const dores = [
   ["Vendeu no balcão e no Mercado Livre o mesmo último item", "Estoque em lugares diferentes vira venda que você não consegue entregar."],
@@ -17,70 +25,90 @@ const dores = [
   ["Você só descobre o produto parado quando já perdeu dinheiro", "Sem ninguém olhando o estoque todo dia, o problema aparece tarde."],
 ];
 
-const modulos = [
-  { href: "/funcionalidades/estoque-e-produtos", titulo: "Estoque e produtos", texto: "Cadastre uma vez e use na loja, no Mercado Livre e na Nuvemshop. Entrada de mercadoria pelo XML da nota de compra." },
-  { href: "/funcionalidades/nota-fiscal", titulo: "Nota fiscal", texto: "Emita NF-e e NFC-e direto do pedido ou do caixa. Somente para empresas do Simples Nacional." },
-  { href: "/funcionalidades/pdv", titulo: "PDV no navegador", texto: "Caixa com NFC-e e fechamento cego, sem instalar nada. Precisa de internet. Planos Loja e Completo." },
-  { href: "/funcionalidades/mercado-livre-e-nuvemshop", titulo: "Mercado Livre e Nuvemshop", texto: "Publique produtos, mantenha preço e estoque sincronizados e receba os pedidos no sistema." },
-  { href: "/funcionalidades/ia", titulo: "Assistente de IA", texto: "Sugere reposição, aponta o que está parado e rascunha respostas. Você aprova." },
-  { href: "/trocar-de-sistema", titulo: "Trocar de sistema", texto: "A gente traz seus produtos, preços e estoque do sistema atual. Clientes, por planilha." },
+const blocos = [
+  {
+    tela: "estoque", telaTitulo: "Produtos e estoque", alt: "Lista de produtos com variações e saldo por local",
+    titulo: "Estoque e entrada de mercadoria pelo XML",
+    itens: [
+      "Produtos com variações (tamanho e cor), código de barras e NCM",
+      "Estoque por local, com histórico de cada movimento e custo médio",
+      "Entrada da nota de compra pelo arquivo XML, sem digitar item por item",
+    ],
+    href: "/funcionalidades/estoque-e-produtos",
+  },
+  {
+    tela: "pdv", telaTitulo: "PDV", alt: "Frente de caixa com venda em andamento e NFC-e",
+    titulo: "Nota fiscal e frente de caixa",
+    itens: [
+      "NF-e e NFC-e direto do pedido ou do caixa, somente para empresas do Simples Nacional",
+      "Frente de caixa no navegador, com fechamento cego (planos Loja e Completo)",
+      "Ambiente de homologação para testar a nota antes, sem valor fiscal",
+    ],
+    href: "/funcionalidades/nota-fiscal",
+  },
+  {
+    tela: "canais", telaTitulo: "Pedidos dos canais", alt: "Pedidos do Mercado Livre e da Nuvemshop dentro do sistema",
+    titulo: "Mercado Livre e Nuvemshop no mesmo estoque",
+    itens: [
+      "Publique produtos ou vincule os anúncios que você já tem",
+      "Preço e estoque sincronizados com a loja",
+      "Os pedidos chegam como pedidos de venda no sistema",
+    ],
+    href: "/funcionalidades/mercado-livre-e-nuvemshop",
+  },
 ];
+const mocks: Record<string, any> = { estoque: MockEstoque, pdv: MockPdv, canais: MockCanais };
 
 const ia = [
   "Sugere o que repor antes de faltar",
   "Aponta produtos parados e sugere uma promoção que respeita sua margem",
   "Rascunha respostas para perguntas do Mercado Livre",
-  "Melhora títulos e descrições dos produtos",
   "Avisa sobre problemas, como nota rejeitada ou pedido parado",
-  "Manda um resumo do negócio e responde perguntas sobre vendas, estoque e notas no chat",
+  "Responde perguntas sobre vendas, estoque e notas no chat",
 ];
 
-const jaFaz = [
-  "Cadastro de produtos e estoque",
-  "Entrada de nota de compra pelo XML",
-  "Pedidos de venda, NF-e e NFC-e (somente Simples Nacional)",
-  "Frente de caixa (PDV) no navegador (Loja e Completo)",
-  "Mercado Livre e Nuvemshop",
-  "Trazer produtos, preços e estoque de outro sistema",
-  "Assistente e automações de IA",
+const cartoesTroca = [
+  [`${TESTE_DIAS} dias grátis, sem cartão`, "Teste com os produtos da sua loja, sem desligar o sistema que você usa hoje."],
+  ["Importação grátis de produtos e preços", "Seus produtos e preços entram por importação, sem redigitar tudo."],
+  ["Cancele pela tela, sem multa", "Sem fidelidade. Na primeira contratação paga, você tem 7 dias para desistir."],
 ];
+
 const aindaNao = [
-  "Etiquetas e envios",
-  "Shopee, Amazon e Magalu",
   "Lucro Presumido e Lucro Real",
+  "Shopee, Amazon e Magalu",
   "PDV sem internet e maquininha integrada",
+  "Etiquetas e envios",
   "Aplicativo de celular",
 ];
 
 const garantias = [
-  ["Seus dados são seus", "Exporte seus produtos por planilha quando quiser. Os demais dados, sob pedido ao suporte."],
-  ["O teste acabou e você não assinou?", "A conta fica só para consulta. Nada é apagado no fim do teste."],
+  ["Seus dados são seus", "Exporte produtos e contatos por planilha quando quiser. Os demais dados, sob pedido ao suporte."],
+  ["O teste acabou e você não assinou?", "A conta fica só para consulta por 90 dias. Antes de excluir qualquer dado, avisamos por e-mail com pelo menos 15 dias de antecedência."],
   ["Certificado digital conferido", "O certificado A1 é validado na cadeia ICP-Brasil e precisa ser do mesmo CNPJ da empresa."],
-  ["Servidor principal em São Paulo", "Cada empresa só enxerga os próprios dados, e o acesso tem verificação em duas etapas."],
+  ["Dados isolados por empresa", "Cada empresa só enxerga os próprios dados, e o administrador da conta entra com verificação em duas etapas."],
 ];
 
 const faq = [
-  { p: "Preciso de cartão para testar?", r: "Não. O teste é grátis por 14 dias, sem cartão. Ao fim, a conta fica só para consulta até você assinar. Nada é apagado no fim do teste." },
-  { p: "Quando posso começar?", r: `${AVISO_ABERTURA} Até lá, você pode entrar na lista de espera dos <a href="/clientes-fundadores">clientes fundadores</a> pelo WhatsApp ou por e-mail.` },
+  faqDuracao,
+  faqNoTeste,
+  faqQuando,
   { p: "Serve para Lucro Presumido ou Lucro Real?", r: "Ainda não. A emissão de NF-e e NFC-e é somente para empresas do Simples Nacional." },
-  { p: "Funciona sem internet?", r: "Ainda não. O sistema e o PDV funcionam no navegador e precisam de internet." },
-  { p: "Uso outro sistema. Perco meus dados se trocar?", r: "A gente traz seus produtos, preços e estoque (direto de alguns sistemas ou por planilha); os clientes entram por planilha. O histórico de pedidos e as notas antigas ficam no sistema antigo: exporte os XMLs antes de encerrar a conta lá. Durante o teste, você pode manter o sistema antigo ligado." },
-  { p: "Posso cancelar quando quiser?", r: "Sim, pela própria tela do sistema, sem multa e sem fidelidade. Na primeira contratação paga, você ainda tem 7 dias para desistir e receber o valor de volta." },
-  { p: "Quantos usuários posso ter?", r: `Depende do plano: ${usuariosPorPlano()}.` },
-  { p: "A IA mexe nas coisas sozinha?", r: "Ela sugere e você aprova. Mudanças de preço e compras nunca são feitas sozinhas. As sugestões da IA podem errar, por isso a decisão é sempre sua." },
+  { p: "Uso outro sistema. Perco meus dados se trocar?", r: 'Seus produtos e preços vêm com você, por importação; clientes e fornecedores, por planilha. O histórico de pedidos e as notas antigas ficam no sistema antigo: exporte os XMLs antes de encerrar a conta lá. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
+  { p: "Posso cancelar quando quiser?", r: "Sim, pela própria tela do sistema, sem multa e sem fidelidade. Na primeira contratação paga, você ainda tem 7 dias corridos para desistir e receber o valor de volta." },
+  faqFimTeste,
 ];
 ---
 <Base
-  titulo={`Reobote — ${DESCRITOR}`}
+  titulo={`${PRODUTO} — ${DESCRITOR}`}
   descricao="Estoque, nota fiscal, PDV, Mercado Livre e Nuvemshop num lugar só, com uma IA que avisa o que repor e o que está parado. Para lojas do Simples Nacional."
   tituloOg="O sistema da sua loja, com uma IA que avisa o que fazer."
-  jsonLd={[softwareApplication]}
+  jsonLd={[softwareApplication, faqPage(faq)]}
 >
   <!-- 2. Abertura -->
   <section class="overflow-hidden border-b border-borda bg-gradient-to-b from-marca-suave via-white to-white">
     <div class="container-site grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:py-20">
       <div>
-        <p class="etiqueta"><span class="h-1.5 w-1.5 rounded-full bg-ok"></span>{DESCRITOR}</p>
+        <p class="etiqueta"><span class="h-1.5 w-1.5 rounded-full bg-ok"></span>Para lojas do Simples Nacional</p>
         <h1 class="mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]">
           O sistema da sua loja, com uma IA que avisa o que fazer.
         </h1>
@@ -88,23 +116,24 @@ const faq = [
           Estoque, nota fiscal, PDV, Mercado Livre e Nuvemshop num lugar só. A IA aponta o que repor, o que está parado e prepara respostas para o Mercado Livre — você aprova.
         </p>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
-          <Cta aviso />
-          <a href="/funcionalidades" class="btn-secundario">Ver o que o sistema faz</a>
+          <Cta aviso email={false} />
+          <a href="/precos" class="btn-secundario">Ver planos e preços</a>
         </div>
-        <ul class="mt-8 flex flex-col gap-2 text-sm text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-5">
-          <li class="flex items-center gap-1.5"><Check class="h-4 w-4" />Teste de 14 dias sem cartão</li>
-          <li class="flex items-center gap-1.5"><Check class="h-4 w-4" />Para empresas do Simples Nacional</li>
-          <li class="flex items-center gap-1.5"><Check class="h-4 w-4" />Se não assinar, nada é apagado</li>
-        </ul>
+        <p class="mt-6 text-sm text-slate-600">
+          Sem cartão de crédito · Cancele pela tela · Se não assinar, a conta fica só para consulta por 90 dias.
+          <a href="/precos#como-funciona-o-teste" class="link whitespace-nowrap">Como funciona o teste</a>
+        </p>
       </div>
-      <MockInicio />
+      <Tela nome="inicio" titulo="Início" alt="Tela inicial do sistema com o resumo do dia, sugestões da IA e estoque baixo" prioridade>
+        <MockInicio />
+      </Tela>
     </div>
   </section>
 
-  <!-- 3. Funciona com -->
-  <section aria-label="Funciona com" class="border-b border-borda bg-white">
+  <!-- 3. Conecta com -->
+  <section aria-label="Conecta com" class="border-b border-borda bg-white">
     <div class="container-site flex flex-col items-center gap-3 py-6 text-center sm:flex-row sm:justify-center sm:gap-6">
-      <p class="text-sm font-semibold text-slate-600">Funciona com</p>
+      <p class="text-sm font-semibold text-slate-600">Conecta com</p>
       <ul class="flex flex-wrap justify-center gap-2 text-sm font-medium text-slate-700">
         {["Mercado Livre", "Nuvemshop", "NF-e e NFC-e (Simples Nacional)"].map((n) => (
           <li class="rounded-md border border-borda bg-fundo px-3 py-1.5">{n}</li>
@@ -126,117 +155,110 @@ const faq = [
     </div>
   </section>
 
-  <!-- 5. O que o sistema faz -->
+  <!-- 5. O sistema em blocos (zigue-zague) -->
   <section class="border-y border-borda bg-fundo">
     <div class="container-site py-16 sm:py-20">
       <h2 class="titulo-secao">O que o sistema faz</h2>
       <p class="mt-3 max-w-2xl text-slate-700">Tudo o que está aqui já existe no sistema. O que ainda não existe está escrito mais abaixo, sem rodeio.</p>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {modulos.map((m) => (
-          <a href={m.href} class="cartao group transition-colors hover:border-marca">
-            <h3 class="font-semibold group-hover:text-marca">{m.titulo}</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">{m.texto}</p>
-            <p class="mt-4 text-sm font-semibold text-marca">Saiba mais <span aria-hidden="true">→</span></p>
-          </a>
-        ))}
+      <div class="mt-12 space-y-16 lg:space-y-24">
+        {blocos.map((b, i) => {
+          const Mock = mocks[b.tela];
+          return (
+            <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <div class:list={[i % 2 === 1 && "lg:order-2"]}>
+                <h3 class="text-2xl font-bold tracking-tight">{b.titulo}</h3>
+                <ul class="mt-5 space-y-3 text-slate-700">
+                  {b.itens.map((it) => <li class="flex gap-3"><Check class="mt-0.5" /><span>{it}</span></li>)}
+                </ul>
+                <a href={b.href} class="link mt-5 inline-block">Ver mais <span aria-hidden="true">→</span></a>
+              </div>
+              <Tela nome={b.tela} titulo={b.telaTitulo} alt={b.alt}><Mock /></Tela>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <!-- 6. A IA -->
+  <!-- 6. A IA de perto -->
   <section class="container-site grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2">
-    <div>
+    <div class="lg:order-2">
       <h2 class="titulo-secao">Uma assistente que olha sua loja todos os dias.</h2>
       <ul class="mt-6 space-y-3 text-slate-700">
         {ia.map((i) => <li class="flex gap-3"><Check class="mt-0.5" /><span>{i}</span></li>)}
       </ul>
       <p class="mt-6 rounded-lg border border-borda bg-fundo p-4 font-semibold">
-        Ela sugere, você decide. Preço e compras nunca mudam sozinhos.
+        A IA sugere, você decide. Preço e compras nunca mudam sozinhos.
       </p>
-      <p class="mt-3 text-sm text-slate-600">Assistente e automações de IA incluídos em todos os planos, com limite diário de uso.</p>
+      <p class="mt-3 text-sm text-slate-600">Você liga as automações que quiser. A sugestão de reposição melhora depois das primeiras semanas de vendas no sistema. Assistente e automações de IA incluídos em todos os planos, com limite diário de uso.</p>
       <a href="/funcionalidades/ia" class="link mt-4 inline-block">Como a IA funciona</a>
     </div>
-    <MockIa />
+    <Tela nome="ia" titulo="Sugestões da IA" alt="Reposição sugerida pela IA, com os botões Aprovar, Ajustar e Ignorar"><MockIa /></Tela>
   </section>
 
-  <!-- 7. Trocar de sistema --><!-- TODO nomes concorrentes: aguardando decisão CMO/Jurídico -->
+  <!-- 7. Trocar de sistema sem susto -->
   <section class="border-y border-borda bg-marca-suave">
-    <div class="container-site grid gap-8 py-14 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-      <div>
-        <h2 class="titulo-secao">Vindo de outro sistema? A gente traz seus dados.</h2>
-        <p class="mt-4 max-w-2xl text-slate-700">
-          Seus produtos, preços e estoque vêm com você; clientes, por planilha. O histórico de pedidos e as notas antigas ficam lá (exporte os XMLs). Durante o teste, dá para manter o sistema antigo ligado.
-        </p>
-      </div>
-      <div class="lg:justify-self-end">
-        <a href="/trocar-de-sistema" class="btn-primario">Ver como trocar de sistema</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Como começar -->
-  <section class="container-site py-16 sm:py-20">
-    <h2 class="titulo-secao">Como começar</h2>
-    <ol class="mt-8 grid gap-4 md:grid-cols-3">
-      {[
-        ["Crie sua conta", CADASTRO_ABERTO ? "Teste de 14 dias, sem cartão." : "O cadastro abre em janeiro de 2027. Antes disso, entre na lista de espera."],
-        ["Traga seus produtos", "Importe uma planilha, dê entrada numa nota de compra pelo XML, traga do seu sistema atual ou conecte o Mercado Livre e a Nuvemshop."],
-        ["Venda e emita a primeira nota", "Para emitir nota, você precisa do certificado digital A1 da empresa. Dá para testar antes em ambiente de homologação."],
-      ].map(([t, d], i) => (
-        <li class="cartao">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">{i + 1}</span>
-          <h3 class="mt-4 font-semibold">{t}</h3>
-          <p class="mt-2 text-sm leading-6 text-slate-600">{d}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <!-- 9. Clientes Fundadores -->
-  <section class="border-y border-borda bg-fundo">
-    <div class="container-site grid gap-8 py-16 sm:py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-      <div>
-        <h2 class="titulo-secao">Estamos começando. Entre agora e ganhe condição de fundador.</h2>
-        <p class="mt-4 max-w-2xl text-slate-700">
-          As 30 primeiras empresas pagantes têm 30% de desconto por 12 meses. Depois, pagam o preço de tabela sem reajuste até completar 24 meses. Também ganham uma sessão de boas-vindas de 30 minutos com quem faz o sistema e um canal direto com a gente.
-        </p>
-        <a href="/clientes-fundadores" class="link mt-4 inline-block">Ver as regras do programa</a>
-      </div>
-      <Cta aviso class="lg:justify-self-end" />
-    </div>
-  </section>
-
-  <!-- 10. Transparência -->
-  <section class="container-site py-16 sm:py-20">
-    <h2 class="titulo-secao">O que a Reobote faz — e o que ainda não faz.</h2>
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      <div class="cartao">
-        <h3 class="font-semibold text-ok">Já existe no sistema</h3>
-        <ul class="mt-4 space-y-2 text-slate-700">{jaFaz.map((i) => <li class="flex gap-2"><Check class="mt-0.5" />{i}</li>)}</ul>
-      </div>
-      <div class="cartao">
-        <h3 class="font-semibold text-slate-700">Ainda não faz</h3>
-        <ul class="mt-4 space-y-2 text-slate-700">{aindaNao.map((i) => <li class="flex gap-2"><Check tipo="nao" class="mt-0.5" />{i}</li>)}</ul>
-        <p class="mt-4 text-sm text-slate-600">Não assine contando com estes itens.</p>
-      </div>
-    </div>
-    <a href="/o-que-vem-ai" class="link mt-6 inline-block">Ver o que vem aí</a>
-  </section>
-
-  <!-- 11. Preços -->
-  <section class="border-y border-borda bg-fundo">
     <div class="container-site py-16 sm:py-20">
-      <h2 class="titulo-secao">Preços</h2>
-      <p class="mt-3 max-w-2xl text-slate-700">Plano mensal, sem fidelidade. Renovação automática; você cancela pela tela quando quiser.</p>
-      {!CADASTRO_ABERTO && <p class="mt-2 text-sm font-medium text-marca">{AVISO_ABERTURA}</p>}
-      <div class="mt-10"><CartoesPlanos resumido /></div>
-      <div class="mt-8 text-center"><a href="/precos" class="btn-secundario">Ver todos os detalhes e limites</a></div>
+      <h2 class="titulo-secao">Trocar de sistema sem susto.</h2>
+      <p class="mt-4 max-w-3xl text-slate-700">
+        {TESTE_DIAS} dias para testar com os produtos da sua loja, sem cartão. Seus produtos e preços entram por importação, sem redigitar tudo. E, se não assinar, nada é apagado no fim do teste: a conta fica só para consulta por 90 dias.
+      </p>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {cartoesTroca.map(([t, d]) => (
+          <div class="cartao">
+            <h3 class="font-semibold">{t}</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">{d}</p>
+          </div>
+        ))}
+      </div>
+      {CONDICAO_LANCAMENTO_VIGENTE && (
+        <p class="mt-6 max-w-3xl text-sm text-slate-700">
+          <strong>Começou o teste até {CONDICAO_LANCAMENTO_ATE_TEXTO}?</strong> Ao assinar, você ganha uma sessão de implantação de 30 minutos com quem faz o sistema e preço sem reajuste por 24 meses.
+          <a href="/precos#condicao-de-lancamento" class="link">Ver condições</a>
+        </p>
+      )}
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
+        <Cta email={false} />
+        <a href="/trocar-de-sistema" class="btn-secundario">Ver como trocar de sistema</a>
+      </div>
     </div>
   </section>
 
-  <!-- 12. Segurança e garantia -->
+  <!-- 8. Preços -->
   <section class="container-site py-16 sm:py-20">
-    <h2 class="titulo-secao">Segurança e garantia</h2>
+    <h2 class="titulo-secao">Preços</h2>
+    <p class="mt-3 max-w-2xl text-slate-700">Plano mensal, sem fidelidade. Renovação automática; você cancela pela tela quando quiser.</p>
+    <p class="mt-4 inline-flex rounded-lg border border-violet-200 bg-marca-suave px-4 py-2 text-sm font-semibold text-marca">{TESTE_DIAS} dias grátis em qualquer plano · Sem cartão</p>
+    <div class="mt-10"><CartoesPlanos resumido /></div>
+    {CONDICAO_LANCAMENTO_VIGENTE && (
+      <p class="mt-6 text-center text-sm text-slate-700">
+        Condição de lançamento: comece seu teste até {CONDICAO_LANCAMENTO_ATE_TEXTO} e, ao assinar, ganhe uma sessão de implantação de 30 minutos e preço sem reajuste por 24 meses. <a href="/precos#condicao-de-lancamento" class="link">Ver condições</a>
+      </p>
+    )}
+    <div class="mt-8 text-center"><a href="/precos" class="btn-secundario">Ver todos os detalhes e limites</a></div>
+  </section>
+
+  <!-- 9. Quem faz + o que ainda não faz -->
+  <section class="border-y border-borda bg-fundo">
+    <div class="container-site grid gap-8 py-16 sm:py-20 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h2 class="titulo-secao">Quem faz</h2>
+        <p class="mt-4 max-w-2xl text-slate-700">
+          O {PRODUTO} é feito pela Reobote, empresa de São Paulo ({EMPRESA.razaoSocial}). Quem atende o suporte e faz as sessões de implantação é quem constrói o sistema. Preferimos mostrar o que o sistema faz e o que ainda não faz a prometer o que não existe.
+        </p>
+        <a href="/sobre" class="link mt-4 inline-block">Conheça a empresa</a>
+      </div>
+      <div class="cartao">
+        <h3 class="font-semibold">O que ainda não faz</h3>
+        <ul class="mt-4 space-y-2 text-sm text-slate-700">{aindaNao.map((i) => <li class="flex gap-2"><Check tipo="nao" class="mt-0.5" />{i}</li>)}</ul>
+        <p class="mt-4 text-sm text-slate-600">Não assine contando com estes itens. <a href="/o-que-vem-ai" class="link">Ver o que vem aí</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Segurança e compromissos + perguntas frequentes -->
+  <section class="container-site py-16 sm:py-20">
+    <h2 class="titulo-secao">Segurança e compromissos</h2>
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {garantias.map(([t, d]) => (
         <div class="cartao">
@@ -246,26 +268,12 @@ const faq = [
       ))}
     </div>
     <a href="/seguranca" class="link mt-6 inline-block">Como cuidamos dos seus dados</a>
-  </section>
 
-  <!-- 13. Quem faz -->
-  <section class="border-y border-borda bg-fundo">
-    <div class="container-site py-14">
-      <h2 class="titulo-secao">Quem faz</h2>
-      <p class="mt-4 max-w-3xl text-slate-700">
-        A Reobote é uma empresa de São Paulo (REOBOTE SISTEMAS E INTEGRACAO LTDA). Somos pequenos e falamos isso abertamente: no começo, quem atende você é quem constrói o sistema.
-      </p>
-      <a href="/sobre" class="link mt-4 inline-block">Conheça a empresa</a>
-    </div>
-  </section>
-
-  <!-- 14. Perguntas frequentes -->
-  <section class="container-site py-16 sm:py-20">
-    <h2 class="titulo-secao">Perguntas frequentes</h2>
+    <h2 class="titulo-secao mt-16">Perguntas frequentes</h2>
     <div class="mt-8 max-w-3xl"><Faq itens={faq} /></div>
     <a href="/ajuda" class="link mt-6 inline-block">Ver todas as perguntas</a>
   </section>
 
-  <!-- 15. Chamada final -->
+  <!-- 11. Chamada final -->
   <ChamadaFinal />
 </Base>

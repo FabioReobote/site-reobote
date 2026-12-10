@@ -1,5 +1,6 @@
 ---
 import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import Tela from "../../components/Tela.astro";
 import MockNota from "../../components/mockups/MockNota.astro";
 ---
 <PaginaFuncionalidade
@@ -15,7 +16,7 @@ import MockNota from "../../components/mockups/MockNota.astro";
       "NF-e a partir do pedido de venda",
       "NFC-e a partir do pedido ou na frente de caixa (PDV, nos planos Loja e Completo)",
       "Ambiente de homologação para testar antes, sem valor fiscal, e depois produção",
-      "Emissão feita por meio de um provedor fiscal parceiro",
+      "Emissão feita por meio de um provedor de emissão contratado pela Reobote (Focus NFe)",
     ]},
     { titulo: "Certificado digital", itens: [
       "Certificado A1 validado na cadeia ICP-Brasil",
@@ -23,15 +24,14 @@ import MockNota from "../../components/mockups/MockNota.astro";
     ]},
     { titulo: "Limites e responsabilidade", itens: [
       "Essencial: até 100 notas por mês. Loja: até 500. Completo: até 1.500.",
-      "Aviso quando você chega a 80% e a 100% do limite do mês",
-      "A Reobote configura o que o seu contador informar (regime, CFOP e série padrão). A tributação e o NCM são responsabilidade do contador e da sua empresa, que é a emitente das notas.",
+      "O uso do mês aparece em “Meu plano”. Ao chegar ao limite, a emissão para até você mudar de plano.",
+      "Você (de preferência com o seu contador) informa a configuração fiscal da empresa no sistema: regime, CFOP, NCM e tributação. A sua empresa é a emitente das notas e responde pelo conteúdo fiscal. A Reobote é a ferramenta de emissão e não presta consultoria contábil ou tributária.",
     ]},
   ]}
   planos="Todos os planos."
   aindaNao={[
     "Lucro Presumido e Lucro Real",
-    "Baixar automaticamente notas da Sefaz",
   ]}
 >
-  <MockNota />
+  <Tela nome="nota" titulo="Notas fiscais" alt="Pedido com NF-e autorizada em homologação"><MockNota /></Tela>
 </PaginaFuncionalidade>

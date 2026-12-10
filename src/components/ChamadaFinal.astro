@@ -1,18 +1,20 @@
 ---
 import Cta from "./Cta.astro";
-import { CADASTRO_ABERTO } from "../config";
+import { CADASTRO_ABERTO, TESTE_DIAS } from "../config";
 import type { CodigoPlano } from "../lib/cta";
 interface Props { plano?: CodigoPlano; titulo?: string; texto?: string }
 const { plano } = Astro.props;
-const titulo = Astro.props.titulo ?? (CADASTRO_ABERTO ? "Teste com os produtos da sua loja, não com exemplo." : "Quer testar com os produtos da sua loja? Entre na lista de clientes fundadores.");
+const titulo = Astro.props.titulo ?? (CADASTRO_ABERTO
+  ? "Teste com os produtos da sua loja, não com exemplo."
+  : "Quer ver com os produtos da sua loja? Fale com a gente.");
 const texto = Astro.props.texto ?? (CADASTRO_ABERTO
-  ? "14 dias grátis, sem cartão. Se não assinar, a conta fica só para consulta e nada é apagado."
-  : "Quando abrirmos, o teste é de 14 dias, sem cartão. Se não assinar, a conta fica só para consulta e nada é apagado.");
+  ? `${TESTE_DIAS} dias grátis, sem cartão. Se não assinar, a conta fica só para consulta por 90 dias, e avisamos antes de qualquer exclusão.`
+  : `O teste grátis de ${TESTE_DIAS} dias, sem cartão, tem previsão de começar em janeiro de 2027. Se não assinar, a conta fica só para consulta por 90 dias, e avisamos antes de qualquer exclusão.`);
 ---
 <section class="bg-tinta text-white">
   <div class="container-site flex flex-col items-center py-16 text-center">
     <h2 class="max-w-3xl text-2xl font-bold tracking-tight text-balance sm:text-3xl">{titulo}</h2>
     <p class="mt-4 max-w-2xl text-slate-300">{texto}</p>
-    <Cta plano={plano} variante="claro" tema="escuro" aviso centralizado class="mt-8" />
+    <Cta plano={plano} variante="claro" tema="escuro" centralizado class="mt-8" />
   </div>
 </section>

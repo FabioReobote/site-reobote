@@ -1,0 +1,15 @@
+---
+// Logo do produto: logotipo atual da Reobote + "Nexo" em violeta, com o descritor embaixo.
+// Sem redesenho (o logo definitivo vem depois do registro da marca).
+import { PRODUTO, DESCRITOR } from "../config";
+interface Props { descritor?: boolean; tamanho?: "normal" | "grande"; class?: string }
+const { descritor = true, tamanho = "normal" } = Astro.props;
+const grande = tamanho === "grande";
+---
+<span class:list={["inline-flex flex-col", Astro.props.class]}>
+  <span class="inline-flex items-center gap-1.5" aria-label={PRODUTO} role="img">
+    <img src="/logo-reobote.png" alt="" width="134" height="32" class:list={[grande ? "h-8" : "h-5 sm:h-7", "w-auto"]} />
+    <span aria-hidden="true" class:list={["font-bold leading-none tracking-tight text-marca", grande ? "text-[1.7rem]" : "text-[1.15rem] sm:text-[1.5rem]"]}>Nexo</span>
+  </span>
+  {descritor && <span class:list={["mt-0.5 leading-tight text-slate-600", grande ? "text-sm" : "max-w-[8.5rem] text-[10px] sm:max-w-none sm:text-xs"]}>{DESCRITOR}</span>}
+</span>
