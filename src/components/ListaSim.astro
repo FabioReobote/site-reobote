@@ -1,0 +1,8 @@
+---
+import Check from "./Check.astro";
+interface Props { itens: string[]; class?: string }
+const { itens } = Astro.props;
+---
+<ul class:list={["space-y-3", Astro.props.class]}>
+  {itens.map((i) => <li class="flex gap-3"><Check class="mt-0.5" /><span set:html={i} /></li>)}
+</ul>

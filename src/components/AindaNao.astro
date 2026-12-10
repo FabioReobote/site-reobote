@@ -1,0 +1,13 @@
+---
+import Check from "./Check.astro";
+interface Props { itens: string[]; titulo?: string }
+const { itens, titulo = "O que ainda não faz" } = Astro.props;
+---
+<div class="rounded-xl border border-amber-200 bg-amber-50 p-6">
+  <h2 class="text-lg font-bold text-tinta">{titulo}</h2>
+  <p class="mt-1 text-sm text-slate-700">Preferimos dizer antes. Não assine contando com estes itens.</p>
+  <ul class="mt-4 space-y-2 text-slate-800">
+    {itens.map((i) => <li class="flex gap-2"><Check tipo="nao" class="mt-0.5 text-amber-700" /><span>{i}</span></li>)}
+  </ul>
+  <p class="mt-4 text-sm"><a href="/o-que-vem-ai" class="link">Veja o que vem aí</a></p>
+</div>

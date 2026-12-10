@@ -1,0 +1,31 @@
+---
+import Janela from "./Janela.astro";
+const linhas = [
+  ["Camiseta Exemplo", "P · Branca", "7890000000017", "2", "8"],
+  ["Camiseta Exemplo", "M · Branca", "7890000000024", "11", "6"],
+  ["Perfume Exemplo 50 ml", "—", "7890000000031", "1", "4"],
+  ["Bolsa Exemplo", "Preta", "7890000000048", "5", "0"],
+];
+---
+<Janela titulo="Reobote · Produtos e estoque" rotulo="Ilustração da lista de produtos com variações, código de barras e estoque por local, com dados fictícios">
+  <div class="p-3 text-[11px] sm:p-4 sm:text-xs">
+    <div class="mb-3 flex flex-wrap items-center gap-2">
+      <span class="rounded border border-borda px-2 py-1 text-slate-500">Buscar produto…</span>
+      <span class="rounded bg-marca px-2 py-1 font-semibold text-white">+ Novo produto</span>
+      <span class="rounded border border-borda px-2 py-1 text-slate-700">Importar planilha</span>
+    </div>
+    <div class="overflow-hidden rounded-lg border border-borda">
+      <table class="w-full">
+        <thead class="bg-fundo text-left text-slate-500">
+          <tr><th class="p-2 font-medium">Produto</th><th class="p-2 font-medium">Variação</th><th class="hidden p-2 font-medium sm:table-cell">EAN</th><th class="p-2 text-right font-medium">Loja</th><th class="p-2 text-right font-medium">Depósito</th></tr>
+        </thead>
+        <tbody class="divide-y divide-borda text-slate-700">
+          {linhas.map(([p, v, e, l, d]) => (
+            <tr><td class="p-2 font-medium text-tinta">{p}</td><td class="p-2">{v}</td><td class="hidden p-2 font-mono sm:table-cell">{e}</td><td class="p-2 text-right">{l}</td><td class="p-2 text-right">{d}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 rounded-md bg-ok-clara px-2 py-1.5 text-green-800">Entrada pelo XML da nota de compra: 4 itens conferidos, estoque atualizado.</p>
+  </div>
+</Janela>

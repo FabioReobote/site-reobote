@@ -1,0 +1,47 @@
+---
+import { PLANOS, brl } from "../data/planos";
+import { ctaPrincipal } from "../lib/cta";
+import { CADASTRO_ABERTO } from "../config";
+import Check from "./Check.astro";
+
+interface Props { resumido?: boolean }
+const { resumido = false } = Astro.props;
+---
+<div class="grid gap-6 lg:grid-cols-3">
+  {PLANOS.map((p) => {
+    const cta = ctaPrincipal(p.codigo);
+    return (
+      <article class:list={["relative flex flex-col rounded-2xl border bg-white p-6", p.destaque ? "border-marca shadow-lg ring-1 ring-marca" : "border-borda"]}>
+        {p.destaque && <p class="absolute -top-3 left-6 rounded-full bg-marca px-3 py-0.5 text-xs font-semibold text-white">Recomendado para lojas</p>}
+        <h3 class="text-xl font-bold">{p.nome}</h3>
+        <p class="mt-2 min-h-12 text-sm text-slate-600">{p.paraQuem}</p>
+        <p class="mt-5 flex items-baseline gap-1">
+          <span class="text-4xl font-bold tracking-tight">{brl(p.preco)}</span>
+          <span class="text-slate-600">/mês</span>
+        </p>
+        <p class="mt-2 rounded-md bg-ok-clara px-3 py-2 text-sm text-green-900">
+          <strong>Cliente fundador: {brl(p.precoFundador)}/mês</strong> nos primeiros 12 meses.
+          <a href="/clientes-fundadores" class="underline underline-offset-2">Regras</a>
+        </p>
+        {!resumido && (
+          <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+            {p.itens.map((i) => <li class="flex gap-2"><Check /><span>{i}</span></li>)}
+            {p.naoInclui?.map((i) => <li class="flex gap-2"><Check tipo="nao" /><span>{i}</span></li>)}
+          </ul>
+        )}
+        <div class="mt-auto pt-6">
+          <a
+            href={cta.href}
+            class:list={["w-full", p.destaque ? "btn-primario" : "btn-secundario"]}
+            data-cadastro={cta.cadastro ? "" : undefined}
+            target={cta.externo ? "_blank" : undefined}
+            rel={cta.externo ? "noopener" : undefined}
+          >
+            {CADASTRO_ABERTO ? `Testar o ${p.nome} grátis` : `Quero o ${p.nome} como fundador`}
+            {!CADASTRO_ABERTO && <span class="sr-only"> (abre o WhatsApp em nova aba)</span>}
+          </a>
+        </div>
+      </article>
+    );
+  })}
+</div>

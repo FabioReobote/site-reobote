@@ -1,0 +1,24 @@
+---
+import Janela from "./Janela.astro";
+---
+<Janela titulo="Reobote · Notas fiscais" rotulo="Ilustração de uma NFC-e autorizada em ambiente de homologação, com dados fictícios">
+  <div class="p-4 text-xs">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-tinta">NFC-e nº 000123 · série 1</p>
+        <p class="text-slate-500">Loja Exemplo · Simples Nacional · Ambiente de homologação</p>
+      </div>
+      <span class="shrink-0 rounded-full bg-ok-clara px-2.5 py-1 font-semibold text-green-800">Autorizada</span>
+    </div>
+    <div class="mt-4 space-y-1.5 rounded-lg border border-borda p-3 text-slate-700">
+      <div class="flex justify-between"><span>1 × Camiseta Exemplo M</span><span>R$ 59,90</span></div>
+      <div class="flex justify-between"><span>1 × Cinto Exemplo M</span><span>R$ 39,90</span></div>
+      <div class="flex justify-between border-t border-borda pt-1.5 font-semibold text-tinta"><span>Total</span><span>R$ 99,80</span></div>
+    </div>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <span class="rounded border border-borda px-2 py-1 text-slate-700">Ver DANFE</span>
+      <span class="rounded border border-borda px-2 py-1 text-slate-700">Baixar XML</span>
+      <span class="rounded border border-borda px-2 py-1 text-slate-700">Enviar por e-mail</span>
+    </div>
+  </div>
+</Janela>

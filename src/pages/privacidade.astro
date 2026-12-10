@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import original from "../legal/privacidade.html?raw";
+import { conteudoPrincipal } from "../lib/legal";
+const conteudo = conteudoPrincipal(original);
+const descricao = /<meta name="description" content="([^"]*)"/.exec(original)?.[1] ?? "Política de Privacidade da Reobote.";
+---
+<Base titulo="Política de Privacidade" descricao={descricao}>
+  <article class="container-site max-w-3xl py-12 sm:py-16">
+    <div class="prosa" set:html={conteudo} />
+  </article>
+</Base>

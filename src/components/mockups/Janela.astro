@@ -1,0 +1,15 @@
+---
+import Selo from "../Selo.astro";
+interface Props { titulo: string; class?: string; rotulo: string }
+const { titulo, rotulo } = Astro.props;
+---
+<figure class:list={["mock", Astro.props.class]} role="img" aria-label={rotulo}>
+  <div class="mock-barra" aria-hidden="true">
+    <span class="ponto"></span><span class="ponto"></span><span class="ponto"></span>
+    <span class="ml-2 truncate text-[11px] font-medium text-slate-500">{titulo}</span>
+  </div>
+  <div aria-hidden="true">
+    <slot />
+  </div>
+  <Selo />
+</figure>

@@ -1,0 +1,25 @@
+---
+import Janela from "./Janela.astro";
+const pedidos = [
+  ["Mercado Livre", "#EX-1021", "Camiseta Exemplo M", "Novo"],
+  ["Nuvemshop", "#EX-0388", "Perfume Exemplo 50 ml", "Novo"],
+  ["Mercado Livre", "#EX-1020", "Bolsa Exemplo", "Faturado"],
+];
+---
+<Janela titulo="Reobote · Pedidos dos canais" rotulo="Ilustração da lista de pedidos vindos do Mercado Livre e da Nuvemshop, com dados fictícios">
+  <div class="p-4 text-xs">
+    <div class="mb-3 flex flex-wrap gap-2">
+      <span class="rounded-full bg-ok-clara px-2.5 py-1 font-medium text-green-800">Mercado Livre conectado</span>
+      <span class="rounded-full bg-ok-clara px-2.5 py-1 font-medium text-green-800">Nuvemshop conectada</span>
+    </div>
+    <ul class="divide-y divide-borda rounded-lg border border-borda">
+      {pedidos.map(([c, n, p, s]) => (
+        <li class="flex items-center justify-between gap-3 p-2.5">
+          <div><p class="font-medium text-tinta">{p}</p><p class="text-slate-500">{c} · {n}</p></div>
+          <span class:list={["shrink-0 rounded px-2 py-0.5 font-medium", s === "Novo" ? "bg-marca-clara text-marca" : "bg-fundo text-slate-600"]}>{s}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-3 text-slate-600">Preço e estoque sincronizados com os anúncios.</p>
+  </div>
+</Janela>
