@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import Introducao from "./Introducao.astro";
+import ListaSim from "./ListaSim.astro";
+import AindaNao from "./AindaNao.astro";
+import ChamadaFinal from "./ChamadaFinal.astro";
+import Cta from "./Cta.astro";
+import type { CodigoPlano } from "../lib/cta";
+
+interface Props {
+  tituloPagina: string;
+  descricao: string;
+  nome: string;
+  titulo: string;
+  texto: string;
+  blocos: { titulo: string; itens: string[] }[];
+  aindaNao: string[];
+  planos: string;
+  plano?: CodigoPlano;
+}
+const p = Astro.props;
+---
+<Base titulo={p.tituloPagina} descricao={p.descricao}>
+  <Introducao trilha={[{ href: "/funcionalidades", rotulo: "Funcionalidades" }, { href: "", rotulo: p.nome }]} titulo={p.titulo} texto={p.texto}>
+    <div class="mt-8"><Cta plano={p.plano} aviso /></div>
+  </Introducao>
+
+  <section class="container-site grid items-start gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_1fr]">
+    <div class="space-y-10">
+      {p.blocos.map((b) => (
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">{b.titulo}</h2>
+          <ListaSim itens={b.itens} class="mt-4 text-slate-700" />
+        </div>
+      ))}
+      <p class="rounded-lg border border-borda bg-fundo p-4 text-sm text-slate-700"><strong>Em quais planos:</strong> {p.planos} <a href="/precos" class="link">Ver preços</a></p>
+    </div>
+    <div class="space-y-6 lg:sticky lg:top-24">
+      <slot />
+    </div>
+  </section>
+
+  <section class="container-site pb-16">
+    <AindaNao itens={p.aindaNao} />
+  </section>
+
+  <ChamadaFinal plano={p.plano} />
+</Base>

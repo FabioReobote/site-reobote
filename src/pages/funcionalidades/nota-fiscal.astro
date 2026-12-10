@@ -1,0 +1,38 @@
+---
+import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import MockNota from "../../components/mockups/MockNota.astro";
+---
+<PaginaFuncionalidade
+  tituloPagina="Emissor de NF-e e NFC-e para o Simples Nacional"
+  descricao="Emita NF-e e NFC-e direto do pedido ou do caixa. Somente para empresas do Simples Nacional, com certificado digital A1. Teste antes em ambiente de homologação."
+  nome="Nota fiscal"
+  titulo="NF-e e NFC-e direto do pedido ou do caixa."
+  texto="Emissão de nota fiscal somente para empresas do Simples Nacional, com o certificado digital A1 da empresa."
+  plano="loja"
+  blocos={[
+    { titulo: "Emissão", itens: [
+      "<strong>NF-e (modelo 55) e NFC-e (modelo 65) somente para empresas do Simples Nacional</strong>",
+      "NF-e a partir do pedido de venda",
+      "NFC-e na frente de caixa (PDV)",
+      "Ambiente de homologação para testar antes, sem valor fiscal, e depois produção",
+      "Emissão feita por meio de um provedor fiscal parceiro",
+    ]},
+    { titulo: "Certificado digital", itens: [
+      "Certificado A1 validado na cadeia ICP-Brasil",
+      "O certificado precisa ser do mesmo CNPJ da empresa cadastrada",
+    ]},
+    { titulo: "Limites e responsabilidade", itens: [
+      "Loja: até 500 notas por mês. Completo: até 1.500. O plano Conecta não emite notas.",
+      "Aviso quando você chega a 80% e a 100% do limite do mês",
+      "A Reobote configura o que o seu contador informar (regime, CFOP e série padrão). A tributação e o NCM são responsabilidade do contador e da sua empresa, que é a emitente das notas.",
+    ]},
+  ]}
+  planos="Loja e Completo. O Conecta não emite nota fiscal."
+  aindaNao={[
+    "Lucro Presumido e Lucro Real",
+    "Nota fiscal de serviço (NFS-e)",
+    "Baixar automaticamente notas da Sefaz",
+  ]}
+>
+  <MockNota />
+</PaginaFuncionalidade>

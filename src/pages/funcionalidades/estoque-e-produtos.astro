@@ -1,0 +1,37 @@
+---
+import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import MockEstoque from "../../components/mockups/MockEstoque.astro";
+---
+<PaginaFuncionalidade
+  tituloPagina="Estoque e cadastro de produtos"
+  descricao="Cadastro de produtos com variações, código de barras, NCM, fotos e tabelas de preço. Estoque por local com histórico e custo médio. Entrada de mercadoria pelo XML da nota."
+  nome="Estoque e produtos"
+  titulo="Cadastre uma vez e venda na loja, no Mercado Livre e na Nuvemshop."
+  texto="Produtos, variações e estoque num lugar só, com histórico de cada movimento e entrada de mercadoria pelo XML da nota de compra."
+  plano="loja"
+  blocos={[
+    { titulo: "Cadastro de produtos", itens: [
+      "Variações (tamanho, cor) com SKU próprio, código de barras (EAN) e NCM",
+      "Fotos, marcas, categorias e fornecedores",
+      "Kits de produtos",
+      "Tabelas de preço",
+      "Importação e exportação de produtos por planilha (xlsx ou csv), com simulação antes de gravar",
+    ]},
+    { titulo: "Estoque", itens: [
+      "Estoque por local (por exemplo, loja e depósito)",
+      "Histórico de movimentos de cada produto",
+      "Custo médio",
+    ]},
+    { titulo: "Entrada de mercadoria", itens: [
+      "Entrada da nota de compra pelo arquivo XML",
+      "Relaciona o código do fornecedor com o seu produto, para não cadastrar de novo",
+    ]},
+  ]}
+  planos="Cadastro e estoque em todos os planos. A entrada de nota de compra pelo XML está nos planos Loja e Completo."
+  aindaNao={[
+    "Baixar automaticamente as notas de compra da Sefaz (hoje você envia o XML)",
+    "Etiquetas e envios",
+  ]}
+>
+  <MockEstoque />
+</PaginaFuncionalidade>

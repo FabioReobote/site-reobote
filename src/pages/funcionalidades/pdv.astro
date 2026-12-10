@@ -1,0 +1,37 @@
+---
+import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import MockPdv from "../../components/mockups/MockPdv.astro";
+---
+<PaginaFuncionalidade
+  tituloPagina="PDV no navegador com NFC-e"
+  descricao="Frente de caixa no navegador, com NFC-e para o Simples Nacional, abertura e fechamento de caixa e fechamento cego. Sem instalar nada. Precisa de internet."
+  nome="PDV"
+  titulo="Frente de caixa no navegador, com NFC-e."
+  texto="Abra o caixa, venda com leitor de código de barras e emita a NFC-e sem instalar nada no computador."
+  plano="loja"
+  blocos={[
+    { titulo: "No caixa", itens: [
+      "Funciona no navegador, sem instalação",
+      "Busca por código de barras ou nome do produto",
+      "NFC-e na finalização da venda (somente Simples Nacional)",
+      "Usa o mesmo cadastro de produtos do Mercado Livre e da Nuvemshop",
+    ]},
+    { titulo: "Controle do caixa", itens: [
+      "Abertura e fechamento de caixa por sessão",
+      "Fechamento cego: quem fecha o caixa informa os valores sem ver o esperado",
+      "Pagamento com cartão registrado manualmente",
+    ]},
+    { titulo: "Antes de decidir", itens: [
+      "O PDV precisa de internet para funcionar",
+      "O suporte humano atende de segunda a sexta, das 9h às 18h. Não há atendimento no fim de semana. Se sua loja depende do caixa no sábado, leve isso em conta.",
+    ]},
+  ]}
+  planos="Loja e Completo."
+  aindaNao={[
+    "PDV sem internet (modo offline)",
+    "Maquininha de cartão integrada (TEF)",
+    "Aplicativo de celular",
+  ]}
+>
+  <MockPdv />
+</PaginaFuncionalidade>

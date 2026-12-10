@@ -1,0 +1,35 @@
+---
+import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import MockCanais from "../../components/mockups/MockCanais.astro";
+---
+<PaginaFuncionalidade
+  tituloPagina="Integração com Mercado Livre e Nuvemshop"
+  descricao="Conecte o Mercado Livre e a Nuvemshop: publique produtos, sincronize preço e estoque e receba os pedidos como pedidos de venda no sistema."
+  nome="Mercado Livre e Nuvemshop"
+  titulo="Mercado Livre e Nuvemshop no mesmo estoque da loja."
+  texto="Publique produtos, mantenha preço e estoque sincronizados e receba os pedidos dentro do sistema."
+  plano="loja"
+  blocos={[
+    { titulo: "Mercado Livre", itens: [
+      "Conexão com a sua conta pela autorização oficial do Mercado Livre",
+      "Publicar produtos ou vincular anúncios que você já tem",
+      "Preço e estoque sincronizados",
+      "Pedidos viram pedidos de venda no sistema",
+      "Perguntas dos compradores, com rascunho de resposta feito pela IA para você revisar",
+    ]},
+    { titulo: "Nuvemshop", itens: [
+      "Conexão com a sua loja pela autorização oficial da Nuvemshop",
+      "Publicar produtos",
+      "Preço e estoque sincronizados",
+      "Pedidos viram pedidos de venda no sistema",
+    ]},
+  ]}
+  planos="Conecta, Loja e Completo."
+  aindaNao={[
+    "Shopee, Amazon e Magalu",
+    "Etiquetas e envios",
+    "Importar pedidos do Bling ou do Tiny",
+  ]}
+>
+  <MockCanais />
+</PaginaFuncionalidade>

@@ -1,0 +1,85 @@
+---
+import Base from "../../layouts/Base.astro";
+import Introducao from "../../components/Introducao.astro";
+import ChamadaFinal from "../../components/ChamadaFinal.astro";
+import Cta from "../../components/Cta.astro";
+import ListaSim from "../../components/ListaSim.astro";
+import AindaNao from "../../components/AindaNao.astro";
+import Faq from "../../components/Faq.astro";
+import MockCanais from "../../components/mockups/MockCanais.astro";
+import { brl, planoPorCodigo } from "../../data/planos";
+import { faqPage } from "../../data/jsonld";
+
+const conecta = planoPorCodigo("hub")!;
+const faq = [
+  { p: "Já uso Bling ou Tiny. Preciso abandonar?", r: "Não. Você pode conectar e usar a Reobote junto com o sistema atual. Produtos, preços e estoque vêm automaticamente." },
+  { p: "Vocês migram meus dados do Bling ou do Tiny?", r: "Produtos, preços e estoque, sim, pela conexão. Clientes, por planilha. O histórico de pedidos e as notas fiscais antigas não são migrados: guarde os XMLs no sistema antigo (a lei exige guardar por 5 anos)." },
+  { p: "Os pedidos do Bling ou do Tiny aparecem na Reobote?", r: "Não. A conexão traz produtos, preços e estoque. Os pedidos que aparecem na Reobote são os do Mercado Livre e da Nuvemshop, quando você conecta esses canais." },
+  { p: "O Conecta emite nota fiscal?", r: "Não. No Conecta, você continua emitindo as notas pelo sistema que já usa. Para emitir NF-e e NFC-e pela Reobote (somente Simples Nacional), é o plano Loja." },
+  { p: "E se depois eu quiser passar tudo para a Reobote?", r: 'Você troca para o plano Loja pela tela "Meu plano". Subir de plano vale na hora, com cobrança proporcional.' },
+];
+---
+<Base
+  titulo="Para quem usa Bling ou Tiny: plano Conecta"
+  descricao="Conecte o Bling ou o Tiny, o Mercado Livre e a Nuvemshop. Produtos, preços e estoque em um lugar, com a IA de olho. Sem desligar o sistema atual."
+  jsonLd={[faqPage(faq)]}
+>
+  <Introducao
+    trilha={[{ href: "", rotulo: "Para quem usa Bling ou Tiny" }]}
+    sobretitulo="Plano Conecta"
+    titulo="Não precisa trocar de sistema para começar."
+    texto="Conecte o Bling ou o Tiny e o Mercado Livre e a Nuvemshop. Produtos, preços e estoque em um lugar, com a IA de olho."
+  >
+    <p class="mt-4 text-lg font-semibold">{brl(conecta.preco)}/mês <span class="font-normal text-slate-600">· cliente fundador: {brl(conecta.precoFundador)}/mês nos primeiros 12 meses</span></p>
+    <div class="mt-8"><Cta plano="hub" aviso /></div>
+  </Introducao>
+
+  <section class="container-site grid items-start gap-12 py-12 sm:py-16 lg:grid-cols-2">
+    <div>
+      <h2 class="titulo-secao">Como funciona a migração</h2>
+      <blockquote class="mt-5 border-l-4 border-marca bg-marca-suave p-5 text-lg leading-8 text-tinta">
+        Conecte seu Bling ou Tiny e traga produtos, preços e estoque em minutos, sem planilha. Dá para testar sem desligar o sistema atual.
+      </blockquote>
+      <h3 class="mt-8 text-lg font-semibold">O que vem e o que não vem</h3>
+      <ListaSim class="mt-4 text-slate-700" itens={[
+        "<strong>Produtos, preços e estoque:</strong> vêm pela conexão com o Bling ou o Tiny",
+        "<strong>Clientes:</strong> entram por planilha, exportada do seu sistema atual",
+        "<strong>Histórico de pedidos e notas fiscais antigas:</strong> não são migrados. Guarde os XMLs no sistema antigo; a lei exige guardar por 5 anos",
+      ]} />
+
+      <h3 class="mt-8 text-lg font-semibold">O que o Conecta faz</h3>
+      <ListaSim class="mt-4 text-slate-700" itens={[
+        "Traz produtos, preços e estoque do Bling ou do Tiny para o catálogo",
+        "Publica produtos no Mercado Livre e na Nuvemshop, com preço e estoque sincronizados",
+        "Os pedidos do Mercado Livre e da Nuvemshop viram pedidos no sistema",
+        "As automações de IA leem esses pedidos e o estoque: sugerem reposição, apontam produtos parados, melhoram cadastros e rascunham respostas para o Mercado Livre",
+        "Até 3 usuários",
+      ]} />
+    </div>
+    <div class="space-y-6 lg:sticky lg:top-24">
+      <MockCanais />
+      <div class="cartao text-sm text-slate-700">
+        <p class="font-semibold text-tinta">Bom saber</p>
+        <p class="mt-2">No Conecta, você continua pagando e usando o Bling ou o Tiny, e as notas fiscais continuam saindo por lá. Quando quiser trazer o resto para a Reobote, é o <a href="/precos" class="link">plano Loja</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site pb-12">
+    <AindaNao itens={[
+      "Importar pedidos do Bling ou do Tiny",
+      "Emitir nota fiscal no plano Conecta",
+      "Relatórios e CRM com os dados do Bling ou do Tiny",
+      "Shopee, Amazon e Magalu",
+    ]} />
+  </section>
+
+  <section class="border-t border-borda bg-fundo">
+    <div class="container-site py-12 sm:py-16">
+      <h2 class="titulo-secao">Perguntas de quem usa Bling ou Tiny</h2>
+      <div class="mt-8 max-w-3xl"><Faq itens={faq} /></div>
+    </div>
+  </section>
+
+  <ChamadaFinal plano="hub" />
+</Base>

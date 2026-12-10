@@ -2,7 +2,7 @@
 import Janela from "./Janela.astro";
 ---
 <Janela titulo="Reobote · Início — Loja Exemplo" rotulo="Ilustração da tela inicial do sistema com sugestões da IA, pedidos dos canais e estoque baixo, com dados fictícios">
-  <div class="grid grid-cols-[3.25rem_1fr] text-[11px] sm:grid-cols-[8.5rem_1fr] sm:text-xs">
+  <div class="grid grid-cols-[3.25rem_1fr] text-[11px] sm:grid-cols-[7rem_1fr] sm:text-xs">
     <div class="border-r border-borda bg-fundo p-2 sm:p-3">
       <div class="mb-3 h-5 w-5 rounded bg-marca sm:w-20"></div>
       {["Início", "Produtos", "Estoque", "Vendas", "PDV", "Notas", "Canais", "IA"].map((m, i) => (
@@ -27,17 +27,17 @@ import Janela from "./Janela.astro";
         <div class="rounded-lg border border-borda p-3">
           <p class="font-semibold text-tinta">Pedidos dos canais</p>
           <ul class="mt-2 space-y-1.5 text-slate-600">
-            <li class="flex justify-between"><span>Mercado Livre · #EX-1021</span><span class="text-ok">Novo</span></li>
-            <li class="flex justify-between"><span>Nuvemshop · #EX-0388</span><span class="text-ok">Novo</span></li>
-            <li class="flex justify-between"><span>Mercado Livre · #EX-1020</span><span>Faturado</span></li>
+            <li class="flex justify-between gap-2 whitespace-nowrap"><span>ML #EX-1021</span><span class="text-ok">Novo</span></li>
+            <li class="flex justify-between gap-2 whitespace-nowrap"><span>Nuvemshop #EX-0388</span><span class="text-ok">Novo</span></li>
+            <li class="flex justify-between gap-2 whitespace-nowrap"><span>ML #EX-1020</span><span>Faturado</span></li>
           </ul>
         </div>
         <div class="rounded-lg border border-borda p-3">
           <p class="font-semibold text-tinta">Estoque baixo</p>
           <ul class="mt-2 space-y-1.5 text-slate-600">
-            <li class="flex justify-between"><span>Camiseta Exemplo P</span><span class="text-amber-700">2 un.</span></li>
-            <li class="flex justify-between"><span>Perfume Exemplo 50 ml</span><span class="text-amber-700">1 un.</span></li>
-            <li class="flex justify-between"><span>Cinto Exemplo M</span><span class="text-amber-700">3 un.</span></li>
+            <li class="flex justify-between gap-2 whitespace-nowrap"><span>Camiseta Exemplo P</span><span class="text-amber-700">2 un.</span></li>
+            <li class="flex justify-between gap-2 whitespace-nowrap"><span>Perfume Exemplo</span><span class="text-amber-700">1 un.</span></li>
+            <li class="flex justify-between gap-2 whitespace-nowrap"><span>Cinto Exemplo M</span><span class="text-amber-700">3 un.</span></li>
           </ul>
         </div>
       </div>

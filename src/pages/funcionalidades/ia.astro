@@ -1,0 +1,38 @@
+---
+import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import MockIa from "../../components/mockups/MockIa.astro";
+---
+<PaginaFuncionalidade
+  tituloPagina="Assistente e automações de IA para lojas"
+  descricao="IA que sugere reposição, aponta produtos parados, melhora cadastros, rascunha respostas para o Mercado Livre, avisa sobre problemas e manda um resumo do negócio. Você aprova."
+  nome="Inteligência artificial"
+  titulo="Uma assistente que olha sua loja todos os dias. Você decide."
+  texto="As automações de IA leem os seus produtos, o estoque, as vendas e as notas, e sugerem o que fazer. Preço e compras nunca mudam sozinhos."
+  plano="loja"
+  blocos={[
+    { titulo: "Automações", itens: [
+      "Reposição: sugere o que comprar antes de faltar",
+      "Produtos parados: aponta o que não vende e sugere uma promoção que respeita sua margem",
+      "Cadastro: melhora títulos e descrições dos produtos",
+      "Mercado Livre: rascunha respostas para as perguntas dos compradores",
+      "Alertas: avisa sobre problemas, como nota rejeitada, pedido parado ou queda de vendas",
+      "Resumo do negócio",
+    ]},
+    { titulo: "Assistente no chat", itens: [
+      "Responde perguntas sobre vendas, estoque e notas da sua empresa",
+    ]},
+    { titulo: "Como você controla", itens: [
+      "Cada automação pode só sugerir ou executar, do jeito que você configurar",
+      "Mudanças de preço e compras sempre passam pela sua aprovação",
+      "A IA pode errar: revise as sugestões antes de usar",
+      "Cada plano tem um limite diário de uso. Quando ele acaba, as regras automáticas continuam e os textos feitos pela IA voltam no dia seguinte.",
+    ]},
+  ]}
+  planos="Assistente e automações de IA incluídos em todos os planos, com limite diário de uso. No Completo, o limite é o dobro do Loja."
+  aindaNao={[
+    "Mudar preço ou fazer compras sozinha (sempre precisa da sua aprovação)",
+    "Acertar sempre: a IA pode errar, e por isso a decisão final é sua",
+  ]}
+>
+  <MockIa />
+</PaginaFuncionalidade>

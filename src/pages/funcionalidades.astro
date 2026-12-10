@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Introducao from "../components/Introducao.astro";
+import ChamadaFinal from "../components/ChamadaFinal.astro";
+import Cta from "../components/Cta.astro";
+import MockInicio from "../components/mockups/MockInicio.astro";
+
+const modulos = [
+  { href: "/funcionalidades/estoque-e-produtos", titulo: "Estoque e produtos", texto: "Variações, código de barras, NCM, fotos e tabelas de preço. Estoque por local, histórico e custo médio. Entrada de mercadoria pelo XML da nota.", planos: "Todos os planos" },
+  { href: "/funcionalidades/nota-fiscal", titulo: "Nota fiscal", texto: "NF-e e NFC-e direto do pedido ou do caixa, somente para empresas do Simples Nacional, com certificado A1.", planos: "Loja e Completo" },
+  { href: "/funcionalidades/pdv", titulo: "PDV", texto: "Frente de caixa no navegador, com NFC-e, abertura e fechamento de caixa e fechamento cego.", planos: "Loja e Completo" },
+  { href: "/funcionalidades/mercado-livre-e-nuvemshop", titulo: "Mercado Livre e Nuvemshop", texto: "Publique produtos, sincronize preço e estoque e receba os pedidos no sistema.", planos: "Todos os planos" },
+  { href: "/funcionalidades/ia", titulo: "Inteligência artificial", texto: "Sugestões de reposição, produtos parados, melhoria de cadastro, respostas para o Mercado Livre, alertas e resumo do negócio.", planos: "Todos os planos" },
+  { href: "/para/quem-usa-bling-ou-tiny", titulo: "Bling e Tiny", texto: "Traga produtos, preços e estoque do Bling ou do Tiny e continue usando o sistema atual.", planos: "Todos os planos" },
+];
+---
+<Base titulo="Funcionalidades" descricao="Estoque e produtos, nota fiscal (NF-e e NFC-e para o Simples Nacional), PDV no navegador, Mercado Livre e Nuvemshop, Bling e Tiny e assistente de IA.">
+  <Introducao trilha={[{ href: "", rotulo: "Funcionalidades" }]} titulo="Tudo o que a loja precisa no dia a dia, num lugar só." texto="Do cadastro do produto à nota fiscal, no balcão e na internet, com uma IA olhando o estoque e as vendas.">
+    <div class="mt-8"><Cta aviso /></div>
+  </Introducao>
+
+  <section class="container-site py-12 sm:py-16">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {modulos.map((m) => (
+        <a href={m.href} class="cartao group flex flex-col transition-colors hover:border-marca">
+          <h2 class="text-lg font-semibold group-hover:text-marca">{m.titulo}</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">{m.texto}</p>
+          <p class="mt-4 text-xs font-medium text-slate-500">{m.planos}</p>
+          <p class="mt-auto pt-4 text-sm font-semibold text-marca">Ver detalhes <span aria-hidden="true">→</span></p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y border-borda bg-fundo">
+    <div class="container-site grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
+      <div>
+        <h2 class="titulo-secao">Uma tela que diz o que precisa da sua atenção</h2>
+        <p class="mt-4 text-slate-700">Sugestões da IA para aprovar, pedidos que chegaram dos canais e produtos com estoque baixo. A imagem ao lado é uma ilustração com dados fictícios; as telas reais entram aqui quando o sistema abrir.</p>
+        <p class="mt-4 text-slate-700">O que o sistema ainda não faz está listado, sem rodeio, em <a href="/o-que-vem-ai" class="link">O que vem aí</a>.</p>
+      </div>
+      <MockInicio />
+    </div>
+  </section>
+
+  <ChamadaFinal />
+</Base>
