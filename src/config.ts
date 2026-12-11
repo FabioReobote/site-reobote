@@ -60,13 +60,13 @@ export const CONDICAO_LANCAMENTO_ATE_TEXTO = "31 de março de 2027";
 export const CONDICAO_LANCAMENTO_VIGENTE =
   Date.now() <= new Date(`${CONDICAO_LANCAMENTO_ATE}T23:59:59-03:00`).getTime();
 
-// Cookies (Política de Cookies v1.1). Hoje o site só usa o necessário, e a Política diz que,
+// Cookies (Política de Cookies v1.2). Hoje o site só usa o necessário, e a Política diz que,
 // por isso, não há aviso de consentimento. O aviso, o painel e o link "Preferências de cookies"
 // só aparecem quando esta lista tiver alguma categoria opcional. Antes de incluir uma, o Jurídico
 // atualiza a Política (seção 3) e a versão abaixo muda junto.
 export type CategoriaCookie = "medicao" | "publicidade";
 export const COOKIES_OPCIONAIS: CategoriaCookie[] = [];
-export const COOKIES_POLITICA_VERSAO = "1.1";
+export const COOKIES_POLITICA_VERSAO = "1.2";
 // A escolha vale por no máximo 12 meses; depois o aviso aparece de novo.
 export const COOKIES_VALIDADE_MESES = 12;
 

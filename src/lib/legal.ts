@@ -1,4 +1,4 @@
-// Textos legais v1.1 (Jurídico, 10/12/2026), em src/legal/*.md, publicados sem alterar o texto.
+// Textos legais v1.2 (Jurídico, 10/12/2026), em src/legal/*.md, publicados sem alterar o texto.
 // O Markdown vira HTML no build (títulos, listas, tabelas, negrito). Aqui só se acrescentam
 // links nas remissões entre os documentos e uma moldura de rolagem nas tabelas.
 
