@@ -3,7 +3,6 @@ import { COOKIES_OPCIONAIS, EMAIL, EMAIL_PRIVACIDADE, EMPRESA, EMPRESA_NOME, PRO
 import { linkWhatsApp } from "../lib/cta";
 import Logo from "./Logo.astro";
 import { DOCUMENTOS } from "../lib/legal";
-import { TEM_CASOS_INTEGRACAO } from "../data/linhaIntegracao";
 
 const colunas = [
   {
@@ -25,7 +24,6 @@ const colunas = [
     links: [
       ["/sobre", "Sobre a Reobote"],
       ["/consultoria", "Consultoria e projetos sob medida"],
-      ...(TEM_CASOS_INTEGRACAO ? [["/consultoria#casos", "Casos de integração"]] : []),
       ["/seguranca", "Segurança"],
       ["/ajuda", "Ajuda e perguntas frequentes"],
     ],
@@ -62,7 +60,7 @@ const ano = new Date().getFullYear();
         <p>{PRODUTO} é um produto da <strong class="font-semibold text-slate-700">{EMPRESA.nomeLegivel}</strong> ({EMPRESA.razaoSocial}) · CNPJ {EMPRESA.cnpj}</p>
         <p>{EMPRESA.endereco}</p>
         <p>Canal de comunicação com titulares (LGPD): <a class="underline" href={`mailto:${EMAIL_PRIVACIDADE}`}>{EMAIL_PRIVACIDADE}</a> · © {ano} {EMPRESA_NOME}</p>
-        <p class="mt-2 max-w-3xl">Mercado Livre, Nuvemshop, Shopify e Millennium são marcas de seus respectivos titulares. A {EMPRESA_NOME} não é afiliada, parceira nem endossada por essas empresas; os nomes são citados para identificar os sistemas com que você pode conectar sua conta.</p>
+        <p class="mt-2 max-w-3xl">Os nomes de lojas virtuais, marketplaces, meios de pagamento e plataformas de anúncio citados neste site são marcas de seus respectivos titulares. A {EMPRESA_NOME} não é afiliada, parceira nem endossada por essas empresas; os nomes são citados para identificar os sistemas com que você pode conectar sua conta.</p>
       </div>
       <nav aria-label="Documentos legais">
         <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
