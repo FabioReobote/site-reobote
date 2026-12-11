@@ -1,6 +1,7 @@
 ---
 import PaginaFuncionalidade from "../components/PaginaFuncionalidade.astro";
 import Tela from "../components/Tela.astro";
+import ListaIntegracoes from "../components/ListaIntegracoes.astro";
 import MockCanais from "../components/mockups/MockCanais.astro";
 import { SHOPIFY_NO_AR, ENRIQUECIMENTO_ENVIA } from "../config";
 // Antiga /funcionalidades/mercado-livre-e-nuvemshop (301 em public/_redirects).
@@ -8,10 +9,10 @@ import { SHOPIFY_NO_AR, ENRIQUECIMENTO_ENVIA } from "../config";
 const conteudo = ENRIQUECIMENTO_ENVIA ? "Texto aprovado pela IA enviado ao canal, com o texto anterior guardado" : "Texto escrito pela IA para o canal, pronto para publicar depois da sua aprovação";
 ---
 <PaginaFuncionalidade
-  tituloPagina={SHOPIFY_NO_AR ? "Integração com Nuvemshop, Shopify e Mercado Livre" : "Integração com Nuvemshop e Mercado Livre"}
-  descricao={`Conecte ${SHOPIFY_NO_AR ? "a Nuvemshop, a Shopify" : "a Nuvemshop"} e o Mercado Livre: um texto de produto para cada canal, preço e estoque sincronizados e os pedidos dentro do sistema.`}
+  tituloPagina="Integrações: Shopify, Nuvemshop, VTEX, Mercado Livre, Amazon, Magalu e mais"
+  descricao="Lojas virtuais, marketplaces, pagamentos e marketing no mesmo sistema: Shopify, Nuvemshop, VTEX, Mercado Livre, Amazon, Magalu, TikTok Shop, SHEIN, Mercado Pago, Banco Inter, Meta Ads, Google Ads e Google Analytics 4."
   nome="Integrações"
-  titulo={SHOPIFY_NO_AR ? "Sua loja e o Mercado Livre no mesmo estoque, com um texto para cada canal." : "Nuvemshop e Mercado Livre no mesmo estoque, com um texto para cada canal."}
+  titulo="Todos os seus canais no mesmo estoque, com um texto para cada canal."
   texto="Mantenha preço e estoque sincronizados, receba os pedidos dentro do sistema e use o texto que a IA escreveu para cada canal."
   plano="profissional"
   blocos={[
@@ -42,10 +43,11 @@ const conteudo = ENRIQUECIMENTO_ENVIA ? "Texto aprovado pela IA enviado ao canal
   ]}
   planos="Todos os planos."
   aindaNao={[
-    "Shopee, Amazon e Magalu",
+    "Shopee",
     "Etiquetas e envios",
     "Importar anúncios do Mercado Livre como produtos novos (o cadastro vem por planilha ou pelo XML)",
   ]}
 >
+  <ListaIntegracoes slot="topo" titulo="Todas as integrações" subtitulo="Lojas virtuais, marketplaces, pagamentos e marketing ligados aos mesmos produtos, ao mesmo estoque e aos mesmos pedidos." />
   <Tela nome="canais" titulo="Pedidos dos canais" alt="Pedidos do Mercado Livre e da Nuvemshop no sistema"><MockCanais /></Tela>
 </PaginaFuncionalidade>

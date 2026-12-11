@@ -14,7 +14,7 @@ export const CADASTRO_ABERTO = false;
 // checagem do build barra esses termos fora das páginas permitidas (scripts/checar-palavras.mjs).
 export const FISCAL_NO_AR = false;
 // Shopify: trava por empresa no ar + 1 loja real conectada em produção com pedido e estoque.
-export const SHOPIFY_NO_AR = false;
+export const SHOPIFY_NO_AR = true;
 // Aprovar o texto da IA já envia aos canais (#62 em produção, com registro e "restaurar").
 export const ENRIQUECIMENTO_ENVIA = false;
 // Plano Serviços e NFS-e de São Paulo: depois da 1ª NFS-e real autorizada da Reobote.

@@ -25,6 +25,8 @@ const p = Astro.props;
     <div class="mt-8"><Cta plano={p.plano} aviso /></div>
   </Introducao>
 
+  {Astro.slots.has("topo") && <div class="container-site pt-12 sm:pt-16"><slot name="topo" /></div>}
+
   <section class="container-site grid items-start gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_1fr]">
     <div class="space-y-10">
       {p.blocos.map((b) => (

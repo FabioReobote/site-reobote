@@ -10,6 +10,7 @@ import CartoesPlanos from "../components/CartoesPlanos.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Tela from "../components/Tela.astro";
 import Clientes from "../components/Clientes.astro";
+import { TODAS_INTEGRACOES } from "../data/integracoes";
 import MockConteudo from "../components/mockups/MockConteudo.astro";
 import MockNotasRecebidas from "../components/mockups/MockNotasRecebidas.astro";
 import MockEstoque from "../components/mockups/MockEstoque.astro";
@@ -133,7 +134,7 @@ const cartoesTroca = [
 const aindaNao = [
   "Emitir nota fiscal de venda e caixa para loja física (em validação)",
   "Lucro Presumido e Lucro Real",
-  "Shopee, Amazon e Magalu",
+  "Shopee",
   "Etiquetas e envios",
   "Aplicativo de celular",
 ];
@@ -195,9 +196,10 @@ const faq = [
     <div class="container-site flex flex-col items-center gap-3 py-6 text-center sm:flex-row sm:justify-center sm:gap-6">
       <p class="text-sm font-semibold text-slate-600">Conecta com</p>
       <ul class="flex flex-wrap justify-center gap-2 text-sm font-medium text-slate-700">
-        {[...CANAIS, "Importa planilha e outro sistema"].map((n) => (
+        {TODAS_INTEGRACOES.map((n) => (
           <li class="rounded-md border border-borda bg-fundo px-3 py-1.5">{n}</li>
         ))}
+        <li><a href="/integracoes#todas-integracoes" class="link inline-block px-1 py-1.5">Ver todas</a></li>
       </ul>
     </div>
   </section>

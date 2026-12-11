@@ -6,6 +6,7 @@ import { EMAIL, WHATSAPP_EXIBICAO, EMPRESA, PRODUTO, ENRIQUECIMENTO_ENVIA, SHOPI
 import { linkWhatsApp } from "../lib/cta";
 import { faqPage } from "../data/jsonld";
 import { usuariosPorPlano, produtosIaPorPlano } from "../data/planos";
+import { LISTA_INTEGRACOES_TEXTO } from "../data/integracoes";
 import { faqTeste, faqFranquia, faqIaFonte, faqNota } from "../data/faqTeste";
 
 const grupos = [
@@ -39,7 +40,7 @@ const grupos = [
   {
     titulo: "O que tem e o que não tem",
     itens: [
-      { p: "Quais marketplaces e lojas virtuais integra?", r: SHOPIFY_NO_AR ? "Nuvemshop, Shopify e Mercado Livre. Shopee, Amazon e Magalu ainda não." : "Nuvemshop e Mercado Livre. A Shopify está em validação. Shopee, Amazon e Magalu ainda não." },
+      { p: "Quais marketplaces e lojas virtuais integra?", r: `${LISTA_INTEGRACOES_TEXTO}. <a href="/integracoes">Veja todas as integrações</a>.` },
       { p: "Tem aplicativo de celular?", r: "Ainda não. O sistema funciona no navegador do celular, mas a tela é pensada para o computador." },
       { p: "O que a IA faz de verdade?", r: "Ela reescreve título, descrição, ficha técnica e SEO dos seus produtos, um texto para cada canal. Também sugere a reposição de estoque, aponta produtos parados e sugere promoção que respeita sua margem, rascunha respostas para o Mercado Livre, avisa sobre problemas (pedido parado, queda de vendas) e manda um resumo do negócio. Textos, preços e compras nunca mudam sozinhos: você aprova." },
       { p: "A IA tem limite?", r: `Sim. A IA reescreve até ${produtosIaPorPlano()}, e o assistente e as automações têm um limite diário de uso, sem custo extra. As automações que não usam IA continuam funcionando mesmo depois do limite.` },
