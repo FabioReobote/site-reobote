@@ -13,7 +13,7 @@ const MAPA = {
   canais: "10c-pedidos-mercado-livre",
   ia: "11-automacoes-ia",
   "notas-recebidas": "13-notas-recebidas",
-  // Falta capturar: "conteudo-ia" (15-enriquecimento-lista / 16-enriquecimento-revisao).
+  "conteudo-ia": "conteudo-ia",
 };
 
 const origem = resolve(process.argv[2] ?? "../ERP/diretoria/site-insumos/telas");
