@@ -1,269 +1,220 @@
 ---
-// Home (reavaliação de 10/12/2026: catálogo com IA para quem vende na internet), 11 seções, com
-// blocos em zigue-zague (texto e tela). Nota fiscal de venda e caixa de loja física não aparecem aqui
-// enquanto FISCAL_NO_AR = false (ficam em /o-que-vem-ai).
+// Home (ata da reunião do site de 11/12/2026, Fase A): 8 seções. A IA escrevendo o produto é o centro da
+// página (antes e depois logo na abertura); o resto do sistema vem num bento com recortes de telas reais.
+// Nota fiscal de venda e caixa de loja física não aparecem aqui enquanto FISCAL_NO_AR = false.
 import Base from "../layouts/Base.astro";
 import Cta from "../components/Cta.astro";
-import Check from "../components/Check.astro";
 import Faq from "../components/Faq.astro";
 import CartoesPlanos from "../components/CartoesPlanos.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
-import Tela from "../components/Tela.astro";
+import AntesDepoisIa from "../components/AntesDepoisIa.astro";
+import RecorteTela from "../components/RecorteTela.astro";
+import QualPlano from "../components/QualPlano.astro";
 import Clientes from "../components/Clientes.astro";
+import BarraCelular from "../components/BarraCelular.astro";
 import { TODAS_INTEGRACOES } from "../data/integracoes";
-import MockConteudo from "../components/mockups/MockConteudo.astro";
-import MockNotasRecebidas from "../components/mockups/MockNotasRecebidas.astro";
-import MockEstoque from "../components/mockups/MockEstoque.astro";
-import MockCanais from "../components/mockups/MockCanais.astro";
-import MockIa from "../components/mockups/MockIa.astro";
+import type { NomeRecorte } from "../data/recortes";
 import {
-  PRODUTO, DESCRITOR, EMPRESA, TESTE_DIAS, ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR,
+  PRODUTO, DESCRITOR, TESTE_DIAS, ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR, CADASTRO_ABERTO, OFERTA_DEMO,
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
 import { CASOS } from "../data/casos";
-import { faqCnpj, faqDuracao, faqNoTeste, faqQuando, faqFimTeste, faqFranquia, faqIaFonte, faqNota } from "../data/faqTeste";
-import { produtosIaPorPlano } from "../data/planos";
+import { faqCnpj, faqDuracao, faqFimTeste, faqFranquia } from "../data/faqTeste";
+import { PLANOS, brl } from "../data/planos";
+import { LINHA_OFERTA } from "../lib/cta";
 
 // Shopify só aparece com SHOPIFY_NO_AR (critério da seção 5 da ata de reavaliação).
 const CANAIS = SHOPIFY_NO_AR ? ["Nuvemshop", "Shopify", "Mercado Livre"] : ["Nuvemshop", "Mercado Livre"];
-const CANAIS_LOJA = SHOPIFY_NO_AR ? "a sua loja na Nuvemshop ou na Shopify" : "a sua loja na Nuvemshop";
-const CANAIS_TEXTO = SHOPIFY_NO_AR ? "da Nuvemshop, da Shopify e do Mercado Livre" : "da Nuvemshop e do Mercado Livre";
-
-// Perfis de loja: cenários ilustrativos (não são clientes). Depoimentos reais ficam em src/data/casos.ts.
-const perfis = [
-  {
-    perfil: "Loja de moda com muitas variações",
-    tela: "estoque",
-    alt: "Lista de produtos com variações de cor e tamanho e saldo por local",
-    antes: "Cada cor e tamanho numa linha da planilha, descrição copiada de um produto para o outro e o saldo de cada variação conferido na mão.",
-    depois: "A IA escreve a descrição e a ficha técnica, com as variações de cor e tamanho. Cada variação tem SKU e código de barras próprios, com estoque por local.",
-    recurso: "Catálogo e estoque",
-    href: "/funcionalidades/estoque-e-produtos",
-  },
-  {
-    perfil: "Loja na Nuvemshop que também vende no Mercado Livre",
-    tela: "canais",
-    alt: "Pedidos do Mercado Livre dentro do sistema",
-    antes: "O mesmo texto colado na loja e no anúncio, e o último item vendido nos dois lugares.",
-    depois: "Um texto para cada canal, do jeito que a loja e o Mercado Livre pedem. O estoque é um só: vendeu de um lado, o saldo muda do outro.",
-    recurso: "Nuvemshop e Mercado Livre",
-    href: "/integracoes",
-  },
-  {
-    perfil: "Quem tem centenas de produtos com descrição fraca",
-    tela: "importacao",
-    alt: "Lista de produtos com variações, preço e estoque",
-    antes: "Centenas de produtos com título curto, sem ficha técnica, e nunca sobra tempo para reescrever.",
-    depois: "Você escolhe os produtos, a IA reescreve em lote e você revisa e aprova cada texto antes de usar.",
-    recurso: "Conteúdo de produto com IA",
-    href: "/funcionalidades/conteudo-de-produto-com-ia",
-  },
-];
+const OUTRAS = TODAS_INTEGRACOES.filter((n) => !CANAIS.includes(n) && n !== "ERPs");
+const precoMinimo = Math.min(...PLANOS.map((p) => p.preco));
 
 const passos = [
-  ["Crie sua conta", "Só com e-mail e senha. Sem cartão e sem CNPJ para começar."],
-  ["Traga seus produtos", "Importe a planilha ou os produtos do seu sistema atual, ou cadastre alguns na hora."],
-  ["A IA escreve, você aprova", "Escolha os produtos: a IA escreve título, descrição e ficha técnica para cada canal, e você revisa antes de usar."],
+  ["Crie sua conta", "Com nome, e-mail e senha. Sem cartão. O CNPJ você informa quando for conectar a sua loja."],
+  ["Traga seus produtos", "Por planilha, do seu sistema atual ou cadastrando na hora."],
+  [
+    "A IA escreve, você aprova",
+    `Escolha um produto ou centenas, revise o texto de cada canal e aprove.${ENRIQUECIMENTO_ENVIA ? " O texto aprovado vai para os canais." : " O texto aprovado fica pronto para publicar."}`,
+  ],
 ];
 
-const blocos = [
+const bento: { titulo: string; texto: string; apoio?: string; recorte: NomeRecorte; href: string; classe: string }[] = [
   {
-    tela: "importacao", telaTitulo: "Produtos", alt: "Lista de produtos com variações, preço e estoque",
-    titulo: "Conteúdo de produto com IA",
-    itens: [
-      "A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO",
-      "Um texto para a sua loja e outro para o Mercado Livre, do jeito que cada canal pede",
-      "Em um produto ou em centenas de uma vez, com revisão em lote",
-      ENRIQUECIMENTO_ENVIA
-        ? "Aprovou, o texto vai para os canais ligados. O texto anterior fica guardado"
-        : "Nada é usado sem a sua aprovação: o texto aprovado fica pronto para publicar",
-    ],
-    href: "/funcionalidades/conteudo-de-produto-com-ia",
-  },
-  {
-    tela: "estoque", telaTitulo: "Produtos e estoque", alt: "Lista de produtos com variações e saldo por local",
     titulo: "Catálogo e estoque",
-    itens: [
-      "Produtos com variações (tamanho e cor), código de barras, NCM e tabelas de preço",
-      "Estoque por local, com histórico de cada movimento e custo médio",
-      "Importação e exportação por planilha, com simulação antes de gravar",
-    ],
-    href: "/funcionalidades/estoque-e-produtos",
+    texto: "Variações de cor e tamanho, código de barras e estoque por local, com o histórico de cada movimento.",
+    recorte: "variacoes", href: "/funcionalidades/estoque-e-produtos", classe: "md:col-span-3",
   },
   {
-    tela: "canais", telaTitulo: "Pedidos dos canais", alt: "Pedidos do Mercado Livre dentro do sistema",
-    titulo: "Loja própria e Mercado Livre no mesmo estoque",
-    itens: [
-      `Conecte ${CANAIS_LOJA} e o Mercado Livre`,
-      "Preço e estoque sincronizados com os anúncios",
-      "Os pedidos chegam como pedidos de venda no sistema",
-    ],
-    href: "/integracoes",
+    titulo: "Loja virtual e Mercado Livre no mesmo estoque",
+    texto: "Preço e estoque sincronizados com os anúncios. Os pedidos chegam direto no sistema.",
+    recorte: "pedidos-ml", href: "/integracoes", classe: "md:col-span-3",
   },
   {
-    tela: "notas-recebidas", telaTitulo: "Notas recebidas", alt: "Lista de notas de compra emitidas contra o CNPJ da empresa, aguardando aceite",
     titulo: "Notas de compra que chegam sozinhas",
-    itens: [
-      "A nota emitida contra o seu CNPJ aparece no sistema, sem baixar arquivo",
-      "Com um clique, vira entrada de estoque e conta a pagar",
-      "Precisa do CNPJ da empresa e do certificado digital A1",
-    ],
-    href: "/funcionalidades/notas-recebidas",
+    texto: "A nota emitida contra o seu CNPJ aparece no sistema e vira entrada de estoque com um clique.",
+    apoio: "Com CNPJ e certificado A1.",
+    recorte: "notas", href: "/funcionalidades/notas-recebidas", classe: "md:col-span-3",
   },
-];
-const mocks: Record<string, any> = { estoque: MockEstoque, canais: MockCanais, importacao: MockEstoque, "notas-recebidas": MockNotasRecebidas };
-
-const ia = [
-  "Sugere o que repor antes de faltar",
-  "Aponta produtos parados e sugere uma promoção que respeita sua margem",
-  "Rascunha respostas para perguntas do Mercado Livre",
-  "Avisa sobre pedido parado e queda de vendas",
-  "Responde perguntas sobre vendas e estoque no chat",
-];
-
-const cartoesTroca = [
-  [`${TESTE_DIAS} dias grátis, sem cartão`, "Teste com os produtos da sua loja, sem desligar o sistema que você usa hoje."],
-  ["Importação grátis de produtos e preços", "Importe por planilha ou do seu sistema atual, sem redigitar tudo."],
-  ["Cancele pela tela, sem multa", "Sem fidelidade. Na primeira contratação paga, você tem 7 dias para desistir."],
-];
-
-const aindaNao = [
-  "Emitir nota fiscal de venda e caixa para loja física (em validação)",
-  "Lucro Presumido e Lucro Real",
-  "Shopee",
-  "Etiquetas e envios",
-  "Aplicativo de celular",
+  {
+    titulo: "A IA olha a sua loja todo dia",
+    texto: "Sugere o que repor, aponta produto parado e rascunha respostas para perguntas do Mercado Livre. Nada muda sem você.",
+    recorte: "ia-sugestao", href: "/funcionalidades/ia", classe: "md:col-span-3",
+  },
 ];
 
 const garantias = [
-  ["A IA não publica sozinha", "Todo texto passa pela sua aprovação. Preço e compras nunca mudam sem você."],
-  ["Seus dados são seus", "Exporte produtos e contatos por planilha quando quiser. Os demais dados, sob pedido ao suporte."],
-  ["O teste acabou e você não assinou?", "Nada é apagado: a conta fica só para consulta por 90 dias. Antes de excluir qualquer dado, avisamos por e-mail com pelo menos 15 dias de antecedência."],
-  ["Dados isolados por empresa", "Cada empresa só enxerga os próprios dados, e o administrador da conta entra com verificação em duas etapas."],
+  [`${TESTE_DIAS} dias grátis, sem cartão`, "M5 13l4 4L19 7"],
+  ["Importação grátis de produtos e preços", "M12 4v12m0 0-4-4m4 4 4-4M4 20h16"],
+  ["Cancele pela tela, sem multa", "M6 18 18 6M6 6l12 12"],
 ];
 
 const faq = [
   faqCnpj,
   faqDuracao,
-  faqNoTeste,
-  faqQuando,
-  faqFranquia,
-  faqIaFonte,
-  faqNota,
-  { p: "Uso outro sistema. Perco meus dados se trocar?", r: 'Seus produtos e preços vêm com você, por importação; clientes e fornecedores, por planilha. O histórico de pedidos e as notas antigas ficam no sistema antigo. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
-  { p: "Posso cancelar quando quiser?", r: "Sim, pela própria tela do sistema, sem multa e sem fidelidade. Na primeira contratação paga, você ainda tem 7 dias corridos para desistir e receber o valor de volta." },
   faqFimTeste,
+  faqFranquia,
+  { p: "Posso cancelar quando quiser?", r: "Sim, pela própria tela do sistema, sem multa e sem fidelidade. Na primeira contratação paga, você ainda tem 7 dias corridos para desistir e receber o valor de volta." },
+  { p: "Uso outro sistema. Perco meus dados se trocar?", r: 'Seus produtos e preços vêm com você, por importação; clientes e fornecedores, por planilha. O histórico de pedidos e as notas antigas ficam no sistema antigo. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
 ];
 ---
 <Base
-  titulo={`${PRODUTO} — ${DESCRITOR}`}
-  descricao={`${DESCRITOR}: a IA escreve título, descrição e ficha técnica para a sua loja e para o Mercado Livre, com estoque e pedidos num lugar só. Teste grátis por ${TESTE_DIAS} dias.`}
-  tituloOg="Seus produtos prontos para vender em todos os canais. A IA escreve, você aprova."
+  titulo={`ERP com IA para e-commerce | ${PRODUTO}`}
+  descricao={`A IA escreve título, descrição e ficha técnica para sua loja virtual e o Mercado Livre. Estoque e pedidos num lugar só. ${TESTE_DIAS} dias grátis, sem cartão.`}
+  tituloOg="A IA escreve seus produtos para cada canal. Você só aprova."
   jsonLd={[softwareApplication, faqPage(faq)]}
 >
   <!-- 1. Abertura -->
-  <section class="overflow-hidden border-b border-borda bg-gradient-to-b from-marca-suave via-white to-white">
-    <div class="container-site grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:py-20">
-      <div>
-        <p class="etiqueta"><span class="h-1.5 w-1.5 rounded-full bg-ok"></span>Para quem vende na internet</p>
-        <h1 class="mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-[3rem] lg:leading-[1.08]">
-          Seus produtos prontos para vender em todos os canais. A IA escreve, você aprova.
-        </h1>
-        <p class="mt-5 max-w-xl text-lg leading-8 text-slate-700">
-          A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO do jeito que a sua loja e o Mercado Livre pedem, um texto para cada canal, em um produto ou em centenas. {ENRIQUECIMENTO_ENVIA ? "Você aprova e o texto vai para os canais." : "Você revisa, aprova e o texto fica pronto para publicar."} Estoque e pedidos {CANAIS_TEXTO} num lugar só.
-        </p>
-        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
-          <Cta aviso email={false} />
-          <a href="/precos" class="btn-secundario">Ver planos e preços</a>
+  <section class="relative overflow-hidden bg-white">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_85%_10%,rgba(139,92,246,0.16),transparent_70%),radial-gradient(40%_50%_at_0%_0%,rgba(245,158,11,0.08),transparent_70%)]"></div>
+    <div class="container-site relative grid items-center gap-10 pt-10 pb-14 sm:pt-16 sm:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
+      <div class="subir">
+        <p class="t-eyebrow">{DESCRITOR}</p>
+        <h1 class="t-display mt-5 text-tinta">A IA escreve seus produtos para cada canal. <span class="bg-gradient-to-r from-marca to-marca-vivida bg-clip-text text-transparent">Você só aprova.</span></h1>
+        <p class="t-lead mt-6 max-w-xl">Título, descrição e ficha técnica do jeito da sua loja virtual e do Mercado Livre, em um produto ou em centenas. Estoque e pedidos num lugar só.</p>
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <Cta origem="abertura" />
+          <a href="/precos" class="link px-1 py-2 font-semibold">Ver planos e preços <span aria-hidden="true">→</span></a>
         </div>
+        {OFERTA_DEMO && !CADASTRO_ABERTO && <p class="mt-4 max-w-lg text-sm leading-6 text-slate-600">{LINHA_OFERTA}</p>}
         <p class="mt-6 text-sm text-slate-600">
-          Sem cartão de crédito · Sem CNPJ para começar · Se não assinar, nada é apagado.{" "}
-          <a href="/precos#como-funciona-o-teste" class="link whitespace-nowrap">Como funciona o teste</a>
+          A partir de {brl(precoMinimo)}/mês · Teste grátis de {TESTE_DIAS} dias, sem cartão{CADASTRO_ABERTO ? "" : ", a partir de janeiro de 2027"}
         </p>
       </div>
-      <Tela nome="conteudo-ia" titulo="Conteúdo de produto com IA" alt="A IA escreveu o título e a descrição de um vestido para o Mercado Livre; o texto fica para revisar até alguém aprovar" prioridade>
-        <MockConteudo />
-      </Tela>
+      <AntesDepoisIa class="subir-2" />
     </div>
   </section>
 
   <!-- 2. Conecta com -->
-  <section aria-label="Conecta com" class="border-b border-borda bg-white">
-    <div class="container-site flex flex-col items-center gap-3 py-6 text-center sm:flex-row sm:justify-center sm:gap-6">
-      <p class="text-sm font-semibold text-slate-600">Conecta com</p>
-      <ul class="flex flex-wrap justify-center gap-2 text-sm font-medium text-slate-700">
-        {TODAS_INTEGRACOES.map((n) => (
-          <li class="rounded-md border border-borda bg-fundo px-3 py-1.5">{n}</li>
-        ))}
-        <li><a href="/integracoes#todas-integracoes" class="link inline-block px-1 py-1.5">Ver todas</a></li>
-      </ul>
+  <section aria-labelledby="titulo-conecta" class="border-y border-slate-200/70 bg-white">
+    <div class="container-site py-10 text-center">
+      <h2 id="titulo-conecta" class="t-eyebrow !text-slate-500">Conecta com</h2>
+      <p class="mt-4 text-lg font-semibold text-tinta sm:text-xl">{CANAIS.join(" · ")}</p>
+      <p class="mx-auto mt-3 max-w-3xl text-sm leading-7 text-slate-600">
+        {OUTRAS.join(" · ")} ·{" "}
+        <a href="/consultoria" class="inline-flex items-center rounded-full bg-marca-suave px-2.5 py-0.5 font-semibold text-marca hover:bg-marca-clara">Integramos com ERPs</a>
+        {" "}· <a href="/integracoes#todas-integracoes" class="link">Ver todas as integrações</a>
+      </p>
     </div>
   </section>
 
-  <!-- 2b. Marcas que confiam na Reobote -->
-  <Clientes fundo />
-
-  <!-- 3. Como funciona -->
-  <section aria-labelledby="titulo-como" class="container-site pt-16 sm:pt-20">
-    <h2 id="titulo-como" class="titulo-secao">Como funciona</h2>
-    <ol class="mt-8 grid gap-4 md:grid-cols-3">
-      {passos.map(([t, d], i) => (
-        <li class="cartao flex gap-4">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">{i + 1}</span>
-          <span>
-            <span class="block font-semibold">{t}</span>
-            <span class="mt-1 block text-sm leading-6 text-slate-600">{d}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
+  <!-- 3. Como funciona (o clímax, escuro) -->
+  <section aria-labelledby="titulo-como" class="relative overflow-hidden bg-noite text-white">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_80%_60%,rgba(139,92,246,0.25),transparent_70%)]"></div>
+    <div class="container-site secao relative">
+      <p class="t-eyebrow !text-violet-300">Como funciona</p>
+      <h2 id="titulo-como" class="titulo-secao mt-3 max-w-2xl">Do produto cru ao texto pronto em 3 passos</h2>
+      <div class="mt-12 grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <ol class="space-y-8">
+            {passos.map(([t, d], i) => (
+              <li class="revela relative pl-16">
+                <span aria-hidden="true" class="absolute top-[-0.35rem] left-0 text-6xl leading-none font-extrabold text-white/15">{i + 1}</span>
+                <h3 class="text-xl font-semibold">{t}</h3>
+                <p class="mt-2 leading-7 text-slate-300">{d}</p>
+              </li>
+            ))}
+          </ol>
+          <Cta origem="como-funciona" variante="claro" tema="escuro" class="mt-10 sm:pl-16" />
+        </div>
+        <figure>
+          <RecorteTela nome="ia-aprovar" sizes="(min-width: 1024px) 600px, 100vw" class="revela" />
+          <figcaption class="mt-3 text-sm text-slate-400">Tela real do sistema, com dados de demonstração.</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
-<!-- 4. Perfis de loja (cenários ilustrativos) e, quando existirem, casos reais -->
-  <section aria-labelledby="titulo-perfis" class="container-site py-16 sm:py-20">
-    <p class="text-sm font-semibold text-marca">Produto com texto fraco, copiado de um canal para o outro?</p>
-    <h2 id="titulo-perfis" class="titulo-secao mt-2 max-w-2xl">Feito para o dia a dia de lojas como a sua</h2>
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
-      {perfis.map((p) => (
-        <article class="flex flex-col overflow-hidden rounded-xl border border-borda bg-white">
-          <div class="relative aspect-[16/10] overflow-hidden border-b border-borda bg-fundo">
-            <img src={`/telas/${p.tela}.webp`} alt={p.alt} width="2880" height="1800" loading="lazy" decoding="async" class="h-full w-full object-cover object-left-top" />
-            <span class="selo-ilustracao">Cenário ilustrativo · dados de demonstração</span>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <h3 class="font-semibold">{p.perfil}</h3>
-            <dl class="mt-3 space-y-3 text-sm leading-6">
-              <div>
-                <dt class="font-semibold text-slate-500">Antes</dt>
-                <dd class="text-slate-700">{p.antes}</dd>
-              </div>
-              <div>
-                <dt class="font-semibold text-ok">Com o sistema</dt>
-                <dd class="text-slate-700">{p.depois}</dd>
-              </div>
-            </dl>
-            <p class="mt-auto pt-4 text-sm">
-              <a href={p.href} class="link">{p.recurso}</a>
-              <span class="text-slate-500"> · Todos os planos</span>
-            </p>
-          </div>
-        </article>
-      ))}
+  <!-- 4. Tudo num lugar só (bento) -->
+  <section aria-labelledby="titulo-tudo" class="bg-papel">
+    <div class="container-site secao">
+      <h2 id="titulo-tudo" class="titulo-secao max-w-2xl">Tudo o que a sua loja precisa, num lugar só</h2>
+      <div class="mt-12 grid gap-5 md:grid-cols-6">
+        {bento.map((b) => (
+          <article class:list={["revela group flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(76,29,149,0.35)]", b.classe]}>
+            <div class="p-6 pb-0 sm:p-8 sm:pb-0">
+              <h3 class="text-xl font-bold tracking-tight">{b.titulo}</h3>
+              <p class="mt-2 leading-7 text-slate-600">{b.texto}{b.apoio && <span class="text-slate-500"> {b.apoio}</span>}</p>
+              <a href={b.href} class="link mt-3 inline-block text-sm font-semibold">Ver mais <span aria-hidden="true">→</span><span class="sr-only"> sobre {b.titulo}</span></a>
+            </div>
+            <div class="mt-6 flex flex-1 items-end pl-6 sm:pl-8">
+              <RecorteTela nome={b.recorte} sizes="(min-width: 768px) 50vw, 100vw" class="w-full [&_.recorte]:rounded-r-none [&_.recorte]:rounded-b-none" />
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-slate-500">Telas reais do sistema, com dados de demonstração.</p>
+    </div>
+  </section>
+
+  <!-- 5. Preços -->
+  <section aria-labelledby="titulo-precos" class="bg-white">
+    <div class="container-site secao">
+      <h2 id="titulo-precos" class="titulo-secao text-center">Preços simples. {TESTE_DIAS} dias para testar.</h2>
+      <ul class="mx-auto mt-8 flex max-w-3xl flex-col items-center justify-center gap-3 sm:flex-row sm:gap-8">
+        {garantias.map(([t, d]) => (
+          <li class="flex items-center gap-2 text-sm font-semibold text-tinta">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-marca-suave text-marca"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d={d} /></svg></span>
+            {t}
+          </li>
+        ))}
+      </ul>
+      <QualPlano class="mx-auto mt-10 max-w-4xl" />
+      <div class="mt-8"><CartoesPlanos resumido /></div>
+      {CONDICAO_LANCAMENTO_VIGENTE && (
+        <p class="mx-auto mt-8 max-w-4xl rounded-2xl bg-marca-suave px-6 py-4 text-center text-sm leading-6 text-marca-escura">
+          <strong>Condição de lançamento:</strong> comece o teste até {CONDICAO_LANCAMENTO_ATE_TEXTO} e, ao assinar, ganhe uma sessão de implantação de 30 minutos e preço sem reajuste por 24 meses. <a href="/precos#condicao-de-lancamento" class="link">Ver condições</a>
+        </p>
+      )}
+      <p class="mt-8 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center sm:gap-6">
+        <a href="/trocar-de-sistema" class="link">Já usa outro sistema? Veja como trocar sem redigitar</a>
+        <a href="/o-que-vem-ai" class="link">O que o sistema ainda não faz</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. Quem faz e marcas -->
+  <section aria-labelledby="titulo-quem" class="border-y border-slate-200/70 bg-papel">
+    <div class="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h2 id="titulo-quem" class="titulo-secao">Quem faz</h2>
+        <p class="mt-4 max-w-md leading-7 text-slate-700">O {PRODUTO} é feito pela Reobote, empresa de São Paulo. Quem atende o suporte e faz as sessões de implantação é quem constrói o sistema.</p>
+        <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+          <a href="/sobre" class="link">Conheça a empresa</a>
+          <a href="/seguranca" class="link">Como cuidamos dos seus dados</a>
+        </p>
+      </div>
+      <Clientes faixa />
     </div>
     {CASOS.length > 0 && (
-      <div class="mt-12">
+      <div class="container-site pb-16">
         <h3 class="text-xl font-bold tracking-tight">O que dizem os clientes</h3>
         <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CASOS.map((c) => (
             <figure class="cartao flex flex-col">
               <blockquote class="text-slate-800">“{c.citacao}”</blockquote>
-              <figcaption class="mt-4 flex items-center gap-3 text-sm">
-                {c.foto && <img src={c.foto} alt="" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover" />}
-                <span>
-                  <span class="block font-semibold text-tinta">{c.quem ? `${c.quem}, ${c.empresa}` : c.empresa}</span>
-                  <span class="block text-slate-600">{c.segmento} · {c.cidade}</span>
-                </span>
+              <figcaption class="mt-4 text-sm">
+                <span class="block font-semibold text-tinta">{c.quem ? `${c.quem}, ${c.empresa}` : c.empresa}</span>
+                <span class="block text-slate-600">{c.segmento} · {c.cidade}</span>
               </figcaption>
             </figure>
           ))}
@@ -272,126 +223,18 @@ const faq = [
     )}
   </section>
 
-  <!-- 5. O sistema em blocos (zigue-zague). O vídeo do tour volta quando existir o vídeo novo do enriquecimento. -->
-  <section class="border-y border-borda bg-fundo">
-    <div class="container-site py-16 sm:py-20">
-      <h2 class="titulo-secao">O que o sistema faz</h2>
-      <p class="mt-3 max-w-2xl text-slate-700">Tudo o que está aqui já existe no sistema. O que ainda não existe está escrito mais abaixo, sem rodeio.</p>
-      <div class="mt-12 space-y-16 lg:space-y-24">
-        {blocos.map((b, i) => {
-          const Mock = mocks[b.tela];
-          return (
-            <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <div class:list={[i % 2 === 1 && "lg:order-2"]}>
-                <h3 class="text-2xl font-bold tracking-tight">{b.titulo}</h3>
-                <ul class="mt-5 space-y-3 text-slate-700">
-                  {b.itens.map((it) => <li class="flex gap-3"><Check class="mt-0.5" /><span>{it}</span></li>)}
-                </ul>
-                <a href={b.href} class="link mt-5 inline-block">Ver mais <span aria-hidden="true">→</span></a>
-              </div>
-              <Tela nome={b.tela} titulo={b.telaTitulo} alt={b.alt}><Mock /></Tela>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. A IA de perto -->
-  <section class="container-site grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2">
-    <div class="lg:order-2">
-      <h2 class="titulo-secao">Além de escrever, a IA olha sua loja todos os dias.</h2>
-      <ul class="mt-6 space-y-3 text-slate-700">
-        {ia.map((i) => <li class="flex gap-3"><Check class="mt-0.5" /><span>{i}</span></li>)}
-      </ul>
-      <p class="mt-6 rounded-lg border border-borda bg-fundo p-4 font-semibold">
-        A IA sugere, você aprova. Nada é publicado, nem preço muda, sem você.
-      </p>
-      <p class="mt-3 text-sm text-slate-600">Você liga as automações que quiser. A sugestão de reposição melhora depois das primeiras semanas de vendas no sistema. A IA reescreve até {produtosIaPorPlano()}. Assistente e automações incluídos, com limite diário de uso.</p>
-      <a href="/funcionalidades/ia" class="link mt-4 inline-block">Como a IA funciona</a>
-    </div>
-    <Tela nome="ia" titulo="Sugestões da IA" alt="Reposição sugerida pela IA, com os botões Aprovar, Ajustar e Ignorar"><MockIa /></Tela>
-  </section>
-
-  <!-- 7. Trocar de sistema sem susto -->
-  <section class="border-y border-borda bg-marca-suave">
-    <div class="container-site py-16 sm:py-20">
-      <h2 class="titulo-secao">Trocar de sistema sem susto.</h2>
-      <p class="mt-4 max-w-3xl text-slate-700">
-        {TESTE_DIAS} dias para testar com os produtos da sua loja, sem cartão. Importe por planilha ou do seu sistema atual, sem redigitar tudo. E, se não assinar, nada é apagado no fim do teste: a conta fica só para consulta por 90 dias.
-      </p>
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
-        {cartoesTroca.map(([t, d]) => (
-          <div class="cartao">
-            <h3 class="font-semibold">{t}</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">{d}</p>
-          </div>
-        ))}
-      </div>
-      {CONDICAO_LANCAMENTO_VIGENTE && (
-        <p class="mt-6 max-w-3xl text-sm text-slate-700">
-          <strong>Começou o teste até {CONDICAO_LANCAMENTO_ATE_TEXTO}?</strong> Ao assinar, você ganha uma sessão de implantação de 30 minutos com quem faz o sistema e preço sem reajuste por 24 meses.
-          <a href="/precos#condicao-de-lancamento" class="link">Ver condições</a>
-        </p>
-      )}
-      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
-        <Cta email={false} />
-        <a href="/trocar-de-sistema" class="btn-secundario">Ver como trocar de sistema</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Preços -->
-  <section class="container-site py-16 sm:py-20">
-    <h2 class="titulo-secao">Preços</h2>
-    <p class="mt-3 max-w-2xl text-slate-700">Plano mensal, sem fidelidade. Renovação automática; você cancela pela tela quando quiser.</p>
-    <p class="mt-4 inline-flex rounded-lg border border-violet-200 bg-marca-suave px-4 py-2 text-sm font-semibold text-marca">{TESTE_DIAS} dias grátis · Sem cartão · Sem CNPJ para começar</p>
-    <div class="mt-10"><CartoesPlanos resumido /></div>
-    {CONDICAO_LANCAMENTO_VIGENTE && (
-      <p class="mt-6 text-center text-sm text-slate-700">
-        Condição de lançamento: comece seu teste até {CONDICAO_LANCAMENTO_ATE_TEXTO} e, ao assinar, ganhe uma sessão de implantação de 30 minutos e preço sem reajuste por 24 meses. <a href="/precos#condicao-de-lancamento" class="link">Ver condições</a>
-      </p>
-    )}
-    <div class="mt-8 text-center"><a href="/precos" class="btn-secundario">Ver todos os detalhes e limites</a></div>
-  </section>
-
-  <!-- 9. Quem faz + o que ainda não faz -->
-  <section class="border-y border-borda bg-fundo">
-    <div class="container-site grid gap-8 py-16 sm:py-20 lg:grid-cols-[1.3fr_1fr]">
+  <!-- 7. Perguntas frequentes -->
+  <section aria-labelledby="titulo-faq" class="bg-white">
+    <div class="container-site secao grid gap-10 lg:grid-cols-[1fr_2fr]">
       <div>
-        <h2 class="titulo-secao">Quem faz</h2>
-        <p class="mt-4 max-w-2xl text-slate-700">
-          O {PRODUTO} é feito pela Reobote, empresa de São Paulo ({EMPRESA.razaoSocial}). Quem atende o suporte e faz as sessões de implantação é quem constrói o sistema. Preferimos mostrar o que o sistema faz e o que ainda não faz a prometer o que não existe.
-        </p>
-        <p class="mt-4 max-w-2xl text-slate-700">A Reobote também integra ERPs com lojas virtuais e marketplaces, em projetos sob medida. <a href="/consultoria" class="link">Conheça a consultoria</a></p>
-        <a href="/sobre" class="link mt-4 inline-block">Conheça a empresa</a>
+        <h2 id="titulo-faq" class="titulo-secao">Perguntas frequentes</h2>
+        <a href="/ajuda" class="link mt-4 inline-block font-semibold">Ver todas as perguntas</a>
       </div>
-      <div class="cartao">
-        <h3 class="font-semibold">O que ainda não faz</h3>
-        <ul class="mt-4 space-y-2 text-sm text-slate-700">{aindaNao.map((i) => <li class="flex gap-2"><Check tipo="nao" class="mt-0.5" />{i}</li>)}</ul>
-        <p class="mt-4 text-sm text-slate-600">Não assine contando com estes itens. <a href="/o-que-vem-ai" class="link">Ver o que vem aí</a></p>
-      </div>
+      <Faq itens={faq} />
     </div>
   </section>
 
-  <!-- 10. Segurança e compromissos + perguntas frequentes -->
-  <section class="container-site py-16 sm:py-20">
-    <h2 class="titulo-secao">Segurança e compromissos</h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {garantias.map(([t, d]) => (
-        <div class="cartao">
-          <h3 class="font-semibold">{t}</h3>
-          <p class="mt-2 text-sm leading-6 text-slate-600">{d}</p>
-        </div>
-      ))}
-    </div>
-    <a href="/seguranca" class="link mt-6 inline-block">Como cuidamos dos seus dados</a>
-
-    <h2 class="titulo-secao mt-16">Perguntas frequentes</h2>
-    <div class="mt-8 max-w-3xl"><Faq itens={faq} /></div>
-    <a href="/ajuda" class="link mt-6 inline-block">Ver todas as perguntas</a>
-  </section>
-
-  <!-- 11. Chamada final -->
+  <!-- 8. Chamada final -->
   <ChamadaFinal />
+  <BarraCelular />
 </Base>

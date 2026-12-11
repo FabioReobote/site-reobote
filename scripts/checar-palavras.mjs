@@ -8,6 +8,8 @@
 // 3. Shopify (seção 8.7): com SHOPIFY_NO_AR = false, o nome só aparece em /o-que-vem-ai, /ajuda, /consultoria,
 //    /sobre, nos textos jurídicos e na nota de marcas do rodapé.
 //
+// 5. No HTML gerado: nenhum <script src> de outro domínio e meta description com até 155 caracteres.
+//
 // Uso: node scripts/checar-palavras.mjs          (código-fonte, antes do build)
 //      node scripts/checar-palavras.mjs --dist   (HTML gerado em dist/, depois do build)
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -56,6 +58,15 @@ if (process.argv.includes("--dist")) {
     if (!SHOPIFY_NO_AR && !shopifyPermitidas.includes(p)) {
       // A nota de marcas do rodapé cita a Shopify por causa da consultoria; não é oferta do produto.
       procurar(f, html.replace(/<footer[\s\S]*?<\/footer>/g, ""), SHOPIFY, "Shopify antes do critério da seção 5");
+    }
+    // 5. Ata da reunião do site (A9): nenhum script de outro domínio, e descrição de até 155 caracteres.
+    for (const m of html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']?([^"'\s>]+)/gi)) {
+      if (/^(?:https?:)?\/\//i.test(m[1])) achados.push(`${f}: script de outro domínio (${m[1]})`);
+    }
+    const desc = html.match(/<meta name="description" content="([^"]*)"/);
+    if (desc) {
+      const texto = desc[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+      if ([...texto].length > 155) achados.push(`${f}: descrição com ${[...texto].length} caracteres (máximo 155)`);
     }
   }
 } else {

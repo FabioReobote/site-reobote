@@ -6,6 +6,11 @@
 // ?origem=, ?plano= (só nos cartões de plano) e os utm_* da visita. O WhatsApp fica como apoio.
 export const CADASTRO_ABERTO = false;
 
+// Oferta do botão até a abertura (ata da reunião do site de 11/12/2026, A1): "Quero ver a IA escrever um
+// produto meu": a pessoa manda 1 produto pelo WhatsApp e recebe o texto em até 1 dia útil. Só vale true
+// com o "sim" do dono da empresa (é ele quem responde). Com false, o botão é "Falar com a gente no WhatsApp".
+export const OFERTA_DEMO = false;
+
 // O que o site pode vender (ata de reavaliação de 10/12/2026, seções 5 e 8). O site só vende o que
 // já roda com dado real. Cada flag vira true no build seguinte ao critério da seção 5 da ata.
 // NF-e, NFC-e e PDV: conta Focus ativa + 20 notas em homologação sem erro + 1 nota real autorizada

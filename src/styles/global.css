@@ -1,13 +1,27 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --color-marca: #6d28d9;
-  --color-marca-escura: #5b21b6;
+  --color-marca-escura: #4c1d95;
+  --color-marca-vivida: #8b5cf6;
   --color-marca-clara: #ede9fe;
   --color-marca-suave: #f5f3ff;
-  --color-ok: #16a34a;
+  --color-noite: #0b1020;
+  --color-noite-2: #151b33;
+  --color-papel: #fbfbfd;
+  --color-ia: #f59e0b;
+  --color-ok: #15803d;
   --color-ok-clara: #dcfce7;
   --color-tinta: #0f172a;
   --color-borda: #e2e8f0;
@@ -41,7 +55,7 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center text-sm font-semibold whitespace-nowrap transition-colors;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-center text-base font-semibold transition;
 }
 
 @layer components {
@@ -49,22 +63,37 @@
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
   .btn-primario {
-    @apply btn bg-marca text-white shadow-sm hover:bg-marca-escura;
+    @apply btn bg-gradient-to-b from-marca-vivida to-marca text-white shadow-[0_8px_24px_-8px_rgba(109,40,217,0.6)] hover:-translate-y-px hover:shadow-[0_12px_28px_-8px_rgba(109,40,217,0.7)];
   }
   .btn-secundario {
     @apply btn border border-borda bg-white text-tinta hover:border-marca hover:text-marca;
   }
   .btn-claro {
-    @apply btn bg-white text-marca hover:bg-marca-suave;
+    @apply btn bg-white text-marca shadow-lg hover:-translate-y-px hover:bg-marca-suave;
   }
   .etiqueta {
     @apply inline-flex items-center gap-1.5 rounded-full border border-borda bg-white px-3 py-1 text-xs font-medium text-slate-600;
   }
   .cartao {
-    @apply rounded-xl border border-borda bg-white p-6;
+    @apply rounded-2xl border border-slate-200/70 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)];
   }
   .titulo-secao {
-    @apply text-2xl font-bold tracking-tight text-balance sm:text-3xl;
+    @apply text-[clamp(1.875rem,3vw+0.5rem,2.75rem)] leading-[1.1] font-bold tracking-[-0.025em] text-balance;
+  }
+  .t-display {
+    @apply text-[clamp(2.375rem,3.6vw+1rem,3.75rem)] leading-[1.04] font-extrabold tracking-[-0.035em] text-balance;
+  }
+  .t-lead {
+    @apply text-lg leading-8 text-slate-600 sm:text-xl sm:leading-9;
+  }
+  .t-eyebrow {
+    @apply text-xs font-semibold tracking-[0.16em] text-marca uppercase;
+  }
+  .secao {
+    @apply py-14 sm:py-24;
+  }
+  .recorte {
+    @apply overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_-24px_rgba(76,29,149,0.35)] ring-1 ring-slate-900/10;
   }
   .link {
     @apply font-medium text-marca underline decoration-marca/30 underline-offset-2 hover:decoration-marca;
@@ -130,7 +159,59 @@
   @apply h-2.5 w-2.5 rounded-full bg-slate-300;
 }
 .selo-ilustracao {
-  @apply absolute right-2 bottom-2 rounded bg-slate-900/75 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-white uppercase;
+  @apply absolute right-2 bottom-2 rounded bg-slate-900/75 px-1.5 py-0.5 text-xs font-medium text-white;
+}
+
+/* Entrada suave da abertura e revelar ao rolar (sem JS; desligado com prefers-reduced-motion). */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.subir {
+  animation: subir 0.6s ease-out both;
+}
+.subir-2 {
+  animation: subir 0.6s 0.12s ease-out both;
+}
+@supports (animation-timeline: view()) {
+  .revela {
+    animation: subir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Abas do exemplo da IA (rádio + label, sem JS). */
+.abas .paineis > * {
+  display: none;
+}
+.abas input:nth-of-type(1):checked ~ .paineis > :nth-child(1),
+.abas input:nth-of-type(2):checked ~ .paineis > :nth-child(2) {
+  display: block;
+}
+.abas input:nth-of-type(1):checked ~ .rotulos label:nth-child(1),
+.abas input:nth-of-type(2):checked ~ .rotulos label:nth-child(2) {
+  background: white;
+  color: var(--color-marca);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+.abas input:focus-visible ~ .rotulos {
+  outline: 3px solid var(--color-marca);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* Barra de chamada fixa no celular: aparece depois de rolar a abertura. */
+@supports (animation-timeline: scroll()) {
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(100%); }
+    to { opacity: 1; transform: none; }
+  }
+  .barra-celular {
+    animation: aparecer linear both;
+    animation-timeline: scroll(root);
+    animation-range: 500px 700px;
+  }
 }
 
 details > summary {

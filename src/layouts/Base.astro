@@ -1,5 +1,7 @@
 ---
-import "@fontsource-variable/inter";
+// Só o subconjunto latino da Inter, com preload (ata da reunião do site, A9): o português cabe nele.
+// O @font-face fica em global.css e aponta para o mesmo arquivo.
+import fonteInter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
@@ -51,6 +53,7 @@ const blocos = [organizacao, ...jsonLd];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={fonteInter} as="font" type="font/woff2" crossorigin />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={canonical} />

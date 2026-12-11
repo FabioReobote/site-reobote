@@ -1,7 +1,7 @@
 // Perguntas sobre o teste grátis, usadas na home e em /ajuda.
 // Nota fiscal de venda e caixa de loja física ficam fora daqui enquanto FISCAL_NO_AR = false.
 import {
-  CADASTRO_ABERTO, TESTE_DIAS, TESTE_ENRIQUECIMENTOS,
+  SHOPIFY_NO_AR, CADASTRO_ABERTO, TESTE_DIAS, TESTE_ENRIQUECIMENTOS,
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
 import { assistidaPorPlano, produtosIaPorPlano } from "./planos";
@@ -10,7 +10,7 @@ export type Pergunta = { p: string; r: string };
 
 export const faqCnpj: Pergunta = {
   p: "Preciso de CNPJ para testar?",
-  r: "Não. Você cria a conta com e-mail e senha. Os dados da empresa só são pedidos para conectar sua loja ou o Mercado Livre e para assinar.",
+  r: `Não para criar a conta e testar a IA: você entra com nome, e-mail e senha. Para conectar ${SHOPIFY_NO_AR ? "Nuvemshop, Shopify ou Mercado Livre" : "Nuvemshop ou Mercado Livre"} e enviar os textos aos canais, informe o CNPJ da empresa em “Meu plano”. O CNPJ também é pedido para assinar.`,
 };
 export const faqFranquia: Pergunta = {
   p: "Quantos produtos a IA reescreve?",
@@ -27,7 +27,7 @@ export const faqNota: Pergunta = {
 
 export const faqDuracao: Pergunta = {
   p: "Quanto tempo dura o teste?",
-  r: `${TESTE_DIAS} dias, contados da confirmação do e-mail. Não pedimos cartão de crédito nem CNPJ para começar, e o teste não vira cobrança sozinho.`,
+  r: `${TESTE_DIAS} dias, contados da confirmação do e-mail. Não pedimos cartão de crédito, o CNPJ só entra quando você conectar a loja, e o teste não vira cobrança sozinho.`,
 };
 export const faqNoTeste: Pergunta = {
   p: "O que posso fazer no teste?",

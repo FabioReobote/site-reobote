@@ -19,7 +19,7 @@ const existe = existsSync(join(process.cwd(), "public", "telas", `${nome}.webp`)
       <span class="ml-2 truncate text-[11px] font-medium text-slate-500">{PRODUTO} · {titulo}</span>
     </div>
     <img src={arquivo} alt={alt} width="2880" height="1800" class="block h-auto w-full" loading={prioridade ? "eager" : "lazy"} fetchpriority={prioridade ? "high" : undefined} decoding="async" />
-    <span class="selo-ilustracao" aria-hidden="true">Dados de demonstração</span>
+    <span class="selo-ilustracao">Dados de demonstração</span>
   </figure>
 ) : (
   <div class={Astro.props.class}><slot /></div>

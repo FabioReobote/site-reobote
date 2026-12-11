@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import CartoesPlanos from "../components/CartoesPlanos.astro";
+import QualPlano from "../components/QualPlano.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Check from "../components/Check.astro";
 import Faq from "../components/Faq.astro";
@@ -17,7 +18,7 @@ const valor = (l: { chave?: string; todos?: Celula }, p: (typeof PLANOS)[number]
 
 // Texto do teste: ata de reavaliação, seção 8.6 (substitui o bloco das notas do adendo 2).
 const comoFuncionaTeste = [
-  `${TESTE_DIAS} dias corridos, contados da confirmação do e-mail, sem cartão e sem CNPJ para começar.`,
+  `${TESTE_DIAS} dias corridos, contados da confirmação do e-mail, sem cartão e sem CNPJ para criar a conta e testar a IA.`,
   "Você usa o plano Profissional e escolhe o plano só na hora de assinar.",
   `A IA reescreve até ${TESTE_ENRIQUECIMENTOS} produtos no teste. Assistente de IA incluído, com limite diário.`,
   "Para conectar sua loja e assinar, informe o CNPJ da empresa.",
@@ -68,13 +69,13 @@ const faq = [
 ---
 <Base
   titulo="Preços e planos"
-  descricao={`${precosDescricao} por mês. A IA reescreve até ${produtosIaPorPlano()}. Teste de ${TESTE_DIAS} dias sem cartão e sem CNPJ, cancelamento pela tela sem multa e 7 dias de desistência.`}
+  descricao={`${precosDescricao} por mês, sem fidelidade. Teste grátis de ${TESTE_DIAS} dias sem cartão. Cancele pela tela, sem multa, e garantia de 7 dias.`}
   jsonLd={[softwareApplication, faqPage(faq)]}
 >
   <Introducao
     trilha={[{ href: "", rotulo: "Preços" }]}
     titulo="Preços simples, por mês, sem fidelidade."
-    texto={`Planos ${nomesDosPlanos()}. A diferença está nos limites, não nos recursos. Teste de ${TESTE_DIAS} dias sem cartão e sem CNPJ para começar.`}
+    texto={`Planos ${nomesDosPlanos()}. A diferença está nos limites, não nos recursos. Teste de ${TESTE_DIAS} dias sem cartão e sem CNPJ para criar a conta e testar a IA.`}
   >
     {!CADASTRO_ABERTO && (
       <p class="mt-5 inline-flex rounded-lg border border-violet-200 bg-white px-4 py-2 text-sm font-semibold text-marca">{AVISO_ABERTURA}</p>
@@ -82,21 +83,22 @@ const faq = [
   </Introducao>
 
   <section class="container-site py-12 sm:py-16">
-    <p class="mb-4 rounded-lg bg-marca px-4 py-3 text-center text-sm font-semibold text-white">
-      {TESTE_DIAS} dias grátis · Sem cartão · Sem CNPJ para começar · Assine durante o teste e não perca os dias que faltam.
+    <p class="mb-4 rounded-2xl bg-gradient-to-r from-marca to-marca-vivida px-4 py-3 text-center text-sm font-semibold text-white">
+      {TESTE_DIAS} dias grátis · Sem cartão · Sem CNPJ para criar a conta e testar a IA · Assine durante o teste e não perca os dias que faltam.
     </p>
     {CONDICAO_LANCAMENTO_VIGENTE && (
-      <p class="mb-10 rounded-lg border border-green-200 bg-ok-clara px-4 py-3 text-center text-sm text-green-900">
+      <p class="mb-10 rounded-2xl bg-marca-suave px-4 py-3 text-center text-sm text-marca-escura">
         <strong>Condição de lançamento:</strong> comece seu teste até {CONDICAO_LANCAMENTO_ATE_TEXTO} e, ao assinar, ganhe uma sessão de implantação de 30 minutos e preço sem reajuste por 24 meses.
         <a href="#condicao-de-lancamento" class="underline underline-offset-2">Ver condições</a>
       </p>
     )}
-    <div class="mt-10"><CartoesPlanos /></div>
+    <QualPlano class="mx-auto mt-10 max-w-4xl" />
+    <div class="mt-8"><CartoesPlanos /></div>
     <p class="mt-6 text-sm text-slate-600">
       Preços em reais, cobrados por mês, com renovação automática. Por enquanto, o sistema não emite nota fiscal de venda: <a href="/o-que-vem-ai" class="link">veja o que vem aí</a>.
     </p>
-    <p class="mt-2 text-sm font-semibold text-tinta">
-      Cancele pela tela quando quiser, sem multa. Assinou e se arrependeu? Peça em até 7 dias corridos do primeiro pagamento e devolvemos o valor integral.
+    <p class="mt-2 text-sm text-tinta">
+      <strong>Garantia de 7 dias.</strong> Cancele pela tela quando quiser, sem multa. Assinou e se arrependeu? Peça em até 7 dias corridos do primeiro pagamento e devolvemos o valor integral.
     </p>
 
     <div class="mt-10 grid gap-6 lg:grid-cols-2">
@@ -120,7 +122,31 @@ const faq = [
   <section class="border-y border-borda bg-fundo">
     <div class="container-site py-12 sm:py-16">
       <h2 class="titulo-secao">Compare os planos</h2>
-      <div class="mt-8 overflow-x-auto rounded-xl border border-borda bg-white">
+      <!-- No celular, a tabela vira um cartão por plano (ata da reunião do site, A5). -->
+      <div class="mt-8 grid gap-6 md:hidden">
+        {PLANOS.map((p) => (
+          <div class:list={["rounded-2xl border bg-white p-5", p.destaque ? "border-transparent ring-2 ring-marca" : "border-borda"]}>
+            <h3 class="text-lg font-bold">{p.nome} <span class="font-semibold text-slate-600">· {brl(p.preco)}/mês</span></h3>
+            {COMPARATIVO.map((g) => (
+              <div class="mt-4">
+                <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase">{g.grupo}</p>
+                <dl class="mt-2 divide-y divide-borda text-sm">
+                  {g.linhas.map((l) => {
+                    const c = valor(l, p);
+                    return (
+                      <div class="flex items-start justify-between gap-4 py-2">
+                        <dt class="text-slate-700">{l.rotulo}</dt>
+                        <dd class="max-w-[45%] text-right font-medium">{c === true ? <span class="inline-flex"><Check /><span class="sr-only">Sim</span></span> : c === false ? <span class="inline-flex"><Check tipo="nao" /><span class="sr-only">Não</span></span> : c}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 hidden overflow-x-auto rounded-2xl border border-borda bg-white md:block">
         <table class="w-full min-w-[36rem] text-left text-sm">
           <caption class="sr-only">Comparação dos planos {nomesDosPlanos()}</caption>
           <thead class="bg-white">

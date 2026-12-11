@@ -3,17 +3,30 @@
 // Logos servidos do próprio site (public/clientes), em uma cor só, sem link para a loja do cliente.
 // São clientes de projetos da Reobote, não do Reobote Nexo: a linha de baixo diz isso, sem detalhar o projeto.
 // Para tirar uma marca: apague o item e o arquivo em public/clientes e publique.
-interface Props { titulo?: string; fundo?: boolean }
-const { titulo = "Marcas que confiam na Reobote", fundo = false } = Astro.props;
+// faixa: visual da home nova (ata da reunião do site, A3 seção 6): sem cartão, dentro de outra seção, com a linha de contexto.
+interface Props { titulo?: string; fundo?: boolean; faixa?: boolean }
+const { titulo = "Marcas que confiam na Reobote", fundo = false, faixa = false } = Astro.props;
 
 const CLIENTES = [
-  { nome: "Adriana Degreas", logo: "/clientes/adriana-degreas.webp", w: 520, h: 91, classe: "h-9" },
-  { nome: "Bauarte", logo: "/clientes/bauarte.webp", w: 488, h: 120, classe: "h-10" },
-  { nome: "PRS Jeans & Co.", logo: "/clientes/prs-jeans.webp", w: 299, h: 120, classe: "h-14" },
-  { nome: "Soleah", logo: "/clientes/soleah.webp", w: 479, h: 120, classe: "h-8" },
-  { nome: "Viviane Furrier", logo: "/clientes/viviane-furrier.webp", w: 520, h: 40, classe: "h-4 sm:h-5" },
+  // "faixa": alturas que dão o mesmo peso visual a logos de proporções muito diferentes.
+  { nome: "Adriana Degreas", logo: "/clientes/adriana-degreas.webp", w: 520, h: 91, classe: "h-9", faixa: "h-7" },
+  { nome: "Bauarte", logo: "/clientes/bauarte.webp", w: 488, h: 120, classe: "h-10", faixa: "h-8" },
+  { nome: "PRS Jeans & Co.", logo: "/clientes/prs-jeans.webp", w: 299, h: 120, classe: "h-14", faixa: "h-11" },
+  { nome: "Soleah", logo: "/clientes/soleah.webp", w: 479, h: 120, classe: "h-8", faixa: "h-7" },
+  { nome: "Viviane Furrier", logo: "/clientes/viviane-furrier.webp", w: 520, h: 40, classe: "h-4 sm:h-5", faixa: "h-[18px] sm:h-5" },
 ];
 ---
+{faixa ? (
+  <div aria-labelledby="titulo-clientes" role="region">
+    <h3 id="titulo-clientes" class="t-eyebrow !text-slate-500">{titulo}</h3>
+    <ul class="mt-6 flex flex-wrap items-center gap-x-10 gap-y-6 sm:gap-x-12">
+      {CLIENTES.map((c) => (
+        <li><img src={c.logo} alt={c.nome} width={c.w} height={c.h} loading="lazy" decoding="async" class:list={["w-auto max-w-[180px] object-contain opacity-85", c.faixa]} /></li>
+      ))}
+    </ul>
+    <p class="mt-6 text-sm text-slate-600">Marcas atendidas pela Reobote em projetos de integração sob medida. <a href="/consultoria" class="link">Conheça a consultoria</a></p>
+  </div>
+) : (
 <section aria-labelledby="titulo-clientes" class:list={["border-y border-borda", fundo ? "bg-fundo" : "bg-white"]}>
   <div class="container-site py-12 sm:py-14">
     <h2 id="titulo-clientes" class="text-center text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">{titulo}</h2>
@@ -35,3 +48,4 @@ const CLIENTES = [
     <p class="mt-6 text-center text-xs text-slate-500">Clientes da Reobote em projetos sob medida. As marcas pertencem a seus titulares.</p>
   </div>
 </section>
+)}

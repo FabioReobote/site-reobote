@@ -1,6 +1,7 @@
 ---
 import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
 import Tela from "../../components/Tela.astro";
+import AntesDepoisIa from "../../components/AntesDepoisIa.astro";
 import MockConteudo from "../../components/mockups/MockConteudo.astro";
 import { ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR, TESTE_ENRIQUECIMENTOS } from "../../config";
 import { produtosIaPorPlano } from "../../data/planos";
@@ -9,7 +10,7 @@ const loja = SHOPIFY_NO_AR ? "a sua loja (Nuvemshop ou Shopify)" : "a sua loja n
 ---
 <PaginaFuncionalidade
   tituloPagina="Descrição de produto com IA, um texto para cada canal"
-  descricao="A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO para a sua loja e para o Mercado Livre, em um produto ou em centenas. Você revisa e aprova cada texto."
+  descricao="A IA escreve título, descrição, ficha técnica e SEO para a sua loja e para o Mercado Livre, em um produto ou em centenas. Você revisa e aprova."
   nome="Conteúdo de produto com IA"
   titulo="Seus produtos prontos para cada canal. A IA escreve, você aprova."
   texto="A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO do jeito que a sua loja e o Mercado Livre pedem. Em um produto ou em centenas de uma vez."
@@ -47,4 +48,5 @@ const loja = SHOPIFY_NO_AR ? "a sua loja (Nuvemshop ou Shopify)" : "a sua loja n
 >
   <Tela nome="conteudo-ia" titulo="Conteúdo de produto com IA" alt="A IA escreveu o título e a descrição de um vestido para o Mercado Livre; o texto fica para revisar até alguém aprovar"><MockConteudo /></Tela>
   <p class="text-sm text-slate-600">Veja também o <a href="/aviso-de-ia" class="link">Aviso de IA</a> e o que mais a IA faz em <a href="/funcionalidades/ia" class="link">Assistente e alertas</a>.</p>
+  <div slot="topo" class="mx-auto max-w-3xl"><AntesDepoisIa id="exemplo-ia-pagina" /></div>
 </PaginaFuncionalidade>

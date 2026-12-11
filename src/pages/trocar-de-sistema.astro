@@ -27,7 +27,7 @@ const faq = [
 ---
 <Base
   titulo="Trocar de sistema: como trazer seus produtos para o Reobote Nexo"
-  descricao={`Como trazer seus produtos e preços para o ${PRODUTO}, direto de alguns sistemas ou pelo nosso modelo de planilha. Teste ${TESTE_DIAS} dias sem desligar o sistema atual.`}
+  descricao={`Como trazer seus produtos e preços para o ${PRODUTO}, direto de alguns sistemas ou por planilha. Teste ${TESTE_DIAS} dias sem desligar o sistema atual.`}
   jsonLd={[faqPage(faq)]}
 >
   <Introducao
@@ -37,7 +37,7 @@ const faq = [
     texto={`Vindo de outro sistema de gestão ou de planilha? Seus produtos e preços entram no ${PRODUTO} por importação, sem redigitar tudo. E dá para testar por ${TESTE_DIAS} dias sem desligar o sistema atual.`}
   >
     <p class="mt-4 text-lg font-semibold">A partir de {brl(aPartirDe)}/mês <span class="font-normal text-slate-600">· troca de sistema por conta própria grátis, inclusive no teste</span></p>
-    <div class="mt-8"><Cta aviso /></div>
+    <div class="mt-8"><Cta origem="trocar-de-sistema" /></div>
   </Introducao>
 
   <section class="container-site grid items-start gap-12 py-12 sm:py-16 lg:grid-cols-2">

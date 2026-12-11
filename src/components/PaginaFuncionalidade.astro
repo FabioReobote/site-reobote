@@ -22,7 +22,7 @@ const p = Astro.props;
 ---
 <Base titulo={p.tituloPagina} descricao={p.descricao}>
   <Introducao trilha={[{ href: "/funcionalidades", rotulo: "Como funciona" }, { href: "", rotulo: p.nome }]} titulo={p.titulo} texto={p.texto}>
-    <div class="mt-8"><Cta plano={p.plano} aviso /></div>
+    <div class="mt-8"><Cta plano={p.plano} /></div>
   </Introducao>
 
   {Astro.slots.has("topo") && <div class="container-site pt-12 sm:pt-16"><slot name="topo" /></div>}

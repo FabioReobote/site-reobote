@@ -11,15 +11,15 @@ const { resumido = false } = Astro.props;
   {PLANOS.map((p) => {
     const cta = ctaPrincipal(p.codigo, origemDaPagina(Astro.url.pathname));
     return (
-      <article class:list={["relative flex flex-col rounded-2xl border bg-white p-6", p.destaque ? "border-marca shadow-lg ring-1 ring-marca" : "border-borda"]}>
-        {p.destaque && <p class="absolute -top-3 left-6 rounded-full bg-marca px-3 py-0.5 text-xs font-semibold text-white">O teste usa este plano</p>}
+      <article class:list={["relative flex flex-col rounded-2xl border bg-white p-6 sm:p-8", p.destaque ? "border-transparent shadow-[0_24px_60px_-28px_rgba(76,29,149,0.5)] ring-2 ring-marca" : "border-slate-200/80"]}>
+        {p.destaque && <p class="absolute -top-3 left-6 rounded-full bg-marca px-3 py-0.5 text-xs font-semibold text-white">Recomendado</p>}
         <h3 class="text-xl font-bold">{p.nome}</h3>
         <p class="mt-2 min-h-12 text-sm text-slate-600">{p.paraQuem}</p>
         <p class="mt-5 flex items-baseline gap-1">
           <span class="text-4xl font-bold tracking-tight">{brl(p.preco)}</span>
           <span class="text-slate-600">/mês</span>
         </p>
-        <p class="mt-2 text-sm text-slate-600">{TESTE_DIAS} dias grátis, sem cartão e sem CNPJ para começar.</p>
+        <p class="mt-2 text-sm text-slate-600">{TESTE_DIAS} dias grátis, sem cartão e sem CNPJ para criar a conta e testar a IA.</p>
         <p class="mt-1 text-sm font-medium text-tinta">A IA reescreve até {p.produtosIa.toLocaleString("pt-BR")} produtos por mês.</p>
         {!resumido && (
           <ul class="mt-6 space-y-2.5 text-sm text-slate-700">

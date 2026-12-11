@@ -5,17 +5,17 @@ import Logo from "./Logo.astro";
 
 const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
 const menu = [
-  { href: "/funcionalidades", rotulo: "Como funciona" },
+  { href: "/funcionalidades", rotulo: "Funcionalidades" },
   { href: "/integracoes", rotulo: "Integrações" },
   { href: "/trocar-de-sistema", rotulo: "Trocar de sistema" },
   { href: "/precos", rotulo: "Preços" },
   { href: "/ajuda", rotulo: "Ajuda" },
 ];
 const ativo = (href: string) => atual === href || atual.startsWith(href + "/");
-const cta = ctaPrincipal(undefined, origemDaPagina(Astro.url.pathname));
+const cta = ctaPrincipal(undefined, "cabecalho");
 const novaAba = !CADASTRO_ABERTO ? " (abre o WhatsApp em nova aba)" : "";
 ---
-<header class="sticky top-0 z-40 border-b border-borda bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+<header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/95 supports-[backdrop-filter]:bg-white/80 supports-[backdrop-filter]:backdrop-blur">
   <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Pular para o conteúdo</a>
   <div class="container-site flex h-16 items-center gap-2 sm:gap-4">
     <a href="/" class="shrink-0" aria-label={`${PRODUTO}, página inicial`}>
@@ -40,23 +40,23 @@ const novaAba = !CADASTRO_ABERTO ? " (abre o WhatsApp em nova aba)" : "";
       {CADASTRO_ABERTO && <a href={URL_APP} class="hidden rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:text-marca sm:inline-flex">Entrar</a>}
       <a
         href={cta.href}
-        class="btn-primario !min-h-10 !px-2.5 !text-[12.5px] sm:!px-4 sm:!text-sm"
+        class="btn-primario !min-h-11 !px-3 !text-sm sm:!px-4"
         data-cadastro={cta.cadastro ? "" : undefined}
         target={cta.externo ? "_blank" : undefined}
         rel={cta.externo ? "noopener" : undefined}
-      >{cta.rotuloCurto}{novaAba && <span class="sr-only">{novaAba}</span>}</a>
+      ><span class="sm:hidden">{CADASTRO_ABERTO ? cta.rotuloCurto : "WhatsApp"}</span><span class="hidden sm:inline">{cta.rotuloCurto}</span>{novaAba && <span class="sr-only">{novaAba}</span>}</a>
 
       <details class="relative lg:hidden" id="menu-movel">
-        <summary class="flex h-10 w-9 items-center justify-center rounded-md border sm:w-10 border-borda text-tinta" aria-label="Abrir menu">
+        <summary class="flex h-11 w-11 items-center justify-center rounded-xl border border-borda text-tinta" aria-label="Abrir menu">
           <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </summary>
-        <nav aria-label="Menu" class="absolute right-0 mt-2 w-72 rounded-xl border border-borda bg-white p-2 shadow-xl">
+        <nav aria-label="Menu" class="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-borda bg-white p-4">
           <ul class="flex flex-col">
-            <li><a href="/" class="block rounded-md px-3 py-3 font-medium text-slate-700 hover:bg-fundo">Início</a></li>
+            <li><a href="/" class="block rounded-xl px-4 py-4 text-lg font-medium text-slate-700 hover:bg-fundo">Início</a></li>
             {menu.map((m) => (
-              <li><a href={m.href} aria-current={ativo(m.href) ? "page" : undefined} class:list={["block rounded-md px-3 py-3 font-medium hover:bg-fundo", ativo(m.href) ? "text-marca" : "text-slate-700"]}>{m.rotulo}</a></li>
+              <li><a href={m.href} aria-current={ativo(m.href) ? "page" : undefined} class:list={["block rounded-xl px-4 py-4 text-lg font-medium hover:bg-fundo", ativo(m.href) ? "text-marca" : "text-slate-700"]}>{m.rotulo}</a></li>
             ))}
-            {CADASTRO_ABERTO && <li><a href={URL_APP} class="block rounded-md px-3 py-3 font-medium text-slate-700 hover:bg-fundo">Entrar</a></li>}
+            {CADASTRO_ABERTO && <li><a href={URL_APP} class="block rounded-xl px-4 py-4 text-lg font-medium text-slate-700 hover:bg-fundo">Entrar</a></li>}
           </ul>
         </nav>
       </details>

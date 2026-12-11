@@ -1,5 +1,5 @@
-import { CADASTRO_ABERTO, URL_CADASTRO, WHATSAPP, EMAIL, PRODUTO, TESTE_DIAS } from "../config";
-import { planoPorCodigo, type CodigoPlano } from "../data/planos";
+import { CADASTRO_ABERTO, OFERTA_DEMO, URL_CADASTRO, WHATSAPP, EMAIL, PRODUTO, TESTE_DIAS } from "../config";
+import { PLANOS, planoPorCodigo, type CodigoPlano } from "../data/planos";
 
 export type { CodigoPlano };
 
@@ -10,8 +10,27 @@ function nomePlano(plano?: CodigoPlano) {
 /** Mensagem pronta do WhatsApp (sem citar marcas de outros sistemas). */
 export function mensagemContato(plano?: CodigoPlano) {
   const nome = nomePlano(plano);
-  const interesse = nome ? ` Tenho interesse no plano ${nome}.` : "";
-  return `Olá! Quero conhecer o ${PRODUTO}.${interesse} Minha loja vende em: (balcão / Mercado Livre / Nuvemshop). Uso hoje: (sistema / planilha / outro).`;
+  if (nome) return `Olá! Quero conhecer o ${PRODUTO}. Tenho interesse no plano ${nome}. Vendo em: (loja virtual / Mercado Livre / outro). Tenho cerca de ___ produtos.`;
+  if (OFERTA_DEMO) return `Olá! Quero ver a IA do ${PRODUTO} escrever um produto meu. Produto (link ou nome): ___ . Vendo em: (loja virtual / Mercado Livre / outro). Tenho cerca de ___ produtos.`;
+  return `Olá! Quero conhecer o ${PRODUTO}. Vendo em: (loja virtual / Mercado Livre / outro). Tenho cerca de ___ produtos.`;
+}
+
+/** Linha da oferta (abaixo do botão da abertura e da chamada final), só com OFERTA_DEMO. */
+export const LINHA_OFERTA = "Mande o link ou o nome de um produto. Em até 1 dia útil, devolvemos o texto escrito pela IA para a sua loja e para o Mercado Livre. 1 produto por loja.";
+
+/**
+ * Cliques no WhatsApp medidos sem script: os botões apontam para /w/<origem> e o Cloudflare Pages
+ * redireciona (302) para o wa.me com a mensagem pronta. As linhas são escritas em dist/_redirects no
+ * fim do build (astro.config.mjs). A leitura é pelo tráfego por caminho no painel da Cloudflare.
+ */
+export function linkWhatsAppMedido(origem: string, plano?: CodigoPlano) {
+  return plano ? `/w/plano-${plano}` : `/w/${origem.replace(/[^a-z0-9-]/gi, "-").toLowerCase() || "site"}`;
+}
+export function redirecionamentosWhatsApp() {
+  return [
+    ...PLANOS.map((p) => `/w/plano-${p.codigo}  ${linkWhatsApp(mensagemContato(p.codigo))}  302`),
+    `/w/*  ${linkWhatsApp(mensagemContato())}  302`,
+  ];
 }
 
 export function linkWhatsApp(texto: string) {
@@ -61,18 +80,18 @@ export function ctaPrincipal(plano?: CodigoPlano, origem = "site") {
       rotulo: "Começar teste grátis",
       rotuloPlano: "Começar teste grátis",
       rotuloCurto: "Começar teste grátis",
-      linha: `${TESTE_DIAS} dias · sem cartão · sem CNPJ para começar`,
+      linha: `${TESTE_DIAS} dias · sem cartão · sem CNPJ para criar a conta e testar a IA`,
       href: linkCadastro(origem, plano),
       externo: false,
       cadastro: true,
     };
   }
   return {
-    rotulo: "Falar com a gente no WhatsApp",
-    rotuloPlano: plano ? `Falar sobre o plano ${nomePlano(plano)}` : "Falar com a gente no WhatsApp",
-    rotuloCurto: "Fale com a gente",
+    rotulo: OFERTA_DEMO ? "Quero ver a IA escrever um produto meu" : "Falar com a gente no WhatsApp",
+    rotuloPlano: plano ? `Falar sobre o ${nomePlano(plano)}` : "Falar com a gente no WhatsApp",
+    rotuloCurto: OFERTA_DEMO ? "Ver a IA no meu produto" : "Fale com a gente",
     linha: "",
-    href: linkWhatsApp(mensagemContato(plano)),
+    href: linkWhatsAppMedido(origem, plano),
     externo: true,
     cadastro: false,
   };

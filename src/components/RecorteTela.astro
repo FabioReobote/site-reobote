@@ -1,0 +1,15 @@
+---
+// Recorte de tela real em várias larguras (srcset), com moldura e legenda opcional visível.
+import { RECORTES, type NomeRecorte } from "../data/recortes";
+interface Props { nome: NomeRecorte; sizes?: string; class?: string; legenda?: string; prioridade?: boolean }
+const { nome, sizes = "(min-width: 1024px) 50vw, 100vw", legenda, prioridade = false } = Astro.props;
+const r = RECORTES[nome];
+const srcset = r.larguras.map((w) => `/recortes/${r.arquivo}-${w}.webp ${w}w`).join(", ");
+const src = `/recortes/${r.arquivo}-${r.larguras[1] ?? r.larguras[0]}.webp`;
+---
+<figure class={Astro.props.class}>
+  <div class="recorte">
+    <img src={src} srcset={srcset} sizes={sizes} alt={r.alt} width={r.w} height={r.h} class="block h-auto w-full" loading={prioridade ? "eager" : "lazy"} decoding="async" />
+  </div>
+  {legenda && <figcaption class="mt-3 text-sm text-slate-500">{legenda}</figcaption>}
+</figure>
