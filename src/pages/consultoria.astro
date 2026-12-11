@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import Cta from "../components/Cta.astro";
 import Check from "../components/Check.astro";
+import Clientes from "../components/Clientes.astro";
 import CartaoCasoIntegracao from "../components/CartaoCasoIntegracao.astro";
 import { EMAIL, WHATSAPP_EXIBICAO, PRODUTO, TESTE_DIAS, SHOPIFY_NO_AR, INTEGRACAO_MILLENNIUM_DESDE } from "../config";
 import { linkWhatsApp, linkEmail } from "../lib/cta";
@@ -34,6 +35,8 @@ const solucoes = [
       <a href={linkEmail("Consultoria - projeto sob medida", msg)} class="btn-secundario">Enviar e-mail</a>
     </div>
   </Introducao>
+
+  <Clientes titulo="Clientes da Reobote" />
 
   {INTEGRACAO_MILLENNIUM_DESDE && !temCasos && (
     <p class="container-site pt-10 text-lg font-semibold text-tinta">Integramos o ERP Millennium com lojas Shopify desde {INTEGRACAO_MILLENNIUM_DESDE}.</p>

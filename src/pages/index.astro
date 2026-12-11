@@ -9,6 +9,7 @@ import Faq from "../components/Faq.astro";
 import CartoesPlanos from "../components/CartoesPlanos.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Tela from "../components/Tela.astro";
+import Clientes from "../components/Clientes.astro";
 import MockConteudo from "../components/mockups/MockConteudo.astro";
 import MockNotasRecebidas from "../components/mockups/MockNotasRecebidas.astro";
 import MockEstoque from "../components/mockups/MockEstoque.astro";
@@ -179,7 +180,7 @@ const faq = [
           <a href="/precos" class="btn-secundario">Ver planos e preços</a>
         </div>
         <p class="mt-6 text-sm text-slate-600">
-          Sem cartão de crédito · Sem CNPJ para começar · Se não assinar, nada é apagado.
+          Sem cartão de crédito · Sem CNPJ para começar · Se não assinar, nada é apagado.{" "}
           <a href="/precos#como-funciona-o-teste" class="link whitespace-nowrap">Como funciona o teste</a>
         </p>
       </div>
@@ -200,6 +201,9 @@ const faq = [
       </ul>
     </div>
   </section>
+
+  <!-- 2b. Marcas que confiam na Reobote -->
+  <Clientes fundo />
 
   <!-- 3. Como funciona -->
   <section aria-labelledby="titulo-como" class="container-site pt-16 sm:pt-20">
