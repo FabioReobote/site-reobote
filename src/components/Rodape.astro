@@ -1,6 +1,5 @@
 ---
-import { COOKIES_OPCIONAIS, EMAIL, EMAIL_PRIVACIDADE, EMPRESA, EMPRESA_NOME, PRODUTO, WHATSAPP_EXIBICAO, ASSINATURA } from "../config";
-import { linkWhatsApp } from "../lib/cta";
+import { COOKIES_OPCIONAIS, EMAIL, EMAIL_SUPORTE, EMAIL_PRIVACIDADE, EMPRESA, EMPRESA_NOME, PRODUTO, ASSINATURA } from "../config";
 import Logo from "./Logo.astro";
 import { DOCUMENTOS } from "../lib/legal";
 
@@ -37,10 +36,10 @@ const ano = new Date().getFullYear();
       <Logo tamanho="grande" />
       <p class="mt-3 text-sm text-slate-600">{ASSINATURA}</p>
       <div class="mt-6 space-y-1 text-sm text-slate-700">
-        <p class="font-semibold text-tinta">Fale com a gente</p>
-        <p>E-mail: <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-        <p>WhatsApp: <a class="link" href={linkWhatsApp(`Olá! Vim pelo site do ${PRODUTO}.`)} target="_blank" rel="noopener">{WHATSAPP_EXIBICAO}</a></p>
-        <p class="text-slate-600">{EMPRESA.horario}. Sem atendimento no fim de semana.</p>
+        <p class="font-semibold text-tinta">Atendimento</p>
+        <p>E-mail: <a class="link" href={`mailto:${EMAIL_SUPORTE}`}>{EMAIL_SUPORTE}</a></p>
+        <p class="text-slate-600">{EMPRESA.horario}. Resposta em até 1 dia útil. Sem atendimento no fim de semana.</p>
+        <p class="text-slate-600">Dúvidas frequentes: <a class="link" href="/ajuda">Ajuda</a></p>
       </div>
     </div>
     {colunas.map((c) => (

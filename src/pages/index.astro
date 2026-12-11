@@ -91,13 +91,13 @@ const faq = [
         <p class="t-eyebrow">{DESCRITOR}</p>
         <h1 class="t-display mt-5 text-tinta">A IA escreve seus produtos para cada canal. <span class="bg-gradient-to-r from-marca to-marca-vivida bg-clip-text text-transparent">Você só aprova.</span></h1>
         <p class="t-lead mt-6 max-w-xl">Título, descrição e ficha técnica do jeito da sua loja virtual e do Mercado Livre, em um produto ou em centenas. Estoque e pedidos num lugar só.</p>
-        <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
           <Cta origem="abertura" />
-          <a href="/precos" class="link px-1 py-2 font-semibold">Ver planos e preços <span aria-hidden="true">→</span></a>
+          <a href="/precos" class="link px-1 py-3 font-semibold whitespace-nowrap">Ver planos e preços <span aria-hidden="true">→</span></a>
         </div>
         {OFERTA_DEMO && !CADASTRO_ABERTO && <p class="mt-4 max-w-lg text-sm leading-6 text-slate-600">{LINHA_OFERTA}</p>}
         <p class="mt-6 text-sm text-slate-600">
-          A partir de {brl(precoMinimo)}/mês · Teste grátis de {TESTE_DIAS} dias, sem cartão{CADASTRO_ABERTO ? "" : ", a partir de janeiro de 2027"}
+          A partir de {brl(precoMinimo)}/mês · Sem fidelidade · Cancele pela tela
         </p>
       </div>
       <AntesDepoisIa class="subir-2" />
@@ -182,7 +182,7 @@ const faq = [
       <div class="mt-8"><CartoesPlanos resumido /></div>
       {CONDICAO_LANCAMENTO_VIGENTE && (
         <p class="mx-auto mt-8 max-w-4xl rounded-2xl bg-marca-suave px-6 py-4 text-center text-sm leading-6 text-marca-escura">
-          <strong>Condição de lançamento:</strong> comece o teste até {CONDICAO_LANCAMENTO_ATE_TEXTO} e, ao assinar, ganhe uma sessão de implantação de 30 minutos e preço sem reajuste por 24 meses. <a href="/precos#condicao-de-lancamento" class="link">Ver condições</a>
+          <strong>Condição de lançamento:</strong> comece o teste até {CONDICAO_LANCAMENTO_ATE_TEXTO} e, ao assinar, tenha o preço sem reajuste por 24 meses. <a href="/precos#condicao-de-lancamento" class="link">Ver condições</a>
         </p>
       )}
       <p class="mt-8 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center sm:gap-6">
@@ -197,7 +197,7 @@ const faq = [
     <div class="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <div>
         <h2 id="titulo-quem" class="titulo-secao">Quem faz</h2>
-        <p class="mt-4 max-w-md leading-7 text-slate-700">O {PRODUTO} é feito pela Reobote, empresa de São Paulo. Quem atende o suporte e faz as sessões de implantação é quem constrói o sistema.</p>
+        <p class="mt-4 max-w-md leading-7 text-slate-700">Feito pela Reobote, empresa de São Paulo. CNPJ e endereço no rodapé.</p>
         <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
           <a href="/sobre" class="link">Conheça a empresa</a>
           <a href="/seguranca" class="link">Como cuidamos dos seus dados</a>

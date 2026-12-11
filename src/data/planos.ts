@@ -60,8 +60,6 @@ export const PLANOS: Plano[] = [
       usuarios: "até 5",
       ia: "padrão",
       suporte: "1 dia útil",
-      sessao: CONDICAO,
-      assistida: "R$ 490",
     },
   },
   {
@@ -69,22 +67,19 @@ export const PLANOS: Plano[] = [
     nome: "Profissional",
     preco: 349,
     produtosIa: 400,
-    paraQuem: "Para a loja com mais produtos e mais gente: 400 por mês, 15 pessoas e suporte mais rápido.",
+    paraQuem: "Para a loja com mais produtos e mais gente: 400 por mês e até 15 pessoas.",
     destaque: true,
     itens: [
       "Tudo do Essencial",
       "A IA reescreve até 400 produtos por mês",
-      "Primeira resposta do suporte em até 4 horas úteis (meta)",
-      "Sessão de implantação de 30 minutos, grátis",
+      "Limite diário do assistente e das automações de IA em dobro",
       "Até 15 usuários",
     ],
     tabela: {
       produtosIa: fmt(400),
       usuarios: "até 15",
       ia: "2× o Essencial",
-      suporte: "4 horas úteis",
-      sessao: true,
-      assistida: "R$ 790",
+      suporte: "1 dia útil",
     },
   },
 ];
@@ -118,9 +113,7 @@ export const COMPARATIVO: { grupo: string; linhas: { rotulo: string; chave?: str
     linhas: [
       { rotulo: "Meta de primeira resposta do suporte", chave: "suporte" },
       { rotulo: "Incidente crítico (sistema fora do ar, pedidos dos canais parados)", todos: "2 horas úteis" },
-      { rotulo: "Sessão de implantação de 30 min", chave: "sessao" },
       { rotulo: "Implantação por conta própria", todos: "grátis" },
-      { rotulo: "Implantação assistida (opcional)", chave: "assistida" },
     ],
   },
 ];
@@ -141,8 +134,6 @@ export const nomesDosPlanos = () => lista(PLANOS.map((p) => p.nome));
 /** Texto dos usuários por plano, ex.: "até 5 no Essencial e até 15 no Profissional". */
 export const usuariosPorPlano = () => lista(PLANOS.map((p) => `${p.tabela.usuarios} no ${p.nome}`));
 
-/** Implantação assistida, ex.: "R$ 490 no Essencial e R$ 790 no Profissional". */
-export const assistidaPorPlano = () => lista(PLANOS.map((p) => `${p.tabela.assistida} no ${p.nome}`));
 
 /** Franquia de IA, ex.: "150 produtos por mês no Essencial e 400 no Profissional". */
 export const produtosIaPorPlano = () =>

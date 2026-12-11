@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import Clientes from "../components/Clientes.astro";
-import { EMPRESA, EMAIL, WHATSAPP_EXIBICAO, DESCRITOR, PRODUTO } from "../config";
+import { EMPRESA, EMAIL, DESCRITOR, PRODUTO } from "../config";
 ---
 <Base titulo="Sobre a Reobote" descricao="A Reobote é uma empresa de São Paulo que faz o Reobote Nexo, sistema de gestão com IA, e projetos sob medida de integração e dados para o varejo.">
   <Introducao trilha={[{ href: "", rotulo: "Sobre" }]} titulo="Sobre a Reobote" texto={`A Reobote é uma empresa de São Paulo que faz o ${PRODUTO}, ${DESCRITOR.toLowerCase()}, e projetos sob medida de integração e dados para o varejo.`} />
@@ -15,7 +15,7 @@ import { EMPRESA, EMAIL, WHATSAPP_EXIBICAO, DESCRITOR, PRODUTO } from "../config
       <p><strong class="text-tinta">{PRODUTO}, o sistema de gestão com IA para quem vende na internet.</strong> A IA escreve o conteúdo dos produtos para cada canal, você aprova, e o estoque e os pedidos da Nuvemshop e do Mercado Livre ficam num lugar só. <a href="/funcionalidades" class="link">Ver como funciona</a>.</p>
       <p><strong class="text-tinta">Projetos sob medida.</strong> Integração de ERPs com lojas virtuais e marketplaces, painéis de dados e automações, sob orçamento. <a href="/consultoria" class="link">Ver consultoria</a>.</p>
       <h2 class="titulo-secao pt-4 text-tinta">Como trabalhamos</h2>
-      <p>Quem atende o suporte e faz as sessões de implantação é quem constrói o sistema. Preferimos mostrar o que o sistema faz e o que ainda não faz a prometer o que não existe. Por isso mantemos a página <a href="/o-que-vem-ai" class="link">O que vem aí</a> e não publicamos depoimentos, números ou logos de clientes que não tenhamos de verdade.</p>
+      <p>O sistema foi feito para você usar sozinho: a Ajuda explica cada passo e o suporte responde por e-mail em até 1 dia útil. Preferimos mostrar o que o sistema faz e o que ainda não faz a prometer o que não existe. Por isso mantemos a página <a href="/o-que-vem-ai" class="link">O que vem aí</a> e não publicamos depoimentos, números ou logos de clientes que não tenhamos de verdade.</p>
     </div>
     <aside class="cartao h-fit">
       <h2 class="text-lg font-bold">Dados da empresa</h2>
@@ -24,7 +24,6 @@ import { EMPRESA, EMAIL, WHATSAPP_EXIBICAO, DESCRITOR, PRODUTO } from "../config
         <div><dt class="text-slate-500">CNPJ</dt><dd class="font-medium">{EMPRESA.cnpj}</dd></div>
         <div><dt class="text-slate-500">Endereço</dt><dd class="font-medium">{EMPRESA.endereco}</dd></div>
         <div><dt class="text-slate-500">E-mail</dt><dd><a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
-        <div><dt class="text-slate-500">WhatsApp</dt><dd class="font-medium">{WHATSAPP_EXIBICAO}</dd></div>
         <div><dt class="text-slate-500">Horário de atendimento</dt><dd class="font-medium">{EMPRESA.horario}</dd></div>
       </dl>
     </aside>

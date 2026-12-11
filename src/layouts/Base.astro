@@ -6,7 +6,7 @@ import "../styles/global.css";
 import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
 import Consentimento from "../components/Consentimento.astro";
-import { CADASTRO_ABERTO, INDEXAR, SITE_URL, EMPRESA, EMPRESA_NOME, PRODUTO, DESCRITOR, EMAIL, WHATSAPP } from "../config";
+import { CADASTRO_ABERTO, INDEXAR, SITE_URL, EMPRESA, EMPRESA_NOME, PRODUTO, DESCRITOR, EMAIL } from "../config";
 
 interface Props {
   titulo: string;
@@ -36,7 +36,6 @@ const organizacao = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo-reobote.png`,
   email: EMAIL,
-  telephone: `+${WHATSAPP}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: EMPRESA.rua,

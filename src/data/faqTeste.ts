@@ -4,7 +4,7 @@ import {
   SHOPIFY_NO_AR, CADASTRO_ABERTO, TESTE_DIAS, TESTE_ENRIQUECIMENTOS,
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
-import { assistidaPorPlano, produtosIaPorPlano } from "./planos";
+import { produtosIaPorPlano } from "./planos";
 
 export type Pergunta = { p: string; r: string };
 
@@ -45,17 +45,17 @@ export const faqQuando: Pergunta = {
   p: "Quando posso começar?",
   r: CADASTRO_ABERTO
     ? "Agora: crie sua conta e comece o teste."
-    : "A previsão é que o teste grátis comece em janeiro de 2027. Até lá, fale com a gente pelo WhatsApp ou por e-mail.",
+    : "A previsão é que o teste grátis comece em janeiro de 2027. Até lá, veja um exemplo do texto da IA na página inicial.",
 };
 export const faqCondicao: Pergunta | null = CONDICAO_LANCAMENTO_VIGENTE
   ? {
       p: "O que é a condição de lançamento?",
-      r: `Quem criar a conta de teste até ${CONDICAO_LANCAMENTO_ATE_TEXTO} e assinar ganha uma sessão de implantação de 30 minutos com quem faz o sistema e preço sem reajuste por 24 meses. Não é desconto e a data não será prorrogada. <a href="/precos#condicao-de-lancamento">Ver condições</a>.`,
+      r: `Quem criar a conta de teste até ${CONDICAO_LANCAMENTO_ATE_TEXTO} e assinar tem o preço sem reajuste por 24 meses. Não é desconto e a data não será prorrogada. <a href="/precos#condicao-de-lancamento">Ver condições</a>.`,
     }
   : null;
 export const faqImplantacao: Pergunta = {
   p: "Vocês fazem a implantação?",
-  r: `Você mesmo configura, com os modelos de planilha e as instruções de cada tela. Se preferir ajuda, existe a implantação assistida paga (${assistidaPorPlano()}), com 4 horários por mês. No plano Profissional${CONDICAO_LANCAMENTO_VIGENTE ? " e na condição de lançamento" : ""}, há uma sessão de implantação de 30 minutos, grátis.`,
+  r: 'Você mesmo configura, com os modelos de planilha e as instruções de cada tela. A <a href="/ajuda">Ajuda</a> explica cada passo.',
 };
 
 export const faqTeste: Pergunta[] = [faqCnpj, faqDuracao, faqNoTeste, faqMaisProdutos, faqFimTeste, faqQuando, ...(faqCondicao ? [faqCondicao] : []), faqImplantacao];

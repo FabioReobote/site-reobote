@@ -1,24 +1,20 @@
 ---
-// Chamada final escura (ata da reunião do site de 11/12/2026, A3 seção 8).
+// Chamada final escura (ata do autoatendimento de 11/12/2026, 3.1 e 3.2). Sem WhatsApp: o botão leva ao
+// exemplo da IA (cadastro fechado) ou ao cadastro (aberto), e abaixo dele vai "Tem dúvida? Veja as respostas na Ajuda".
 import Cta from "./Cta.astro";
-import { CADASTRO_ABERTO, OFERTA_DEMO, TESTE_DIAS } from "../config";
+import { CADASTRO_ABERTO } from "../config";
 import type { CodigoPlano } from "../lib/cta";
 interface Props { plano?: CodigoPlano; titulo?: string; texto?: string }
-const { plano } = Astro.props;
+const { plano, texto } = Astro.props;
 const titulo = Astro.props.titulo ?? (CADASTRO_ABERTO
   ? "Teste a IA com os produtos da sua loja, não com exemplo."
-  : OFERTA_DEMO ? "Veja um produto seu escrito pela IA." : "Quer ver com os produtos da sua loja? Fale com a gente.");
-const texto = Astro.props.texto ?? (CADASTRO_ABERTO
-  ? `${TESTE_DIAS} dias grátis, sem cartão e sem CNPJ para criar a conta e testar a IA. Se não assinar, nada é apagado.`
-  : OFERTA_DEMO
-    ? `Mande o link ou o nome de um produto pelo WhatsApp. Em até 1 dia útil, devolvemos o texto para a sua loja e para o Mercado Livre. O teste grátis de ${TESTE_DIAS} dias, sem cartão, começa em janeiro de 2027.`
-    : `Conte como é a sua loja e a gente mostra o sistema com os seus produtos. O teste grátis de ${TESTE_DIAS} dias, sem cartão, começa em janeiro de 2027.`);
+  : "Veja como a IA escreve um produto.");
 ---
 <section class="relative overflow-hidden bg-noite text-white">
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,rgba(139,92,246,0.35),transparent_70%)]"></div>
   <div class="container-site relative flex flex-col items-center py-20 text-center sm:py-28">
     <h2 class="max-w-3xl text-[clamp(2rem,3.5vw+0.75rem,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-balance">{titulo}</h2>
-    <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300">{texto}</p>
-    <Cta plano={plano} origem="final" variante="claro" tema="escuro" centralizado email privacidade class="mt-9" />
+    {texto && <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300">{texto}</p>}
+    <Cta plano={plano} origem="final" variante="claro" tema="escuro" centralizado email class="mt-9" />
   </div>
 </section>

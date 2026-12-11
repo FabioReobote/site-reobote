@@ -86,13 +86,16 @@ export function ctaPrincipal(plano?: CodigoPlano, origem = "site") {
       cadastro: true,
     };
   }
+  // Cadastro fechado (ata do autoatendimento, 3.1, plano B): o botão leva ao exemplo do texto da IA na home.
+  // Quando os textos de /veja-a-ia forem gerados de verdade pela IA, o botão vira "Veja a IA escrever um produto".
+  // Nenhum botão leva ao WhatsApp: o contato fica só no rodapé e no fim da /ajuda, por e-mail.
   return {
-    rotulo: OFERTA_DEMO ? "Quero ver a IA escrever um produto meu" : "Falar com a gente no WhatsApp",
-    rotuloPlano: plano ? `Falar sobre o ${nomePlano(plano)}` : "Falar com a gente no WhatsApp",
-    rotuloCurto: OFERTA_DEMO ? "Ver a IA no meu produto" : "Fale com a gente",
-    linha: "",
-    href: linkWhatsAppMedido(origem, plano),
-    externo: true,
+    rotulo: "Ver um exemplo do texto da IA",
+    rotuloPlano: "Ver um exemplo do texto da IA",
+    rotuloCurto: "Veja a IA",
+    linha: `Cadastro grátis a partir de janeiro de 2027. Teste de ${TESTE_DIAS} dias, sem cartão.`,
+    href: "/#exemplo-ia",
+    externo: false,
     cadastro: false,
   };
 }

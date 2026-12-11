@@ -3,7 +3,7 @@
 // por /w/<origem> (cliques medidos sem script). Os textos de apoio só aparecem onde a página pede:
 // a linha da oferta (abertura e chamada final), o "Prefere e-mail?" e a linha de privacidade (chamada final).
 import { CADASTRO_ABERTO, OFERTA_DEMO, AVISO_ABERTURA } from "../config";
-import { ctaPrincipal, ctaApoio, emailContato, origemDaPagina, LINHA_OFERTA, type CodigoPlano } from "../lib/cta";
+import { ctaPrincipal, origemDaPagina, LINHA_OFERTA, type CodigoPlano } from "../lib/cta";
 
 interface Props {
   plano?: CodigoPlano;
@@ -13,7 +13,7 @@ interface Props {
   origem?: string;
   /** Linha da oferta abaixo do botão (só com OFERTA_DEMO e o cadastro fechado). */
   oferta?: boolean;
-  /** "Prefere e-mail?" (cadastro fechado) ou "Dúvida? WhatsApp" (cadastro aberto). */
+  /** "Tem dúvida? Veja as respostas na Ajuda" (o contato de pessoa fica só no rodapé e no fim da /ajuda). */
   email?: boolean;
   /** Linha "Ao clicar, você abre o WhatsApp. Veja a Política de Privacidade." */
   privacidade?: boolean;
@@ -29,7 +29,6 @@ const {
   aviso = false, tema = "claro", centralizado = false, larguraTotal = false,
 } = Astro.props;
 const cta = ctaPrincipal(plano, origem ?? origemDaPagina(Astro.url.pathname));
-const apoio = ctaApoio();
 const classe = variante === "claro" ? "btn-claro" : "btn-primario";
 const textoSec = tema === "escuro" ? "text-slate-300" : "text-slate-600";
 const linkSec = tema === "escuro" ? "text-white underline underline-offset-2" : "link";
@@ -42,25 +41,21 @@ const linkSec = tema === "escuro" ? "text-white underline underline-offset-2" : 
     target={cta.externo ? "_blank" : undefined}
     rel={cta.externo ? "noopener" : undefined}
   >
-    {!CADASTRO_ABERTO && (
+    {cta.externo && (
       <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.73 2.73 0 0 0-.86 2.04 4.75 4.75 0 0 0 1 2.52 10.9 10.9 0 0 0 4.17 3.68c.58.25 1.04.4 1.39.52.59.18 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
     )}
     {rotulo ?? (plano ? cta.rotuloPlano : cta.rotulo)}
-    {!CADASTRO_ABERTO && <span class="sr-only">(abre o WhatsApp em nova aba)</span>}
+    {cta.externo && <span class="sr-only">(abre o WhatsApp em nova aba)</span>}
   </a>
-  {CADASTRO_ABERTO && <p class:list={["text-sm font-medium", tema === "escuro" ? "text-violet-200" : "text-marca"]}>{cta.linha}</p>}
+  {cta.linha && <p class:list={["text-sm font-medium", tema === "escuro" ? "text-violet-200" : "text-marca"]}>{cta.linha}</p>}
   {!CADASTRO_ABERTO && oferta && OFERTA_DEMO && <p class:list={["max-w-md text-sm leading-6", textoSec]}>{LINHA_OFERTA}</p>}
-  {!CADASTRO_ABERTO && aviso && !OFERTA_DEMO && (
+  {!CADASTRO_ABERTO && aviso && !OFERTA_DEMO && !cta.linha && (
     <p class:list={["text-sm font-medium", tema === "escuro" ? "text-violet-200" : "text-marca"]}>{AVISO_ABERTURA}</p>
   )}
   {email && (
-    <p class:list={["text-sm", textoSec]}>
-      {CADASTRO_ABERTO
-        ? <a href={apoio.href} class={linkSec} target="_blank" rel="noopener">{apoio.rotulo}<span class="sr-only"> (abre em nova aba)</span></a>
-        : <>Prefere e-mail? <a href={emailContato(plano)} class={linkSec}>Escreva para a gente</a></>}
-    </p>
+    <p class:list={["text-sm", textoSec]}>Tem dúvida? <a href="/ajuda" class={linkSec}>Veja as respostas na Ajuda</a></p>
   )}
-  {!CADASTRO_ABERTO && privacidade && (
+  {cta.externo && privacidade && (
     <p class:list={["text-sm", textoSec]}>Ao clicar, você abre o WhatsApp. Veja a <a href="/privacidade" class={linkSec}>Política de Privacidade</a>.</p>
   )}
 </div>

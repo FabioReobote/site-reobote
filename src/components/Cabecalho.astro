@@ -13,7 +13,7 @@ const menu = [
 ];
 const ativo = (href: string) => atual === href || atual.startsWith(href + "/");
 const cta = ctaPrincipal(undefined, "cabecalho");
-const novaAba = !CADASTRO_ABERTO ? " (abre o WhatsApp em nova aba)" : "";
+const novaAba = cta.externo ? " (abre o WhatsApp em nova aba)" : "";
 ---
 <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/95 supports-[backdrop-filter]:bg-white/80 supports-[backdrop-filter]:backdrop-blur">
   <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Pular para o conteúdo</a>
@@ -44,7 +44,7 @@ const novaAba = !CADASTRO_ABERTO ? " (abre o WhatsApp em nova aba)" : "";
         data-cadastro={cta.cadastro ? "" : undefined}
         target={cta.externo ? "_blank" : undefined}
         rel={cta.externo ? "noopener" : undefined}
-      ><span class="sm:hidden">{CADASTRO_ABERTO ? cta.rotuloCurto : "WhatsApp"}</span><span class="hidden sm:inline">{cta.rotuloCurto}</span>{novaAba && <span class="sr-only">{novaAba}</span>}</a>
+      >{cta.rotuloCurto}{novaAba && <span class="sr-only">{novaAba}</span>}</a>
 
       <details class="relative lg:hidden" id="menu-movel">
         <summary class="flex h-11 w-11 items-center justify-center rounded-xl border border-borda text-tinta" aria-label="Abrir menu">

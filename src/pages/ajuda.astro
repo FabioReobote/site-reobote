@@ -2,8 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import Faq from "../components/Faq.astro";
-import { EMAIL, WHATSAPP_EXIBICAO, EMPRESA, PRODUTO, ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR } from "../config";
-import { linkWhatsApp } from "../lib/cta";
+import { EMAIL_SUPORTE, EMPRESA, PRODUTO, ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR } from "../config";
 import { faqPage } from "../data/jsonld";
 import { usuariosPorPlano, produtosIaPorPlano } from "../data/planos";
 import { LISTA_INTEGRACOES_TEXTO } from "../data/integracoes";
@@ -49,7 +48,7 @@ const grupos = [
   {
     titulo: "Suporte",
     itens: [
-      { p: "Como funciona o suporte?", r: `O atendimento humano é por e-mail ou por WhatsApp, de segunda a sexta, das 9h às 18h (horário de Brasília), exceto feriados nacionais. A meta de primeira resposta é de até 1 dia útil (até 4 horas úteis no plano Profissional). <strong>Não há atendimento no fim de semana.</strong>` },
+      { p: "Como funciona o suporte?", r: `Por e-mail, de segunda a sexta, das 9h às 18h (horário de Brasília), exceto feriados nacionais. A primeira resposta de uma pessoa sai em até 1 dia útil, em todos os planos. <strong>Não há atendimento no fim de semana.</strong>` },
       { p: "E se o sistema cair ou os pedidos dos canais pararem de chegar?", r: "Isso é prioridade máxima em qualquer plano: a meta é responder em até 2 horas úteis. É uma meta de resposta, não um prazo de solução." },
     ],
   },
@@ -76,14 +75,13 @@ const todos = grupos.flatMap((g) => g.itens);
         </div>
       ))}
     </div>
-    <aside class="cartao h-fit lg:sticky lg:top-24">
-      <h2 class="text-lg font-bold">Fale com a gente</h2>
-      <ul class="mt-4 space-y-3 text-sm">
-        <li>E-mail: <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-        <li>WhatsApp: <a class="link" href={linkWhatsApp(`Olá! Tenho uma dúvida sobre o ${PRODUTO}.`)} target="_blank" rel="noopener">{WHATSAPP_EXIBICAO}</a></li>
-        <li class="text-slate-600">{EMPRESA.horario}.</li>
-        <li class="font-medium">Não há atendimento no fim de semana.</li>
-      </ul>
-    </aside>
+  </section>
+
+  <!-- Contato como último recurso (ata do autoatendimento, decisão 1): no fim da página, só e-mail. -->
+  <section class="container-site pb-16">
+    <div class="rounded-2xl border border-slate-200/70 bg-papel p-6 sm:p-8">
+      <h2 class="text-lg font-bold">Não achou a resposta?</h2>
+      <p class="mt-2 text-slate-700">Escreva para <a class="link" href={`mailto:${EMAIL_SUPORTE}`}>{EMAIL_SUPORTE}</a>. Uma pessoa responde em até 1 dia útil, de segunda a sexta, das 9h às 18h.</p>
+    </div>
   </section>
 </Base>

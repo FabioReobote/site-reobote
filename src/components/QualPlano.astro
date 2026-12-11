@@ -9,7 +9,7 @@ const fmt = (n: number) => n.toLocaleString("pt-BR");
   <p class="mt-2 text-slate-700">Os dois planos têm todas as funções. O que muda é a quantidade.</p>
   <ul class="mt-4 grid gap-3 text-sm leading-6 text-slate-700 sm:grid-cols-2">
     <li><strong class="text-tinta">{ess.nome}:</strong> até {fmt(ess.produtosIa)} produtos reescritos pela IA por mês e {ess.tabela.usuarios} pessoas.</li>
-    <li><strong class="text-tinta">{pro.nome}:</strong> até {fmt(pro.produtosIa)} produtos por mês, {pro.tabela.usuarios} pessoas, suporte em até {pro.tabela.suporte} (meta) e sessão de implantação.</li>
+    <li><strong class="text-tinta">{pro.nome}:</strong> até {fmt(pro.produtosIa)} produtos por mês e {pro.tabela.usuarios} pessoas.</li>
   </ul>
   <p class="mt-4 text-sm text-slate-600">Na dúvida, comece pelo teste: você escolhe o plano só na hora de assinar.</p>
 </div>
