@@ -5,7 +5,7 @@ import Janela from "./Janela.astro";
   <div class="grid grid-cols-[3.25rem_1fr] text-[11px] sm:grid-cols-[7rem_1fr] sm:text-xs">
     <div class="border-r border-borda bg-fundo p-2 sm:p-3">
       <div class="mb-3 h-5 w-5 rounded bg-marca sm:w-20"></div>
-      {["Início", "Produtos", "Estoque", "Vendas", "PDV", "Notas", "Canais", "IA"].map((m, i) => (
+      {["Início", "Produtos", "Estoque", "Vendas", "Compras", "Canais", "IA"].map((m, i) => (
         <div class:list={["mb-1 truncate rounded px-1.5 py-1", i === 0 ? "bg-marca-clara font-semibold text-marca" : "text-slate-600"]}>
           <span class="hidden sm:inline">{m}</span><span class="sm:hidden">{m.slice(0, 2)}</span>
         </div>

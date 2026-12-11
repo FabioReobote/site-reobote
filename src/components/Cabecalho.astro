@@ -1,18 +1,18 @@
 ---
 import { CADASTRO_ABERTO, URL_APP, PRODUTO } from "../config";
-import { ctaPrincipal } from "../lib/cta";
+import { ctaPrincipal, origemDaPagina } from "../lib/cta";
 import Logo from "./Logo.astro";
 
 const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
 const menu = [
-  { href: "/funcionalidades", rotulo: "Funcionalidades" },
+  { href: "/funcionalidades", rotulo: "Como funciona" },
+  { href: "/integracoes", rotulo: "Integrações" },
   { href: "/trocar-de-sistema", rotulo: "Trocar de sistema" },
   { href: "/precos", rotulo: "Preços" },
   { href: "/ajuda", rotulo: "Ajuda" },
-  { href: "/consultoria", rotulo: "Consultoria" },
 ];
 const ativo = (href: string) => atual === href || atual.startsWith(href + "/");
-const cta = ctaPrincipal();
+const cta = ctaPrincipal(undefined, origemDaPagina(Astro.url.pathname));
 const novaAba = !CADASTRO_ABERTO ? " (abre o WhatsApp em nova aba)" : "";
 ---
 <header class="sticky top-0 z-40 border-b border-borda bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">

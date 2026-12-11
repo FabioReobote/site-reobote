@@ -1,0 +1,50 @@
+---
+import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import Tela from "../../components/Tela.astro";
+import MockConteudo from "../../components/mockups/MockConteudo.astro";
+import { ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR, TESTE_ENRIQUECIMENTOS } from "../../config";
+import { produtosIaPorPlano } from "../../data/planos";
+
+const loja = SHOPIFY_NO_AR ? "a sua loja (Nuvemshop ou Shopify)" : "a sua loja na Nuvemshop";
+---
+<PaginaFuncionalidade
+  tituloPagina="Descrição de produto com IA, um texto para cada canal"
+  descricao="A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO para a sua loja e para o Mercado Livre, em um produto ou em centenas. Você revisa e aprova cada texto."
+  nome="Conteúdo de produto com IA"
+  titulo="Seus produtos prontos para cada canal. A IA escreve, você aprova."
+  texto="A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO do jeito que a sua loja e o Mercado Livre pedem. Em um produto ou em centenas de uma vez."
+  plano="profissional"
+  blocos={[
+    { titulo: "Um texto para cada canal", itens: [
+      `Para ${loja}: título, descrição e SEO pensados para a sua loja`,
+      "Para o Mercado Livre: título no formato do marketplace e ficha técnica com os atributos que ele pede",
+      "Os dois textos lado a lado, para você comparar antes de aprovar",
+    ]},
+    { titulo: "Em massa, com revisão", itens: [
+      "Escolha um produto ou centenas, e a IA trabalha em lote",
+      "Revise, edite ou descarte cada texto antes de usar",
+      ENRIQUECIMENTO_ENVIA
+        ? "Aprovou, o texto vai para os canais ligados. Fica registrado quem aprovou, e o texto anterior fica guardado para voltar se quiser"
+        : "O texto aprovado fica pronto para publicar. Nada muda na sua loja sem você",
+    ]},
+    { titulo: "O que a IA usa", itens: [
+      "O seu cadastro (nome, marca, categoria, variações) e uma pesquisa do produto na internet",
+      "Nenhum dado de cliente vai para a pesquisa",
+      "O que vier da internet pode estar errado: confira medidas, materiais e compatibilidades antes de aprovar",
+    ]},
+    { titulo: "Quanto a IA escreve", itens: [
+      `Até ${produtosIaPorPlano()}`,
+      `No teste grátis, até ${TESTE_ENRIQUECIMENTOS} produtos`,
+      "O uso do mês aparece em “Meu plano”, com aviso quando passar de 80%",
+    ]},
+  ]}
+  planos="Todos os planos, com o limite de produtos por mês de cada plano."
+  aindaNao={[
+    "Mudar preço ou publicar sem a sua aprovação",
+    "Acertar sempre: a IA pode errar, e por isso todo texto passa pela sua revisão",
+    "Garantir posição no Google ou no Mercado Livre",
+  ]}
+>
+  <Tela nome="conteudo-ia" titulo="Conteúdo de produto com IA" alt="A IA reescrevendo um produto: o texto para a loja e para o Mercado Livre, lado a lado"><MockConteudo /></Tela>
+  <p class="text-sm text-slate-600">Veja também o <a href="/aviso-de-ia" class="link">Aviso de IA</a> e o que mais a IA faz em <a href="/funcionalidades/ia" class="link">Assistente e alertas</a>.</p>
+</PaginaFuncionalidade>

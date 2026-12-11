@@ -5,10 +5,10 @@ import type { CodigoPlano } from "../lib/cta";
 interface Props { plano?: CodigoPlano; titulo?: string; texto?: string }
 const { plano } = Astro.props;
 const titulo = Astro.props.titulo ?? (CADASTRO_ABERTO
-  ? "Teste com os produtos da sua loja, não com exemplo."
+  ? "Teste a IA com os produtos da sua loja, não com exemplo."
   : "Quer ver com os produtos da sua loja? Fale com a gente.");
 const texto = Astro.props.texto ?? (CADASTRO_ABERTO
-  ? `${TESTE_DIAS} dias grátis, sem cartão. Se não assinar, a conta fica só para consulta por 90 dias, e avisamos antes de qualquer exclusão.`
+  ? `${TESTE_DIAS} dias grátis, sem cartão e sem CNPJ para começar. Se não assinar, nada é apagado.`
   : `O teste grátis de ${TESTE_DIAS} dias, sem cartão, tem previsão de começar em janeiro de 2027. Se não assinar, a conta fica só para consulta por 90 dias, e avisamos antes de qualquer exclusão.`);
 ---
 <section class="bg-tinta text-white">

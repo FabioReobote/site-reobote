@@ -1,9 +1,24 @@
 // Configuração central do site do Reobote Nexo.
 //
 // Lançamento: enquanto CADASTRO_ABERTO = false, o botão principal é "Falar com a gente no WhatsApp"
-// (mensagem pronta) e o e-mail é a alternativa. Quando a produção abrir, troque para true:
-// os botões passam a "Testar grátis por 30 dias" e levam ao cadastro, repassando utm_*.
+// (mensagem pronta) e o e-mail é a alternativa. Quando o cadastro abrir (convite 05/01, público 12/01),
+// troque para true: o botão passa a "Começar teste grátis" e leva ao cadastro no app, com
+// ?origem=, ?plano= (só nos cartões de plano) e os utm_* da visita. O WhatsApp fica como apoio.
 export const CADASTRO_ABERTO = false;
+
+// O que o site pode vender (ata de reavaliação de 10/12/2026, seções 5 e 8). O site só vende o que
+// já roda com dado real. Cada flag vira true no build seguinte ao critério da seção 5 da ata.
+// NF-e, NFC-e e PDV: conta Focus ativa + 20 notas em homologação sem erro + 1 nota real autorizada
+// (PDV: + NFC-e validada e 1 caixa aberto e fechado com venda real). Com false, as páginas fiscais
+// não são geradas, /funcionalidades/nota-fiscal e /pdv redirecionam (302) para /o-que-vem-ai e a
+// checagem do build barra esses termos fora das páginas permitidas (scripts/checar-palavras.mjs).
+export const FISCAL_NO_AR = false;
+// Shopify: trava por empresa no ar + 1 loja real conectada em produção com pedido e estoque.
+export const SHOPIFY_NO_AR = false;
+// Aprovar o texto da IA já envia aos canais (#62 em produção, com registro e "restaurar").
+export const ENRIQUECIMENTO_ENVIA = false;
+// Plano Serviços e NFS-e de São Paulo: depois da 1ª NFS-e real autorizada da Reobote.
+export const SERVICOS_NO_AR = false;
 
 // Indexação: false = todas as páginas saem com <meta name="robots" content="noindex">.
 // Trocar para true só na abertura.
@@ -24,12 +39,15 @@ export const EMAIL_PRIVACIDADE = EMAIL;
 // Marca: empresa "Reobote", produto "Reobote Nexo". Nunca escrever o nome do produto pela metade.
 export const EMPRESA_NOME = "Reobote";
 export const PRODUTO = "Reobote Nexo";
-export const DESCRITOR = "Sistema de gestão com IA para lojas";
+export const DESCRITOR = "Sistema de gestão com IA para quem vende na internet";
 export const ASSINATURA = "Gestão que pensa junto.";
 
 // Teste grátis. Cópia guardada do valor da API (`teste_dias`):
 // nenhum número de dias fica escrito à mão nas páginas.
 export const TESTE_DIAS = 30;
+// Produtos que a IA reescreve durante o teste (ata de reavaliação, seção 3).
+export const TESTE_ENRIQUECIMENTOS = 50;
+// Só voltam às páginas quando FISCAL_NO_AR = true (regra das notas do teste).
 export const TESTE_NOTAS_REAIS = 30;
 export const TESTE_NOTAS_HOMOLOGACAO = 200;
 

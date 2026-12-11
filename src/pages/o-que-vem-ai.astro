@@ -3,34 +3,43 @@ import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Check from "../components/Check.astro";
+import { FISCAL_NO_AR, SHOPIFY_NO_AR, SERVICOS_NO_AR } from "../config";
 
+// Ata de reavaliação de 10/12/2026, seção 5: o que saiu das páginas de venda fica aqui, "em validação",
+// sem mês. Cada item volta à venda no build seguinte ao seu critério (flags em src/config.ts).
 const colunas = [
   {
     titulo: "Já funciona",
     nota: "Pronto no sistema. Teste grátis previsto para janeiro de 2027.",
     cor: "border-green-200 bg-ok-clara/50",
     itens: [
-      "Cadastro de produtos e estoque",
+      "Conteúdo de produto com IA: título, descrição, ficha técnica e SEO para cada canal, com a sua aprovação",
+      "Cadastro de produtos, variações e estoque por local",
       "Importar e exportar produtos por planilha",
-      "Entrada de nota de compra pelo XML",
-      "Clientes e pedidos de venda",
-      "NF-e e NFC-e (somente Simples Nacional)",
-      "Frente de caixa (PDV) no navegador",
+      "Trazer produtos e preços de outro sistema",
       "Mercado Livre e Nuvemshop",
-      "Trazer produtos e preços de outro sistema por planilha",
-      "Cadastro de clientes, fornecedores e transportadoras, com importação e exportação por planilha",
+      "Clientes e pedidos de venda",
+      "Entrada de nota de compra pelo XML",
+      "Notas de compra recebidas contra o seu CNPJ, com aceite que dá entrada no estoque e gera a conta a pagar",
+      "Contas a pagar e a receber (lançamento)",
       "Assistente e automações de IA",
+      ...(SHOPIFY_NO_AR ? ["Shopify"] : []),
     ],
   },
   {
-    titulo: "Em validação para a abertura",
-    nota: "Já existe no sistema e está sendo validado. Sem data e fora dos planos à venda por enquanto.",
+    titulo: "Em validação",
+    id: "nota-fiscal",
+    nota: "Já existe no sistema e está sendo validado com uso real. Sem data e fora dos planos à venda por enquanto. Avisamos por e-mail quando entrar.",
     cor: "border-sky-200 bg-sky-50",
     itens: [
-      "Financeiro: contas a receber, com boleto e Pix, e contas a pagar",
-      "NFS-e (nota fiscal de serviço) de São Paulo e pelo Emissor Nacional",
-      "Notas recebidas contra o seu CNPJ, com aceite que dá entrada no estoque e gera a conta a pagar",
-      "Integração com a Shopify",
+      ...(FISCAL_NO_AR ? [] : [
+        "Emissão de NF-e e NFC-e (Simples Nacional): entra quando a primeira nota real for autorizada",
+        "Frente de caixa (PDV) no navegador: entra depois da NFC-e, quando um caixa for aberto e fechado com venda real",
+      ]),
+      ...(SHOPIFY_NO_AR ? [] : ["Integração com a Shopify: entra quando uma loja real estiver conectada, com pedido entrando e estoque saindo"]),
+      ...(SERVICOS_NO_AR ? [] : ["NFS-e (nota fiscal de serviço) de São Paulo e plano para prestadores de serviço: entra depois da primeira NFS-e real autorizada"]),
+      "Boleto e Pix pelo Banco Inter (emissão)",
+      "Publicar o texto aprovado pela IA direto nos canais, com registro de quem aprovou e opção de voltar ao texto anterior",
     ],
   },
   {
@@ -39,6 +48,9 @@ const colunas = [
     cor: "border-violet-200 bg-marca-suave",
     itens: [
       "Primeiros passos guiados dentro do sistema",
+      "Trazer o catálogo direto da sua loja virtual",
+      "Trazer os anúncios do Mercado Livre para o catálogo",
+      "Pacote extra de produtos reescritos pela IA",
     ],
   },
   {
@@ -48,10 +60,9 @@ const colunas = [
     itens: [
       "Importar o histórico de vendas do sistema anterior",
       "Relatórios com as vendas feitas no próprio sistema",
-      "Exportar pedidos pelo próprio sistema",
       "Opção de pagamento anual",
       "Shopee, Amazon e Magalu",
-      "PDV sem internet e maquininha integrada",
+      "Caixa sem internet e maquininha integrada",
       "Lucro Presumido",
       "Aplicativo de celular",
       "Etiquetas e envios",
@@ -59,13 +70,13 @@ const colunas = [
   },
 ];
 ---
-<Base titulo="O que vem aí" descricao="O que o Reobote Nexo já faz, o que está em desenvolvimento para os próximos meses e o que estamos estudando. Sem datas exatas e sem promessas.">
-  <Introducao trilha={[{ href: "", rotulo: "O que vem aí" }]} titulo="O que já funciona, o que vem nos próximos meses e o que estamos estudando." texto="Um item só sobe para “Já funciona” quando está pronto para uso. Nada daqui de baixo tem data exata." />
+<Base titulo="O que vem aí" descricao="O que o Reobote Nexo já faz, o que está em validação (como a nota fiscal de venda), o que vem nos próximos meses e o que estamos estudando. Sem datas exatas e sem promessas.">
+  <Introducao trilha={[{ href: "", rotulo: "O que vem aí" }]} titulo="O que já funciona, o que está em validação e o que estamos estudando." texto="Um item só sobe para “Já funciona” quando está pronto para uso. Nada daqui de baixo tem data exata." />
 
   <section class="container-site py-12 sm:py-16">
     <div class="grid gap-6 md:grid-cols-2">
       {colunas.map((c, i) => (
-        <section class:list={["rounded-xl border p-6", c.cor]} aria-labelledby={`col-${i}`}>
+        <section id={c.id} class:list={["scroll-mt-24 rounded-xl border p-6", c.cor]} aria-labelledby={`col-${i}`}>
           <h2 id={`col-${i}`} class="text-xl font-bold">{c.titulo}</h2>
           <p class="mt-1 text-sm text-slate-600">{c.nota}</p>
           <ul class="mt-5 space-y-2.5 text-slate-800">
@@ -75,7 +86,7 @@ const colunas = [
       ))}
     </div>
     <p class="mt-8 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-slate-800">
-      <strong>Importante:</strong> o que está em “Em validação para a abertura”, “Próximos meses” e “Estudando” não faz parte da contratação e não muda o preço. Não assine contando com esses itens. Prazos podem mudar, inclusive porque algumas entregas dependem de aprovação de terceiros (prefeituras, Sefaz, marketplaces).
+      <strong>Importante:</strong> o que está em “Em validação”, “Próximos meses” e “Estudando” não faz parte da contratação e não muda o preço. Não assine contando com esses itens. Prazos podem mudar, inclusive porque algumas entregas dependem de aprovação de terceiros (prefeituras, Sefaz, marketplaces).
     </p>
   </section>
 

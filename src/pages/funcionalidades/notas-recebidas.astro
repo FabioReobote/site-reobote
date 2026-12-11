@@ -1,0 +1,32 @@
+---
+import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
+import Tela from "../../components/Tela.astro";
+import MockNotasRecebidas from "../../components/mockups/MockNotasRecebidas.astro";
+---
+<PaginaFuncionalidade
+  tituloPagina="Notas de compra recebidas automaticamente"
+  descricao="As notas de compra emitidas contra o CNPJ da sua empresa chegam sozinhas no sistema e, com um clique, viram entrada de estoque e conta a pagar."
+  nome="Notas de compra recebidas"
+  titulo="Notas de compra que chegam sozinhas."
+  texto="A nota emitida contra o seu CNPJ aparece no sistema, sem pedir o XML ao fornecedor. Você aceita e ela vira entrada de estoque e conta a pagar."
+  plano="profissional"
+  blocos={[
+    { titulo: "Como funciona", itens: [
+      "O sistema busca as notas emitidas contra o CNPJ da empresa",
+      "Você aceita ou recusa cada nota",
+      "Ao aceitar, a mercadoria entra no estoque, o fornecedor é cadastrado e a conta a pagar é gerada",
+      "O código do fornecedor fica ligado ao seu produto, para não cadastrar de novo",
+    ]},
+    { titulo: "O que você precisa", itens: [
+      "O CNPJ da empresa cadastrado no sistema",
+      "O certificado digital A1 da empresa, do mesmo CNPJ, validado na cadeia ICP-Brasil",
+      "Sem o certificado, a entrada da nota de compra continua pelo arquivo XML",
+    ]},
+  ]}
+  planos="Todos os planos."
+  aindaNao={[
+    "Emitir nota fiscal de venda (em validação)",
+  ]}
+>
+  <Tela nome="notas-recebidas" titulo="Notas recebidas" alt="Lista de notas de compra emitidas contra o CNPJ da empresa, aguardando aceite"><MockNotasRecebidas /></Tela>
+</PaginaFuncionalidade>

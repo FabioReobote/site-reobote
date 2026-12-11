@@ -3,20 +3,22 @@ import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Cta from "../components/Cta.astro";
-import MockInicio from "../components/mockups/MockInicio.astro";
+import MockConteudo from "../components/mockups/MockConteudo.astro";
+import { SHOPIFY_NO_AR } from "../config";
 import Tela from "../components/Tela.astro";
 
+// Cartões (reavaliação de 10/12/2026). Nota fiscal de venda e caixa voltam com FISCAL_NO_AR.
 const modulos = [
-  { href: "/funcionalidades/estoque-e-produtos", titulo: "Estoque e produtos", texto: "Variações, código de barras, NCM, fotos e tabelas de preço. Estoque por local, histórico e custo médio. Entrada de mercadoria pelo XML da nota.", planos: "Todos os planos" },
-  { href: "/funcionalidades/nota-fiscal", titulo: "Nota fiscal", texto: "NF-e e NFC-e direto do pedido ou do caixa, somente para empresas do Simples Nacional, com certificado A1.", planos: "Todos os planos" },
-  { href: "/funcionalidades/pdv", titulo: "PDV", texto: "Frente de caixa no navegador, com NFC-e, abertura e fechamento de caixa e fechamento cego.", planos: "Loja e Completo" },
-  { href: "/funcionalidades/mercado-livre-e-nuvemshop", titulo: "Mercado Livre e Nuvemshop", texto: "Publique produtos, sincronize preço e estoque e receba os pedidos no sistema.", planos: "Todos os planos" },
-  { href: "/funcionalidades/ia", titulo: "Inteligência artificial", texto: "Sugestões de reposição, produtos parados, melhoria de cadastro, respostas para o Mercado Livre, alertas e resumo do negócio.", planos: "Todos os planos" },
-  { href: "/trocar-de-sistema", titulo: "Trocar de sistema", texto: "Vindo de outro sistema de gestão? Seus produtos e preços entram por importação. Clientes, por planilha.", planos: "Todos os planos" },
+  { href: "/funcionalidades/conteudo-de-produto-com-ia", titulo: "Conteúdo de produto com IA", texto: "A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO, um texto para cada canal, em um produto ou em centenas. Você aprova." },
+  { href: "/funcionalidades/estoque-e-produtos", titulo: "Catálogo e estoque", texto: "Variações, código de barras, NCM, fotos e tabelas de preço. Estoque por local, histórico e custo médio. Planilha com simulação antes de gravar." },
+  { href: "/integracoes", titulo: "Integrações", texto: SHOPIFY_NO_AR ? "Nuvemshop, Shopify e Mercado Livre: preço e estoque sincronizados e os pedidos dentro do sistema." : "Nuvemshop e Mercado Livre: preço e estoque sincronizados e os pedidos dentro do sistema." },
+  { href: "/funcionalidades/notas-recebidas", titulo: "Notas de compra recebidas", texto: "A nota emitida contra o seu CNPJ chega sozinha e vira entrada de estoque e conta a pagar com um clique." },
+  { href: "/funcionalidades/ia", titulo: "Assistente e alertas", texto: "Sugestões de reposição, produtos parados, respostas para o Mercado Livre, alertas e resumo do negócio." },
+  { href: "/trocar-de-sistema", titulo: "Trocar de sistema", texto: "Vindo de outro sistema de gestão ou de planilha? Seus produtos e preços entram por importação. Clientes, por planilha." },
 ];
 ---
-<Base titulo="Funcionalidades" descricao="Funcionalidades do Reobote Nexo: estoque e produtos, nota fiscal (NF-e e NFC-e para o Simples Nacional), PDV no navegador, Mercado Livre e Nuvemshop, assistente de IA e troca de sistema sem perder seus produtos.">
-  <Introducao trilha={[{ href: "", rotulo: "Funcionalidades" }]} titulo="O dia a dia da loja num lugar só: do cadastro do produto à nota fiscal." texto="Do cadastro do produto à nota fiscal, no balcão e na internet, com uma IA olhando o estoque e as vendas.">
+<Base titulo="Como funciona" descricao="Como funciona o Reobote Nexo: conteúdo de produto com IA para cada canal, catálogo e estoque, Nuvemshop e Mercado Livre, notas de compra recebidas, assistente de IA e troca de sistema sem perder seus produtos.">
+  <Introducao trilha={[{ href: "", rotulo: "Como funciona" }]} titulo="Seus produtos prontos para cada canal, com estoque e pedidos num lugar só." texto="A IA escreve o conteúdo dos seus produtos para a loja e para o Mercado Livre, você aprova, e o sistema cuida do estoque e dos pedidos.">
     <div class="mt-8"><Cta aviso /></div>
   </Introducao>
 
@@ -26,7 +28,7 @@ const modulos = [
         <a href={m.href} class="cartao group flex flex-col transition-colors hover:border-marca">
           <h2 class="text-lg font-semibold group-hover:text-marca">{m.titulo}</h2>
           <p class="mt-2 text-sm leading-6 text-slate-600">{m.texto}</p>
-          <p class="mt-4 text-xs font-medium text-slate-500">{m.planos}</p>
+          <p class="mt-4 text-xs font-medium text-slate-500">Todos os planos</p>
           <p class="mt-auto pt-4 text-sm font-semibold text-marca">Ver detalhes <span aria-hidden="true">→</span></p>
         </a>
       ))}
@@ -36,11 +38,11 @@ const modulos = [
   <section class="border-y border-borda bg-fundo">
     <div class="container-site grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
       <div>
-        <h2 class="titulo-secao">Uma tela que diz o que precisa da sua atenção</h2>
-        <p class="mt-4 text-slate-700">Sugestões da IA para aprovar, pedidos que chegaram dos canais e produtos com estoque baixo. As imagens são ilustrações ou telas da empresa de demonstração, com dados fictícios.</p>
+        <h2 class="titulo-secao">Um texto para cada canal, com a sua aprovação</h2>
+        <p class="mt-4 text-slate-700">A IA escreve um texto para a sua loja e outro para o Mercado Livre, lado a lado, e você aprova, edita ou descarta. As imagens são ilustrações ou telas da empresa de demonstração, com dados fictícios.</p>
         <p class="mt-4 text-slate-700">O que o sistema ainda não faz está listado, sem rodeio, em <a href="/o-que-vem-ai" class="link">O que vem aí</a>.</p>
       </div>
-      <Tela nome="inicio" titulo="Início" alt="Tela inicial do sistema com o resumo do dia, sugestões da IA e estoque baixo"><MockInicio /></Tela>
+      <Tela nome="conteudo-ia" titulo="Conteúdo de produto com IA" alt="A IA reescrevendo um produto: o texto para a loja e para o Mercado Livre, lado a lado"><MockConteudo /></Tela>
     </div>
   </section>
 

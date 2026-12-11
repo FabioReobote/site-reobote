@@ -1,0 +1,15 @@
+---
+// Páginas fiscais (/funcionalidades/nota-fiscal e /funcionalidades/pdv). Só são geradas com
+// FISCAL_NO_AR = true (ata de reavaliação de 10/12/2026, seção 5). Enquanto a flag for false,
+// as URLs redirecionam (302) para /o-que-vem-ai#nota-fiscal (public/_redirects): ao ligar a flag,
+// apague essas duas linhas de lá e volte os links no menu, no rodapé e em /funcionalidades.
+import { FISCAL_NO_AR } from "../../config";
+import PaginaNotaFiscal from "../../components/fiscal/PaginaNotaFiscal.astro";
+import PaginaPdv from "../../components/fiscal/PaginaPdv.astro";
+
+export function getStaticPaths() {
+  return FISCAL_NO_AR ? [{ params: { fiscal: "nota-fiscal" } }, { params: { fiscal: "pdv" } }] : [];
+}
+const { fiscal } = Astro.params;
+---
+{fiscal === "pdv" ? <PaginaPdv /> : <PaginaNotaFiscal />}

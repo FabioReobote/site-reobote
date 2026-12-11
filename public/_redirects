@@ -1,3 +1,9 @@
 # Cloudflare Pages: o programa anterior de preço especial saiu; a página antiga vai para os preços.
 /clientes-fundadores   /precos   301
 /clientes-fundadores/  /precos   301
+# Integrações ganharam página própria (reavaliação de 10/12/2026).
+/funcionalidades/mercado-livre-e-nuvemshop   /integracoes   301
+# Nota fiscal de venda e PDV em validação (FISCAL_NO_AR = false em src/config.ts). Temporário (302):
+# apagar estas linhas quando a flag virar true; as páginas voltam a ser geradas no mesmo build.
+/funcionalidades/nota-fiscal   /o-que-vem-ai#nota-fiscal   302
+/funcionalidades/pdv           /o-que-vem-ai#nota-fiscal   302

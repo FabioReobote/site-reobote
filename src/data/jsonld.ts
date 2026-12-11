@@ -1,11 +1,11 @@
 import { PLANOS } from "./planos";
-import { SITE_URL, DESCRITOR, PRODUTO } from "../config";
+import { SITE_URL, DESCRITOR, PRODUTO, SHOPIFY_NO_AR } from "../config";
 
 export const softwareApplication = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: PRODUTO,
-  description: `${DESCRITOR}: estoque, nota fiscal (NF-e e NFC-e somente Simples Nacional), PDV, Mercado Livre e Nuvemshop, com assistente de IA.`,
+  description: `${DESCRITOR}: a IA escreve título, descrição e ficha técnica de cada produto para cada canal, com a sua aprovação, e o estoque e os pedidos ${SHOPIFY_NO_AR ? "da Nuvemshop, da Shopify e do Mercado Livre" : "da Nuvemshop e do Mercado Livre"} ficam num lugar só.`,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   inLanguage: "pt-BR",

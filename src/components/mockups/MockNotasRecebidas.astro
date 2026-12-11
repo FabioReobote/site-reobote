@@ -1,0 +1,20 @@
+---
+import Janela from "./Janela.astro";
+const notas = [
+  ["09/12", "Fornecedor Exemplo Ltda", "R$ 2.576,00"],
+  ["08/12", "Tecelagem Exemplo Ltda", "R$ 2.760,00"],
+];
+---
+<Janela titulo="Reobote Nexo · Notas recebidas" rotulo="Ilustração da lista de notas de compra emitidas contra o CNPJ da empresa, aguardando aceite, com dados fictícios">
+  <div class="p-4 text-xs">
+    <p class="text-slate-600">Notas emitidas contra o CNPJ da empresa. Aceite para dar entrada e gerar a conta a pagar.</p>
+    <ul class="mt-3 divide-y divide-borda rounded-lg border border-borda">
+      {notas.map(([d, e, v]) => (
+        <li class="flex items-center justify-between gap-3 p-2.5">
+          <div><p class="font-medium text-tinta">{e}</p><p class="text-slate-500">{d} · {v}</p></div>
+          <span class="shrink-0 rounded bg-amber-50 px-2 py-0.5 font-medium text-amber-800">Pendente</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Janela>

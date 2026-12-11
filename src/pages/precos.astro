@@ -6,22 +6,23 @@ import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Check from "../components/Check.astro";
 import Faq from "../components/Faq.astro";
 import {
-  CADASTRO_ABERTO, AVISO_ABERTURA, EMPRESA, EMAIL, TESTE_DIAS, TESTE_NOTAS_REAIS, TESTE_NOTAS_HOMOLOGACAO,
+  CADASTRO_ABERTO, AVISO_ABERTURA, EMPRESA, EMAIL, TESTE_DIAS, TESTE_ENRIQUECIMENTOS,
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
-import { PLANOS, COMPARATIVO, brl, nomesDosPlanos, assistidaPorPlano, type Celula } from "../data/planos";
+import { PLANOS, COMPARATIVO, brl, nomesDosPlanos, assistidaPorPlano, produtosIaPorPlano, type Celula } from "../data/planos";
 
 const precosDescricao = PLANOS.map((p) => `${p.nome} ${brl(p.preco)}`).join(", ");
 const valor = (l: { chave?: string; todos?: Celula }, p: (typeof PLANOS)[number]): Celula => (l.chave ? p.tabela[l.chave] : l.todos ?? "");
 
+// Texto do teste: ata de reavaliação, seção 8.6 (substitui o bloco das notas do adendo 2).
 const comoFuncionaTeste = [
-  `${TESTE_DIAS} dias corridos, contados da confirmação do e-mail, em qualquer plano, sem cartão de crédito.`,
-  "Você usa os recursos do plano escolhido, com os mesmos usuários.",
-  `Notas fiscais de verdade: até ${TESTE_NOTAS_REAIS} durante o teste. Notas de teste na Sefaz (sem valor fiscal): até ${TESTE_NOTAS_HOMOLOGACAO}, para você conferir tudo antes.`,
-  "Assistente de IA incluído, com limite diário.",
-  "Precisa de mais notas antes do fim? Assine durante o teste: os limites do plano valem na hora e os dias grátis que faltam continuam.",
-  "Se não assinar, a conta fica só para consulta e nada é apagado no fim do teste. Ela fica em somente consulta por 90 dias; antes de qualquer exclusão, avisamos por e-mail com pelo menos 15 dias de antecedência.",
+  `${TESTE_DIAS} dias corridos, contados da confirmação do e-mail, sem cartão e sem CNPJ para começar.`,
+  "Você usa o plano Profissional e escolhe o plano só na hora de assinar.",
+  `A IA reescreve até ${TESTE_ENRIQUECIMENTOS} produtos no teste. Assistente de IA incluído, com limite diário.`,
+  "Para conectar sua loja e assinar, informe o CNPJ da empresa.",
+  "Assine durante o teste e os dias grátis que faltam continuam: a primeira cobrança é no dia seguinte ao fim do teste.",
+  "Se não assinar, nada é apagado. A conta fica em somente consulta por 90 dias; antes de qualquer exclusão, avisamos por e-mail com pelo menos 15 dias de antecedência.",
 ];
 
 const regras = [
@@ -33,7 +34,7 @@ const regras = [
       "Pagamento por cartão de crédito, pela assinatura do Mercado Pago. Os preços são finais, sem taxa de adesão.",
       "Se o pagamento não for confirmado, avisamos você. Depois de 10 dias do vencimento, a conta passa a somente consulta, sem perda de dados, até a regularização.",
       "Reajuste no máximo uma vez a cada 12 meses, com aviso de 30 dias. Quem não concordar cancela sem multa.",
-      "Para assinar, conferimos o CNPJ da empresa pelo certificado A1 ou por aprovação manual em até 1 dia útil.",
+      "Para assinar, você informa o CNPJ da empresa, que precisa estar ativo na Receita Federal. Não é preciso certificado digital para assinar.",
     ],
   },
   {
@@ -46,11 +47,11 @@ const regras = [
     ],
   },
   {
-    titulo: "Notas fiscais e limites",
+    titulo: "Limites de IA",
     itens: [
-      "NF-e e NFC-e somente para empresas do Simples Nacional, com certificado digital A1.",
-      "Ao chegar ao limite de notas do mês, a emissão para até você mudar de plano em “Meu plano”. Acompanhe o uso na mesma tela.",
-      "Você (de preferência com o seu contador) informa a configuração fiscal da empresa no sistema: regime, CFOP, NCM e tributação. A sua empresa é a emitente das notas e responde pelo conteúdo fiscal. A Reobote é a ferramenta de emissão e não presta consultoria contábil ou tributária.",
+      `A IA reescreve até ${produtosIaPorPlano()}. O uso do mês aparece em “Meu plano”, com aviso quando passar de 80%.`,
+      "Ao chegar ao limite do mês, a IA para de reescrever produtos até o mês seguinte ou até você mudar de plano. O resto do sistema continua funcionando.",
+      "O assistente e as automações de IA têm um limite diário de uso, sem custo extra.",
     ],
   },
 ];
@@ -59,20 +60,21 @@ const faq = [
   { p: "Posso trocar de plano depois?", r: "Sim, pela tela “Meu plano”. A mudança vale na hora, e a próxima cobrança já vem com o valor do plano novo. Para descer de plano, a quantidade de usuários ativos precisa caber no limite do plano novo. Nenhum dado é apagado na troca." },
   { p: "Tenho mais de uma empresa (CNPJ). Como faço?", r: "Cada CNPJ precisa de uma conta própria." },
   { p: "Tem plano anual?", r: "Ainda não. No lançamento, só o plano mensal." },
-  { p: "O que é a implantação assistida?", r: `São duas sessões de 1 hora por vídeo, com preparo: importação dos produtos do seu sistema atual e conferência do estoque, clientes e fornecedores por planilha, reconexão do Mercado Livre e da Nuvemshop, certificado A1 e a primeira nota em homologação junto com você. Não inclui decidir a tributação ou o NCM, importar histórico de pedidos ou notas, nem limpar o cadastro do sistema antigo. A troca por conta própria é grátis em todos os planos. Temos 4 horários por mês. Custa ${assistidaPorPlano()}.` },
+  { p: "Qual a diferença entre o Essencial e o Profissional?", r: `Os recursos são os mesmos. Muda o limite: a IA reescreve até ${produtosIaPorPlano()}; são até 5 usuários no Essencial e até 15 no Profissional; e no Profissional o suporte responde em até 4 horas úteis (meta), com uma sessão de implantação de 30 minutos grátis.` },
+  { p: "O que é a implantação assistida?", r: `São duas sessões de 1 hora por vídeo, com preparo: importação dos produtos do seu sistema atual e conferência do estoque, clientes e fornecedores por planilha, conexão da loja e do Mercado Livre e os primeiros produtos reescritos pela IA junto com você. Não inclui decidir a tributação ou o NCM, importar histórico de pedidos ou notas, nem limpar o cadastro do sistema antigo. A troca por conta própria é grátis em todos os planos. Temos 4 horários por mês. Custa ${assistidaPorPlano()}.` },
   { p: "Quem usa Millennium pode contratar?", r: 'A integração com o Millennium é um serviço à parte, sob orçamento. Veja a página de <a href="/consultoria">consultoria</a>.' },
-  { p: "A IA tem custo extra?", r: "Não. O assistente e as automações de IA estão incluídos em todos os planos, com um limite diário de uso. As automações que não usam IA continuam funcionando mesmo depois do limite, e os textos feitos pela IA voltam no dia seguinte." },
+  { p: "A IA tem custo extra?", r: `Não. Cada plano tem uma quantidade de produtos reescritos pela IA por mês (${produtosIaPorPlano()}), e o assistente e as automações de IA estão incluídos, com um limite diário de uso. As automações que não usam IA continuam funcionando mesmo depois do limite.` },
 ];
 ---
 <Base
   titulo="Preços e planos"
-  descricao={`${precosDescricao} por mês. Teste de ${TESTE_DIAS} dias sem cartão, cancelamento pela tela sem multa e 7 dias de desistência. NF-e e NFC-e somente para o Simples Nacional.`}
+  descricao={`${precosDescricao} por mês. A IA reescreve até ${produtosIaPorPlano()}. Teste de ${TESTE_DIAS} dias sem cartão e sem CNPJ, cancelamento pela tela sem multa e 7 dias de desistência.`}
   jsonLd={[softwareApplication, faqPage(faq)]}
 >
   <Introducao
     trilha={[{ href: "", rotulo: "Preços" }]}
     titulo="Preços simples, por mês, sem fidelidade."
-    texto={`Planos ${nomesDosPlanos()}. Todos com assistente de IA incluído e teste de ${TESTE_DIAS} dias sem cartão.`}
+    texto={`Planos ${nomesDosPlanos()}. A diferença está nos limites, não nos recursos. Teste de ${TESTE_DIAS} dias sem cartão e sem CNPJ para começar.`}
   >
     {!CADASTRO_ABERTO && (
       <p class="mt-5 inline-flex rounded-lg border border-violet-200 bg-white px-4 py-2 text-sm font-semibold text-marca">{AVISO_ABERTURA}</p>
@@ -81,7 +83,7 @@ const faq = [
 
   <section class="container-site py-12 sm:py-16">
     <p class="mb-4 rounded-lg bg-marca px-4 py-3 text-center text-sm font-semibold text-white">
-      {TESTE_DIAS} dias grátis em qualquer plano · Sem cartão · Assine durante o teste e não perca os dias que faltam.
+      {TESTE_DIAS} dias grátis · Sem cartão · Sem CNPJ para começar · Assine durante o teste e não perca os dias que faltam.
     </p>
     {CONDICAO_LANCAMENTO_VIGENTE && (
       <p class="mb-10 rounded-lg border border-green-200 bg-ok-clara px-4 py-3 text-center text-sm text-green-900">
@@ -91,7 +93,7 @@ const faq = [
     )}
     <div class="mt-10"><CartoesPlanos /></div>
     <p class="mt-6 text-sm text-slate-600">
-      Preços em reais, cobrados por mês, com renovação automática. NF-e e NFC-e somente para empresas do Simples Nacional.
+      Preços em reais, cobrados por mês, com renovação automática. Por enquanto, o sistema não emite nota fiscal de venda: <a href="/o-que-vem-ai" class="link">veja o que vem aí</a>.
     </p>
     <p class="mt-2 text-sm font-semibold text-tinta">
       Cancele pela tela quando quiser, sem multa. Assinou e se arrependeu? Peça em até 7 dias corridos do primeiro pagamento e devolvemos o valor integral.
@@ -183,5 +185,5 @@ const faq = [
     </div>
   </section>
 
-  <ChamadaFinal plano="loja" />
+  <ChamadaFinal plano="profissional" />
 </Base>

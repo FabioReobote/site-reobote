@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/checar-palavras.mjs && astro build",
+    "build": "node scripts/checar-palavras.mjs && astro build && node scripts/checar-palavras.mjs --dist",
     "preview": "astro preview",
     "og": "node scripts/gerar-og.mjs",
     "checar": "node scripts/checar-palavras.mjs",

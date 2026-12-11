@@ -1,7 +1,9 @@
 ---
-import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
-import Tela from "../../components/Tela.astro";
-import MockPdv from "../../components/mockups/MockPdv.astro";
+// Página escondida enquanto FISCAL_NO_AR = false (ata de reavaliação, seção 5). Gerada por
+// src/pages/funcionalidades/[fiscal].astro; revisar o texto e os limites antes de ligar a flag.
+import PaginaFuncionalidade from "../PaginaFuncionalidade.astro";
+import Tela from "../Tela.astro";
+import MockPdv from "./MockPdv.astro";
 ---
 <PaginaFuncionalidade
   tituloPagina="PDV no navegador com NFC-e"
@@ -9,7 +11,7 @@ import MockPdv from "../../components/mockups/MockPdv.astro";
   nome="PDV"
   titulo="Frente de caixa no navegador, com NFC-e."
   texto="Abra o caixa, venda com leitor de código de barras e emita a NFC-e sem instalar nada no computador."
-  plano="loja"
+  plano="profissional"
   blocos={[
     { titulo: "No caixa", itens: [
       "Funciona no navegador, sem instalação",
@@ -27,7 +29,7 @@ import MockPdv from "../../components/mockups/MockPdv.astro";
       "O suporte humano atende de segunda a sexta, das 9h às 18h. Não há atendimento no fim de semana. Se sua loja depende do caixa no sábado, leve isso em conta.",
     ]},
   ]}
-  planos="Loja e Completo. O Essencial não tem frente de caixa."
+  planos="Todos os planos."
   aindaNao={[
     "PDV sem internet (modo offline)",
     "Maquininha de cartão integrada (TEF)",

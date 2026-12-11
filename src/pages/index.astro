@@ -1,5 +1,7 @@
 ---
-// Home em 11 seções (plano do CMO de 10/12/2026), com blocos em zigue-zague (texto e tela).
+// Home (reavaliação de 10/12/2026: catálogo com IA para quem vende na internet), 11 seções, com
+// blocos em zigue-zague (texto e tela). Nota fiscal de venda e caixa de loja física não aparecem aqui
+// enquanto FISCAL_NO_AR = false (ficam em /o-que-vem-ai).
 import Base from "../layouts/Base.astro";
 import Cta from "../components/Cta.astro";
 import Check from "../components/Check.astro";
@@ -7,18 +9,24 @@ import Faq from "../components/Faq.astro";
 import CartoesPlanos from "../components/CartoesPlanos.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Tela from "../components/Tela.astro";
-import MockInicio from "../components/mockups/MockInicio.astro";
+import MockConteudo from "../components/mockups/MockConteudo.astro";
+import MockNotasRecebidas from "../components/mockups/MockNotasRecebidas.astro";
 import MockEstoque from "../components/mockups/MockEstoque.astro";
-import MockPdv from "../components/mockups/MockPdv.astro";
 import MockCanais from "../components/mockups/MockCanais.astro";
 import MockIa from "../components/mockups/MockIa.astro";
 import {
-  PRODUTO, DESCRITOR, EMPRESA, TESTE_DIAS,
+  PRODUTO, DESCRITOR, EMPRESA, TESTE_DIAS, ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR,
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
 import { CASOS } from "../data/casos";
-import { faqDuracao, faqNoTeste, faqQuando, faqFimTeste } from "../data/faqTeste";
+import { faqCnpj, faqDuracao, faqNoTeste, faqQuando, faqFimTeste, faqFranquia, faqIaFonte, faqNota } from "../data/faqTeste";
+import { produtosIaPorPlano } from "../data/planos";
+
+// Shopify só aparece com SHOPIFY_NO_AR (critério da seção 5 da ata de reavaliação).
+const CANAIS = SHOPIFY_NO_AR ? ["Nuvemshop", "Shopify", "Mercado Livre"] : ["Nuvemshop", "Mercado Livre"];
+const CANAIS_LOJA = SHOPIFY_NO_AR ? "a sua loja na Nuvemshop ou na Shopify" : "a sua loja na Nuvemshop";
+const CANAIS_TEXTO = SHOPIFY_NO_AR ? "da Nuvemshop, da Shopify e do Mercado Livre" : "da Nuvemshop e do Mercado Livre";
 
 // Perfis de loja: cenários ilustrativos (não são clientes). Depoimentos reais ficam em src/data/casos.ts.
 const perfis = [
@@ -26,154 +34,189 @@ const perfis = [
     perfil: "Loja de moda com muitas variações",
     tela: "estoque",
     alt: "Lista de produtos com variações de cor e tamanho e saldo por local",
-    antes: "Cada cor e tamanho numa linha da planilha, e o saldo de cada variação conferido na mão.",
-    depois: "Cada variação tem SKU e código de barras próprios, com estoque por local e histórico de cada movimento. A mercadoria entra pelo XML da nota de compra.",
-    recurso: "Estoque e produtos",
+    antes: "Cada cor e tamanho numa linha da planilha, descrição copiada de um produto para o outro e o saldo de cada variação conferido na mão.",
+    depois: "A IA escreve a descrição e a ficha técnica, com as variações de cor e tamanho. Cada variação tem SKU e código de barras próprios, com estoque por local.",
+    recurso: "Catálogo e estoque",
     href: "/funcionalidades/estoque-e-produtos",
-    planos: "Todos os planos",
   },
   {
-    perfil: "Loja física com caixa e Mercado Livre",
-    tela: "pdv",
-    alt: "Frente de caixa com venda em andamento e NFC-e",
-    antes: "Vendeu no balcão o último item que ainda estava anunciado no Mercado Livre.",
-    depois: "O caixa no navegador e o Mercado Livre usam o mesmo estoque: vendeu de um lado, o saldo muda do outro. A NFC-e sai no caixa (Simples Nacional).",
-    recurso: "PDV e Mercado Livre",
-    href: "/funcionalidades/pdv",
-    planos: "Loja e Completo",
-  },
-  {
-    perfil: "Loja online na Nuvemshop",
+    perfil: "Loja na Nuvemshop que também vende no Mercado Livre",
     tela: "canais",
-    alt: "Pedidos da Nuvemshop e do Mercado Livre dentro do sistema",
-    antes: "Pedido da loja virtual redigitado no sistema para emitir a nota no fim do dia.",
-    depois: "O pedido da Nuvemshop chega como pedido de venda, a NF-e sai a partir dele e a IA avisa quando um pedido fica parado.",
-    recurso: "Nuvemshop e nota fiscal",
-    href: "/funcionalidades/mercado-livre-e-nuvemshop",
-    planos: "Todos os planos",
+    alt: "Pedidos do Mercado Livre dentro do sistema",
+    antes: "O mesmo texto colado na loja e no anúncio, e o último item vendido nos dois lugares.",
+    depois: "Um texto para cada canal, do jeito que a loja e o Mercado Livre pedem. O estoque é um só: vendeu de um lado, o saldo muda do outro.",
+    recurso: "Nuvemshop e Mercado Livre",
+    href: "/integracoes",
   },
+  {
+    perfil: "Quem tem centenas de produtos com descrição fraca",
+    tela: "importacao",
+    alt: "Lista de produtos com variações, preço e estoque",
+    antes: "Centenas de produtos com título curto, sem ficha técnica, e nunca sobra tempo para reescrever.",
+    depois: "Você escolhe os produtos, a IA reescreve em lote e você revisa e aprova cada texto antes de usar.",
+    recurso: "Conteúdo de produto com IA",
+    href: "/funcionalidades/conteudo-de-produto-com-ia",
+  },
+];
+
+const passos = [
+  ["Crie sua conta", "Só com e-mail e senha. Sem cartão e sem CNPJ para começar."],
+  ["Traga seus produtos", "Importe a planilha ou os produtos do seu sistema atual, ou cadastre alguns na hora."],
+  ["A IA escreve, você aprova", "Escolha os produtos: a IA escreve título, descrição e ficha técnica para cada canal, e você revisa antes de usar."],
 ];
 
 const blocos = [
   {
-    tela: "estoque", telaTitulo: "Produtos e estoque", alt: "Lista de produtos com variações e saldo por local",
-    titulo: "Estoque e entrada de mercadoria pelo XML",
+    tela: "importacao", telaTitulo: "Produtos", alt: "Lista de produtos com variações, preço e estoque",
+    titulo: "Conteúdo de produto com IA",
     itens: [
-      "Produtos com variações (tamanho e cor), código de barras e NCM",
+      "A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO",
+      "Um texto para a sua loja e outro para o Mercado Livre, do jeito que cada canal pede",
+      "Em um produto ou em centenas de uma vez, com revisão em lote",
+      ENRIQUECIMENTO_ENVIA
+        ? "Aprovou, o texto vai para os canais ligados. O texto anterior fica guardado"
+        : "Nada é usado sem a sua aprovação: o texto aprovado fica pronto para publicar",
+    ],
+    href: "/funcionalidades/conteudo-de-produto-com-ia",
+  },
+  {
+    tela: "estoque", telaTitulo: "Produtos e estoque", alt: "Lista de produtos com variações e saldo por local",
+    titulo: "Catálogo e estoque",
+    itens: [
+      "Produtos com variações (tamanho e cor), código de barras, NCM e tabelas de preço",
       "Estoque por local, com histórico de cada movimento e custo médio",
-      "Entrada da nota de compra pelo arquivo XML, sem digitar item por item",
+      "Importação e exportação por planilha, com simulação antes de gravar",
     ],
     href: "/funcionalidades/estoque-e-produtos",
   },
   {
-    tela: "pdv", telaTitulo: "PDV", alt: "Frente de caixa com venda em andamento e NFC-e",
-    titulo: "Nota fiscal e frente de caixa",
+    tela: "canais", telaTitulo: "Pedidos dos canais", alt: "Pedidos do Mercado Livre dentro do sistema",
+    titulo: "Loja própria e Mercado Livre no mesmo estoque",
     itens: [
-      "NF-e e NFC-e direto do pedido ou do caixa, somente para empresas do Simples Nacional",
-      "Frente de caixa no navegador, com fechamento cego (planos Loja e Completo)",
-      "Ambiente de homologação para testar a nota antes, sem valor fiscal",
-    ],
-    href: "/funcionalidades/nota-fiscal",
-  },
-  {
-    tela: "canais", telaTitulo: "Pedidos dos canais", alt: "Pedidos do Mercado Livre e da Nuvemshop dentro do sistema",
-    titulo: "Mercado Livre e Nuvemshop no mesmo estoque",
-    itens: [
-      "Publique produtos ou vincule os anúncios que você já tem",
-      "Preço e estoque sincronizados com a loja",
+      `Conecte ${CANAIS_LOJA} e o Mercado Livre`,
+      "Preço e estoque sincronizados com os anúncios",
       "Os pedidos chegam como pedidos de venda no sistema",
     ],
-    href: "/funcionalidades/mercado-livre-e-nuvemshop",
+    href: "/integracoes",
+  },
+  {
+    tela: "notas-recebidas", telaTitulo: "Notas recebidas", alt: "Lista de notas de compra emitidas contra o CNPJ da empresa, aguardando aceite",
+    titulo: "Notas de compra que chegam sozinhas",
+    itens: [
+      "A nota emitida contra o seu CNPJ aparece no sistema, sem baixar arquivo",
+      "Com um clique, vira entrada de estoque e conta a pagar",
+      "Precisa do CNPJ da empresa e do certificado digital A1",
+    ],
+    href: "/funcionalidades/notas-recebidas",
   },
 ];
-const mocks: Record<string, any> = { estoque: MockEstoque, pdv: MockPdv, canais: MockCanais };
+const mocks: Record<string, any> = { estoque: MockEstoque, canais: MockCanais, importacao: MockEstoque, "notas-recebidas": MockNotasRecebidas };
 
 const ia = [
   "Sugere o que repor antes de faltar",
   "Aponta produtos parados e sugere uma promoção que respeita sua margem",
   "Rascunha respostas para perguntas do Mercado Livre",
-  "Avisa sobre problemas, como nota rejeitada ou pedido parado",
-  "Responde perguntas sobre vendas, estoque e notas no chat",
+  "Avisa sobre pedido parado e queda de vendas",
+  "Responde perguntas sobre vendas e estoque no chat",
 ];
 
 const cartoesTroca = [
   [`${TESTE_DIAS} dias grátis, sem cartão`, "Teste com os produtos da sua loja, sem desligar o sistema que você usa hoje."],
-  ["Importação grátis de produtos e preços", "Seus produtos e preços entram por importação, sem redigitar tudo."],
+  ["Importação grátis de produtos e preços", "Importe por planilha ou do seu sistema atual, sem redigitar tudo."],
   ["Cancele pela tela, sem multa", "Sem fidelidade. Na primeira contratação paga, você tem 7 dias para desistir."],
 ];
 
 const aindaNao = [
+  "Emitir nota fiscal de venda e caixa para loja física (em validação)",
   "Lucro Presumido e Lucro Real",
   "Shopee, Amazon e Magalu",
-  "PDV sem internet e maquininha integrada",
   "Etiquetas e envios",
   "Aplicativo de celular",
 ];
 
 const garantias = [
+  ["A IA não publica sozinha", "Todo texto passa pela sua aprovação. Preço e compras nunca mudam sem você."],
   ["Seus dados são seus", "Exporte produtos e contatos por planilha quando quiser. Os demais dados, sob pedido ao suporte."],
-  ["O teste acabou e você não assinou?", "A conta fica só para consulta por 90 dias. Antes de excluir qualquer dado, avisamos por e-mail com pelo menos 15 dias de antecedência."],
-  ["Certificado digital conferido", "O certificado A1 é validado na cadeia ICP-Brasil e precisa ser do mesmo CNPJ da empresa."],
+  ["O teste acabou e você não assinou?", "Nada é apagado: a conta fica só para consulta por 90 dias. Antes de excluir qualquer dado, avisamos por e-mail com pelo menos 15 dias de antecedência."],
   ["Dados isolados por empresa", "Cada empresa só enxerga os próprios dados, e o administrador da conta entra com verificação em duas etapas."],
 ];
 
 const faq = [
+  faqCnpj,
   faqDuracao,
   faqNoTeste,
   faqQuando,
-  { p: "Serve para Lucro Presumido ou Lucro Real?", r: "Ainda não. A emissão de NF-e e NFC-e é somente para empresas do Simples Nacional." },
-  { p: "Uso outro sistema. Perco meus dados se trocar?", r: 'Seus produtos e preços vêm com você, por importação; clientes e fornecedores, por planilha. O histórico de pedidos e as notas antigas ficam no sistema antigo: exporte os XMLs antes de encerrar a conta lá. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
+  faqFranquia,
+  faqIaFonte,
+  faqNota,
+  { p: "Uso outro sistema. Perco meus dados se trocar?", r: 'Seus produtos e preços vêm com você, por importação; clientes e fornecedores, por planilha. O histórico de pedidos e as notas antigas ficam no sistema antigo. Durante o teste, você pode manter o sistema antigo ligado. <a href="/trocar-de-sistema">Veja como trocar de sistema</a>.' },
   { p: "Posso cancelar quando quiser?", r: "Sim, pela própria tela do sistema, sem multa e sem fidelidade. Na primeira contratação paga, você ainda tem 7 dias corridos para desistir e receber o valor de volta." },
   faqFimTeste,
 ];
 ---
 <Base
   titulo={`${PRODUTO} — ${DESCRITOR}`}
-  descricao="Estoque, nota fiscal, PDV, Mercado Livre e Nuvemshop num lugar só, com uma IA que avisa o que repor e o que está parado. Para lojas do Simples Nacional."
-  tituloOg="O sistema da sua loja, com uma IA que avisa o que fazer."
+  descricao={`${DESCRITOR}: a IA escreve título, descrição e ficha técnica para a sua loja e para o Mercado Livre, com estoque e pedidos num lugar só. Teste grátis por ${TESTE_DIAS} dias.`}
+  tituloOg="Seus produtos prontos para vender em todos os canais. A IA escreve, você aprova."
   jsonLd={[softwareApplication, faqPage(faq)]}
 >
-  <!-- 2. Abertura -->
+  <!-- 1. Abertura -->
   <section class="overflow-hidden border-b border-borda bg-gradient-to-b from-marca-suave via-white to-white">
     <div class="container-site grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:py-20">
       <div>
-        <p class="etiqueta"><span class="h-1.5 w-1.5 rounded-full bg-ok"></span>Para lojas do Simples Nacional</p>
-        <h1 class="mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]">
-          O sistema da sua loja, com uma IA que avisa o que fazer.
+        <p class="etiqueta"><span class="h-1.5 w-1.5 rounded-full bg-ok"></span>Para quem vende na internet</p>
+        <h1 class="mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-[3rem] lg:leading-[1.08]">
+          Seus produtos prontos para vender em todos os canais. A IA escreve, você aprova.
         </h1>
         <p class="mt-5 max-w-xl text-lg leading-8 text-slate-700">
-          Estoque, nota fiscal, PDV, Mercado Livre e Nuvemshop num lugar só. A IA aponta o que repor, o que está parado e prepara respostas para o Mercado Livre — você aprova.
+          A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO do jeito que a sua loja e o Mercado Livre pedem, um texto para cada canal, em um produto ou em centenas. {ENRIQUECIMENTO_ENVIA ? "Você aprova e o texto vai para os canais." : "Você revisa, aprova e o texto fica pronto para publicar."} Estoque e pedidos {CANAIS_TEXTO} num lugar só.
         </p>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start">
           <Cta aviso email={false} />
           <a href="/precos" class="btn-secundario">Ver planos e preços</a>
         </div>
         <p class="mt-6 text-sm text-slate-600">
-          Sem cartão de crédito · Cancele pela tela · Se não assinar, a conta fica só para consulta por 90 dias.
+          Sem cartão de crédito · Sem CNPJ para começar · Se não assinar, nada é apagado.
           <a href="/precos#como-funciona-o-teste" class="link whitespace-nowrap">Como funciona o teste</a>
         </p>
       </div>
-      <Tela nome="inicio" titulo="Início" alt="Tela inicial do sistema com o resumo do dia, sugestões da IA e estoque baixo" prioridade>
-        <MockInicio />
+      <Tela nome="conteudo-ia" titulo="Conteúdo de produto com IA" alt="A IA reescrevendo um produto: texto antigo e o texto novo para a loja e para o Mercado Livre, lado a lado" prioridade>
+        <MockConteudo />
       </Tela>
     </div>
   </section>
 
-  <!-- 3. Conecta com -->
+  <!-- 2. Conecta com -->
   <section aria-label="Conecta com" class="border-b border-borda bg-white">
     <div class="container-site flex flex-col items-center gap-3 py-6 text-center sm:flex-row sm:justify-center sm:gap-6">
       <p class="text-sm font-semibold text-slate-600">Conecta com</p>
       <ul class="flex flex-wrap justify-center gap-2 text-sm font-medium text-slate-700">
-        {["Mercado Livre", "Nuvemshop", "NF-e e NFC-e (Simples Nacional)"].map((n) => (
+        {[...CANAIS, "Importa planilha e outro sistema"].map((n) => (
           <li class="rounded-md border border-borda bg-fundo px-3 py-1.5">{n}</li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- 4. A dor + perfis de loja (cenários ilustrativos) e, quando existirem, casos reais -->
+  <!-- 3. Como funciona -->
+  <section aria-labelledby="titulo-como" class="container-site pt-16 sm:pt-20">
+    <h2 id="titulo-como" class="titulo-secao">Como funciona</h2>
+    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+      {passos.map(([t, d], i) => (
+        <li class="cartao flex gap-4">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">{i + 1}</span>
+          <span>
+            <span class="block font-semibold">{t}</span>
+            <span class="mt-1 block text-sm leading-6 text-slate-600">{d}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+<!-- 4. Perfis de loja (cenários ilustrativos) e, quando existirem, casos reais -->
   <section aria-labelledby="titulo-perfis" class="container-site py-16 sm:py-20">
-    <p class="text-sm font-semibold text-marca">Planilha, três abas abertas e estoque que não bate?</p>
+    <p class="text-sm font-semibold text-marca">Produto com texto fraco, copiado de um canal para o outro?</p>
     <h2 id="titulo-perfis" class="titulo-secao mt-2 max-w-2xl">Feito para o dia a dia de lojas como a sua</h2>
     <div class="mt-8 grid gap-6 md:grid-cols-3">
       {perfis.map((p) => (
@@ -196,7 +239,7 @@ const faq = [
             </dl>
             <p class="mt-auto pt-4 text-sm">
               <a href={p.href} class="link">{p.recurso}</a>
-              <span class="text-slate-500"> · {p.planos}</span>
+              <span class="text-slate-500"> · Todos os planos</span>
             </p>
           </div>
         </article>
@@ -223,19 +266,7 @@ const faq = [
     )}
   </section>
 
-  <!-- 5. O sistema em blocos (zigue-zague) -->
-  <section aria-labelledby="titulo-tour" class="container-site pb-16 sm:pb-20">
-    <h2 id="titulo-tour" class="titulo-secao">Veja o sistema funcionando</h2>
-    <p class="mt-3 max-w-2xl text-slate-600">Um minuto e pouco pela tela real do Reobote Nexo, com uma loja de demonstração e dados fictícios: produtos, estoque, caixa, nota fiscal, Mercado Livre e as sugestões da IA.</p>
-    <figure class="mock mt-8">
-      <video controls preload="none" playsinline poster="/videos/tour-capa.webp" width="1440" height="900" class="block h-auto w-full">
-        <source src="/videos/reobote-nexo-tour.webm" type="video/webm" />
-        <source src="/videos/reobote-nexo-tour.mp4" type="video/mp4" />
-      </video>
-      <span class="selo-ilustracao" aria-hidden="true">Dados de demonstração</span>
-    </figure>
-  </section>
-
+  <!-- 5. O sistema em blocos (zigue-zague). O vídeo do tour volta quando existir o vídeo novo do enriquecimento. -->
   <section class="border-y border-borda bg-fundo">
     <div class="container-site py-16 sm:py-20">
       <h2 class="titulo-secao">O que o sistema faz</h2>
@@ -263,14 +294,14 @@ const faq = [
   <!-- 6. A IA de perto -->
   <section class="container-site grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2">
     <div class="lg:order-2">
-      <h2 class="titulo-secao">Uma assistente que olha sua loja todos os dias.</h2>
+      <h2 class="titulo-secao">Além de escrever, a IA olha sua loja todos os dias.</h2>
       <ul class="mt-6 space-y-3 text-slate-700">
         {ia.map((i) => <li class="flex gap-3"><Check class="mt-0.5" /><span>{i}</span></li>)}
       </ul>
       <p class="mt-6 rounded-lg border border-borda bg-fundo p-4 font-semibold">
-        A IA sugere, você decide. Preço e compras nunca mudam sozinhos.
+        A IA sugere, você aprova. Nada é publicado, nem preço muda, sem você.
       </p>
-      <p class="mt-3 text-sm text-slate-600">Você liga as automações que quiser. A sugestão de reposição melhora depois das primeiras semanas de vendas no sistema. Assistente e automações de IA incluídos em todos os planos, com limite diário de uso.</p>
+      <p class="mt-3 text-sm text-slate-600">Você liga as automações que quiser. A sugestão de reposição melhora depois das primeiras semanas de vendas no sistema. A IA reescreve até {produtosIaPorPlano()}. Assistente e automações incluídos, com limite diário de uso.</p>
       <a href="/funcionalidades/ia" class="link mt-4 inline-block">Como a IA funciona</a>
     </div>
     <Tela nome="ia" titulo="Sugestões da IA" alt="Reposição sugerida pela IA, com os botões Aprovar, Ajustar e Ignorar"><MockIa /></Tela>
@@ -281,7 +312,7 @@ const faq = [
     <div class="container-site py-16 sm:py-20">
       <h2 class="titulo-secao">Trocar de sistema sem susto.</h2>
       <p class="mt-4 max-w-3xl text-slate-700">
-        {TESTE_DIAS} dias para testar com os produtos da sua loja, sem cartão. Seus produtos e preços entram por importação, sem redigitar tudo. E, se não assinar, nada é apagado no fim do teste: a conta fica só para consulta por 90 dias.
+        {TESTE_DIAS} dias para testar com os produtos da sua loja, sem cartão. Importe por planilha ou do seu sistema atual, sem redigitar tudo. E, se não assinar, nada é apagado no fim do teste: a conta fica só para consulta por 90 dias.
       </p>
       <div class="mt-8 grid gap-4 md:grid-cols-3">
         {cartoesTroca.map(([t, d]) => (
@@ -308,7 +339,7 @@ const faq = [
   <section class="container-site py-16 sm:py-20">
     <h2 class="titulo-secao">Preços</h2>
     <p class="mt-3 max-w-2xl text-slate-700">Plano mensal, sem fidelidade. Renovação automática; você cancela pela tela quando quiser.</p>
-    <p class="mt-4 inline-flex rounded-lg border border-violet-200 bg-marca-suave px-4 py-2 text-sm font-semibold text-marca">{TESTE_DIAS} dias grátis em qualquer plano · Sem cartão</p>
+    <p class="mt-4 inline-flex rounded-lg border border-violet-200 bg-marca-suave px-4 py-2 text-sm font-semibold text-marca">{TESTE_DIAS} dias grátis · Sem cartão · Sem CNPJ para começar</p>
     <div class="mt-10"><CartoesPlanos resumido /></div>
     {CONDICAO_LANCAMENTO_VIGENTE && (
       <p class="mt-6 text-center text-sm text-slate-700">

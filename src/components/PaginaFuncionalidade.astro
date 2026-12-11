@@ -21,7 +21,7 @@ interface Props {
 const p = Astro.props;
 ---
 <Base titulo={p.tituloPagina} descricao={p.descricao}>
-  <Introducao trilha={[{ href: "/funcionalidades", rotulo: "Funcionalidades" }, { href: "", rotulo: p.nome }]} titulo={p.titulo} texto={p.texto}>
+  <Introducao trilha={[{ href: "/funcionalidades", rotulo: "Como funciona" }, { href: "", rotulo: p.nome }]} titulo={p.titulo} texto={p.texto}>
     <div class="mt-8"><Cta plano={p.plano} aviso /></div>
   </Introducao>
 

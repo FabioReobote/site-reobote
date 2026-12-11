@@ -21,8 +21,8 @@ const faq = [
   { p: "E o histórico de pedidos, as notas antigas e o contas a pagar e receber?", r: "Ficam no sistema antigo. Antes de encerrar a conta lá, exporte os XMLs das notas: a lei exige guardar por 5 anos." },
   { p: "A troca de sistema é paga?", r: "Por conta própria, é grátis em todos os planos, inclusive durante o teste." },
   { p: "Preciso desligar meu sistema atual para testar?", r: `Não. Durante o teste de ${TESTE_DIAS} dias, você pode continuar com o sistema antigo ligado e só trocar quando estiver seguro.` },
-  { p: "Vocês fazem a migração por mim?", r: `Você mesmo faz, com os modelos de planilha e as instruções de cada tela. Se preferir ajuda, existe a implantação assistida paga (${assistidaPorPlano()}), com duas sessões de 1 hora: importação dos produtos e conferência do estoque, clientes e fornecedores por planilha, reconexão do Mercado Livre e da Nuvemshop, certificado A1 e a primeira nota em homologação junto com você. Não inclui decidir a tributação ou o NCM, importar histórico de pedidos ou notas, nem limpar o cadastro do sistema antigo. São 4 horários por mês.` },
-  { p: "O sistema emite nota fiscal como o meu sistema atual?", r: "Emite NF-e e NFC-e somente para empresas do Simples Nacional, com certificado digital A1. Lucro Presumido e Lucro Real ainda não. Se a sua empresa precisa disso, o Reobote Nexo ainda não serve para você." },
+  { p: "Vocês fazem a migração por mim?", r: `Você mesmo faz, com os modelos de planilha e as instruções de cada tela. Se preferir ajuda, existe a implantação assistida paga (${assistidaPorPlano()}), com duas sessões de 1 hora: importação dos produtos e conferência do estoque, clientes e fornecedores por planilha, conexão da loja e do Mercado Livre e os primeiros produtos reescritos pela IA junto com você. Não inclui decidir a tributação ou o NCM, importar histórico de pedidos ou notas, nem limpar o cadastro do sistema antigo. São 4 horários por mês.` },
+  { p: "O sistema emite nota fiscal como o meu sistema atual?", r: 'Ainda não. A emissão de nota fiscal de venda está em validação e entra quando a primeira nota real for autorizada. Se você emite nota no sistema atual, continue emitindo lá por enquanto. <a href="/o-que-vem-ai">Ver o que vem aí</a>.' },
 ];
 ---
 <Base
@@ -46,32 +46,33 @@ const faq = [
       <ListaSim class="mt-6 text-slate-700" itens={[
         "<strong>Produtos, sem redigitar:</strong> de alguns sistemas de gestão, o sistema traz direto pela conexão: variações, SKU, código de barras, preço, marca, categoria e fotos (pergunte ao suporte se o seu está na lista). De outros sistemas, você preenche o nosso modelo de planilha com produtos, variações, códigos e preços; as fotos e o saldo de estoque você lança depois, no sistema",
         "<strong>Clientes e fornecedores:</strong> por planilha, com simulação antes de gravar",
-        "<strong>Mercado Livre e Nuvemshop:</strong> você reconecta suas contas direto no sistema e vincula cada anúncio ao produto correspondente",
+        "<strong>Nuvemshop e Mercado Livre:</strong> você reconecta suas contas direto no sistema (com o CNPJ da empresa) e vincula cada anúncio ao produto correspondente",
       ]} />
       <h3 class="mt-8 text-lg font-semibold">O que não é trazido</h3>
       <ul class="mt-4 space-y-2 text-slate-700">
-        {["Pedidos e histórico de vendas", "Notas fiscais já emitidas (XML e DANFE): guarde a exportação do sistema antigo; a lei exige guardar por 5 anos", "Contas a pagar e a receber", "Configuração fiscal e tributação (você configura com o seu contador)", "Certificado digital A1 (você envia de novo)", "Usuários e permissões"].map((i) => <li class="flex gap-2"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span><span>{i}</span></li>)}
+        {["Pedidos e histórico de vendas", "Notas fiscais já emitidas (XML e DANFE): guarde a exportação do sistema antigo; a lei exige guardar por 5 anos", "Contas a pagar e a receber", "Configuração fiscal e tributação", "Usuários e permissões"].map((i) => <li class="flex gap-2"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span><span>{i}</span></li>)}
       </ul>
 
       <h2 class="titulo-secao mt-12">Como fazer a troca</h2>
       <ol class="mt-6 space-y-4 text-slate-700">
         <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">1</span><span>Crie sua conta e traga os produtos do seu sistema atual, direto pela conexão ou pelo nosso modelo de planilha.</span></li>
-        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">2</span><span>Confira os produtos, lance o saldo de estoque, importe clientes e fornecedores pela planilha, reconecte o Mercado Livre e a Nuvemshop e envie o certificado A1.</span></li>
-        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">3</span><span>Emita uma nota de teste em homologação. Enquanto isso, o sistema antigo pode continuar ligado.</span></li>
-        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">4</span><span>Quando estiver seguro, assine o Reobote Nexo, exporte os XMLs do sistema antigo e encerre a conta lá.</span></li>
+        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">2</span><span>Confira os produtos, lance o saldo de estoque e importe clientes e fornecedores pela planilha. Para reconectar a Nuvemshop e o Mercado Livre, informe o CNPJ da empresa.</span></li>
+        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">3</span><span>Escolha os produtos e deixe a IA reescrever o título, a descrição e a ficha técnica de cada um; você revisa e aprova. Enquanto isso, o sistema antigo pode continuar ligado.</span></li>
+        <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marca text-sm font-bold text-white">4</span><span>Quando estiver seguro, assine o Reobote Nexo. Se você emite nota fiscal no sistema antigo, continue emitindo lá até a emissão entrar aqui.</span></li>
       </ol>
     </div>
     <div class="space-y-6 lg:sticky lg:top-24">
       <Tela nome="importacao" titulo="Produtos" alt="Lista de produtos com variações, preço e estoque no Reobote Nexo"><MockEstoque /></Tela>
       <div class="cartao text-sm text-slate-700">
         <p class="font-semibold text-tinta">O que você passa a ter no Reobote Nexo</p>
-        <p class="mt-2">Estoque, NF-e e NFC-e (somente Simples Nacional), Mercado Livre e Nuvemshop, frente de caixa nos planos Loja e Completo, com uma IA que sugere o que repor e o que está parado. <a href="/funcionalidades" class="link">Ver funcionalidades</a> · <a href="/precos" class="link">Ver preços</a></p>
+        <p class="mt-2">Conteúdo de produto escrito pela IA para cada canal, catálogo e estoque, Nuvemshop e Mercado Livre e notas de compra que chegam sozinhas, com uma IA que sugere o que repor e o que está parado. <a href="/funcionalidades" class="link">Ver como funciona</a> · <a href="/precos" class="link">Ver preços</a></p>
       </div>
     </div>
   </section>
 
   <section class="container-site pb-12">
     <AindaNao titulo="Antes de trocar, confira o que o sistema ainda não faz" itens={[
+      "Emitir nota fiscal de venda (em validação)",
       "Trazer o histórico de pedidos, as notas antigas e o contas a pagar e receber",
       "Lucro Presumido e Lucro Real",
       "Shopee, Amazon e Magalu",

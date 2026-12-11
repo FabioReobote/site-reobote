@@ -1,0 +1,36 @@
+---
+// Ilustração da IA reescrevendo um produto (antes e depois, um texto para cada canal).
+// Sai quando existir a captura real "conteudo-ia" (telas 15/16 da empresa de demonstração).
+import Janela from "./Janela.astro";
+---
+<Janela titulo="Reobote Nexo · Conteúdo de produto com IA" rotulo="Ilustração da IA reescrevendo um produto: o texto antigo e, lado a lado, o texto novo para a loja própria e para o Mercado Livre, aguardando aprovação, com dados fictícios">
+  <div class="space-y-3 p-3 pb-9 text-[11px] sm:p-4 sm:pb-10 sm:text-xs">
+    <div class="rounded-lg border border-borda bg-fundo p-3">
+      <p class="font-semibold text-slate-500">Antes</p>
+      <p class="mt-1 text-slate-700"><b>camiseta exemplo algodao</b> — camiseta basica varias cores</p>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div class="rounded-lg border border-violet-200 bg-marca-suave p-3">
+        <p class="font-semibold text-marca">Sua loja</p>
+        <p class="mt-1 font-semibold text-tinta">Camiseta Exemplo 100% Algodão, Gola Careca</p>
+        <p class="mt-1 text-slate-700">Malha macia de algodão penteado, caimento reto e costura reforçada. Disponível do P ao GG, em branco, preto e cinza.</p>
+        <p class="mt-2 text-slate-500">SEO: camiseta algodão gola careca</p>
+      </div>
+      <div class="rounded-lg border border-amber-200 bg-amber-50 p-3">
+        <p class="font-semibold text-amber-800">Mercado Livre</p>
+        <p class="mt-1 font-semibold text-tinta">Camiseta Masculina Algodão Gola Careca Básica P ao GG</p>
+        <ul class="mt-1 space-y-0.5 text-slate-700">
+          <li>Material: 100% algodão</li>
+          <li>Gola: careca · Manga: curta</li>
+          <li>Tamanhos: P, M, G, GG</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="rounded bg-marca px-2.5 py-1 font-semibold text-white">Aprovar</span>
+      <span class="rounded border border-violet-300 bg-white px-2.5 py-1 font-semibold text-marca">Editar</span>
+      <span class="rounded px-2.5 py-1 text-slate-600">Descartar</span>
+      <span class="ml-auto text-slate-500">12 de 20 produtos revisados</span>
+    </div>
+  </div>
+</Janela>
