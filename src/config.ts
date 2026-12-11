@@ -8,7 +8,7 @@ export const CADASTRO_ABERTO = false;
 
 // Oferta do botão até a abertura (ata da reunião do site de 11/12/2026, A1): "Quero ver a IA escrever um
 // produto meu": a pessoa manda 1 produto pelo WhatsApp e recebe o texto em até 1 dia útil. Só vale true
-// com o "sim" do dono da empresa (aceito e depois retirado em 11/12/2026: o fundador não quer atender um a um; o caminho é o cadastro sozinho). Com false, o botão é "Falar com a gente no WhatsApp".
+// com o "sim" do dono da empresa (aceito e depois retirado em 11/12/2026: o dono da empresa não quer atender um a um; o caminho é o cadastro sozinho). Com false, o botão é "Falar com a gente no WhatsApp".
 export const OFERTA_DEMO = false;
 
 // O que o site pode vender (ata de reavaliação de 10/12/2026, seções 5 e 8). O site só vende o que
