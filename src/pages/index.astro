@@ -20,6 +20,9 @@ import {
 } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
 import { CASOS } from "../data/casos";
+// Cases de integração NÃO entram aqui como depoimento: só uma linha de texto, sem a marca da loja virtual.
+import { linhaIntegracao } from "../data/linhaIntegracao";
+const LINHA_INTEGRACAO = linhaIntegracao();
 import { faqCnpj, faqDuracao, faqNoTeste, faqQuando, faqFimTeste, faqFranquia, faqIaFonte, faqNota } from "../data/faqTeste";
 import { produtosIaPorPlano } from "../data/planos";
 
@@ -357,6 +360,9 @@ const faq = [
         <p class="mt-4 max-w-2xl text-slate-700">
           O {PRODUTO} é feito pela Reobote, empresa de São Paulo ({EMPRESA.razaoSocial}). Quem atende o suporte e faz as sessões de implantação é quem constrói o sistema. Preferimos mostrar o que o sistema faz e o que ainda não faz a prometer o que não existe.
         </p>
+        {LINHA_INTEGRACAO && (
+          <p class="mt-4 max-w-2xl text-slate-700">{LINHA_INTEGRACAO.texto} <a href={LINHA_INTEGRACAO.href} class="link">{LINHA_INTEGRACAO.rotulo}</a></p>
+        )}
         <a href="/sobre" class="link mt-4 inline-block">Conheça a empresa</a>
       </div>
       <div class="cartao">

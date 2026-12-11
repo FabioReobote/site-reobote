@@ -1,0 +1,63 @@
+---
+// Card de case de integração (consultoria). Molduras obrigatórias do Jurídico (decisoes/juridico-cases-nexus.md):
+// selo 1.4 acima do nome, legível; nota "não é cliente do Reobote Nexo"; contrapartida declarada se houver.
+import Check from "./Check.astro";
+import { mesAno, type CasoIntegracao } from "../data/casosIntegracao";
+import { PRODUTO } from "../config";
+
+interface Props { caso: CasoIntegracao }
+const { caso: c } = Astro.props;
+const medidos = c.numerosMedidosEm ? mesAno(c.numerosMedidosEm.slice(0, 7)) : null;
+---
+<article class="cartao flex h-full flex-col">
+  <p class="rounded-lg border border-violet-200 bg-marca-suave px-3 py-2 text-sm font-medium text-marca">
+    Projeto de integração sob medida — este cliente não usa o {PRODUTO}.
+  </p>
+  <div class="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+    <img src={c.logo} alt={`Logo da ${c.empresa}`} width="160" height="40" loading="lazy" decoding="async" class="h-10 w-auto max-w-[160px] object-contain" />
+    <div>
+      <h3 class="font-semibold text-tinta">{c.empresa}</h3>
+      <p class="text-sm text-slate-600">{c.segmento} · {c.cidade} · cliente desde {mesAno(c.clienteDesde)}</p>
+    </div>
+  </div>
+  <p class="mt-5 text-xl font-bold leading-snug text-tinta">{c.titulo}</p>
+
+  {c.resultados && c.resultados.length > 0 && (
+    <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+      {c.resultados.map((r) => (
+        <div class="rounded-xl border border-borda bg-white p-4">
+          <dt class="sr-only">{r.rotulo}</dt>
+          <dd class="text-2xl font-bold text-marca">{r.valor}</dd>
+          <dd class="mt-1 text-sm text-slate-700">{r.rotulo}</dd>
+          <dd class="mt-2 text-xs text-slate-500">{r.periodo} · Fonte: {r.fonte}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  <blockquote class="mt-6 border-l-4 border-violet-200 pl-4">
+    <p class="leading-7 text-slate-700">“{c.citacao}”</p>
+    <footer class="mt-3 flex items-center gap-3 text-sm text-slate-600">
+      {c.foto && <img src={c.foto} alt="" width="48" height="48" loading="lazy" decoding="async" class="h-12 w-12 rounded-full object-cover" />}
+      <span>{c.quem}</span>
+    </footer>
+  </blockquote>
+
+  <details class="group mt-6 rounded-xl border border-borda bg-white p-4">
+    <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-tinta [&::-webkit-details-marker]:hidden">
+      Ler o caso completo
+      <span aria-hidden="true" class="text-marca transition-transform group-open:rotate-180">▾</span>
+    </summary>
+    <h4 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">O desafio</h4>
+    <p class="mt-2 leading-7 text-slate-700">{c.desafio}</p>
+    <h4 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">O que fizemos</h4>
+    <ul class="mt-2 space-y-2 text-slate-700">{c.oQueFizemos.map((i) => <li class="flex gap-2"><Check class="mt-1" />{i}</li>)}</ul>
+  </details>
+
+  <p class="mt-auto pt-6 text-xs leading-5 text-slate-500">
+    {c.projeto}: projeto feito e operado pela Reobote, contratado sob orçamento. A empresa usa o ERP Millennium e não é cliente do {PRODUTO}.
+    {medidos && ` Números informados pela empresa em ${medidos}.`}
+    {c.contrapartida && ` Contrapartida: ${c.contrapartida}.`}
+    {!c.contrapartida && " Não houve pagamento nem desconto em troca deste depoimento."}
+  </p>
+</article>

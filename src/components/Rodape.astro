@@ -3,6 +3,7 @@ import { COOKIES_OPCIONAIS, EMAIL, EMAIL_PRIVACIDADE, EMPRESA, EMPRESA_NOME, PRO
 import { linkWhatsApp } from "../lib/cta";
 import Logo from "./Logo.astro";
 import { DOCUMENTOS } from "../lib/legal";
+import { TEM_CASOS_INTEGRACAO } from "../data/linhaIntegracao";
 
 const colunas = [
   {
@@ -24,6 +25,7 @@ const colunas = [
     links: [
       ["/sobre", "Sobre a Reobote"],
       ["/consultoria", "Consultoria e projetos sob medida"],
+      ...(TEM_CASOS_INTEGRACAO ? [["/consultoria#casos", "Casos de integração"]] : []),
       ["/seguranca", "Segurança"],
       ["/ajuda", "Ajuda e perguntas frequentes"],
     ],

@@ -1,8 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
-import { EMAIL, WHATSAPP_EXIBICAO } from "../config";
+import Cta from "../components/Cta.astro";
+import Check from "../components/Check.astro";
+import CartaoCasoIntegracao from "../components/CartaoCasoIntegracao.astro";
+import { EMAIL, WHATSAPP_EXIBICAO, PRODUTO, TESTE_DIAS, SHOPIFY_NO_AR, INTEGRACAO_MILLENNIUM_DESDE } from "../config";
 import { linkWhatsApp, linkEmail } from "../lib/cta";
+import { CASOS_INTEGRACAO } from "../data/casosIntegracao";
+
+const temCasos = CASOS_INTEGRACAO.length > 0;
+const canaisNexo = SHOPIFY_NO_AR ? "da Nuvemshop, da Shopify e do Mercado Livre" : "da Nuvemshop e do Mercado Livre";
+const msgProjeto = "Olá! Uso o ERP Millennium e quero conversar sobre um projeto de integração com a minha loja virtual.";
 
 const msg = "Olá! Quero falar com a Reobote sobre um projeto sob medida (consultoria).";
 const especialidades = [
@@ -26,6 +34,52 @@ const solucoes = [
       <a href={linkEmail("Consultoria - projeto sob medida", msg)} class="btn-secundario">Enviar e-mail</a>
     </div>
   </Introducao>
+
+  {INTEGRACAO_MILLENNIUM_DESDE && !temCasos && (
+    <p class="container-site pt-10 text-lg font-semibold text-tinta">Integramos o ERP Millennium com lojas Shopify desde {INTEGRACAO_MILLENNIUM_DESDE}.</p>
+  )}
+
+  {temCasos && (
+    <section id="casos" aria-labelledby="titulo-casos" class="scroll-mt-24 border-y border-borda bg-fundo">
+      <div class="container-site py-12 sm:py-16">
+        <p class="text-sm font-semibold uppercase tracking-wide text-marca">Projetos em operação</p>
+        <h2 id="titulo-casos" class="titulo-secao mt-2">Integrações Millennium + Shopify que rodam todos os dias</h2>
+        <p class="mt-4 max-w-3xl leading-7 text-slate-700">
+          Estes são projetos sob medida que a Reobote desenvolve e opera para empresas que usam o ERP Millennium e vendem na Shopify. São serviços contratados sob orçamento, diferentes do {PRODUTO}, o sistema vendido neste site.{!SHOPIFY_NO_AR && <> O {PRODUTO} ainda não se conecta à Shopify (veja <a href="/o-que-vem-ai" class="link">O que vem aí</a>).</>} Textos e números aprovados por cada empresa{INTEGRACAO_MILLENNIUM_DESDE ? `; integramos o Millennium desde ${INTEGRACAO_MILLENNIUM_DESDE}` : ""}.
+        </p>
+        <div class:list={["mt-10 grid gap-6", CASOS_INTEGRACAO.length > 1 ? "md:grid-cols-2" : "max-w-3xl"]}>
+          {CASOS_INTEGRACAO.map((c) => <CartaoCasoIntegracao caso={c} />)}
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <div class="cartao flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-semibold">Usa Millennium?</h3>
+              <p class="mt-2 leading-7 text-slate-700">Conte como é a sua operação e a gente diz o que dá para integrar, em quanto tempo e quanto custa.</p>
+              <ul class="mt-4 space-y-2 text-slate-700">
+                <li class="flex gap-2"><Check class="mt-1" />Produtos, variações, preço e estoque do Millennium na loja</li>
+                <li class="flex gap-2"><Check class="mt-1" />Pedido da loja entra no Millennium sem digitação</li>
+                <li class="flex gap-2"><Check class="mt-1" />Status e código de rastreio voltam para a loja</li>
+              </ul>
+            </div>
+            <a href={linkWhatsApp(msgProjeto)} target="_blank" rel="noopener" class="btn-primario mt-6 self-start">Converse sobre o seu projeto<span class="sr-only"> (abre em nova aba)</span></a>
+          </div>
+          <div class="cartao flex flex-col justify-between border-violet-200 bg-marca-suave">
+            <div>
+              <h3 class="text-lg font-semibold">Sua loja é menor e não usa Millennium?</h3>
+              <p class="mt-2 leading-7 text-slate-700">A mesma equipe faz o {PRODUTO}, o sistema de gestão com IA para quem vende na internet: a IA escreve título, descrição e ficha técnica dos produtos e você aprova, com estoque e pedidos {canaisNexo} num lugar só. É outro produto, com plano mensal e teste grátis de {TESTE_DIAS} dias, sem cartão.</p>
+            </div>
+            <div class="mt-6 flex flex-col gap-3">
+              <Cta email={false} />
+              <a href="/funcionalidades" class="link">Ver o que o {PRODUTO} faz</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-8 max-w-3xl text-xs leading-5 text-slate-500">Millennium e Shopify são marcas de seus respectivos titulares. A Reobote não é parceira, revendedora nem endossada por essas empresas. Os projetos usam as ferramentas de acesso (APIs) desses sistemas, com autorização de cada cliente.</p>
+      </div>
+    </section>
+  )}
 
   <section class="container-site py-12 sm:py-16">
     <h2 class="titulo-secao">Especialidades</h2>

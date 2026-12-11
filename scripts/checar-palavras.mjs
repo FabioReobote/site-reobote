@@ -77,6 +77,21 @@ if (process.argv.includes("--dist")) {
   }
 }
 
+// 4. Logos e fotos dos cases de integração (decisoes/cmo-cases-nexus.md, segurança): só SVG/WebP/PNG locais,
+//    até 500 KB, e SVG sem código (script, eventos on*, foreignObject, links externos ou data:).
+const PASTA_CASOS = join("public", "casos");
+if (existsSync(PASTA_CASOS)) {
+  for (const f of arquivos(PASTA_CASOS, /.*/)) {
+    if (!/\.(svg|webp|png)$/i.test(f)) { achados.push(`${f}: formato não permitido (use SVG, WebP ou PNG)`); continue; }
+    if (statSync(f).size > 500 * 1024) achados.push(`${f}: maior que 500 KB`);
+    if (/\.svg$/i.test(f)) {
+      const svg = readFileSync(f, "utf8");
+      const perigo = svg.match(/<script|\bon[a-z]+\s*=|<foreignObject|<iframe|<embed|<object|javascript:|(?:xlink:)?href\s*=\s*["']\s*(?:https?:|\/\/|data:)|@import|url\(\s*["']?\s*(?:https?:|\/\/|data:)/i);
+      if (perigo) achados.push(`${f}: SVG com conteúdo ativo ou externo ("${perigo[0]}"); limpe o arquivo ou converta para WebP`);
+    }
+  }
+}
+
 if (achados.length) {
   console.error("Checagem de texto do site falhou:\n" + achados.join("\n"));
   process.exit(1);

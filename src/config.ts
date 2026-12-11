@@ -20,6 +20,11 @@ export const ENRIQUECIMENTO_ENVIA = false;
 // Plano Serviços e NFS-e de São Paulo: depois da 1ª NFS-e real autorizada da Reobote.
 export const SERVICOS_NO_AR = false;
 
+// Cases de integração (consultoria). Ano em que a própria Reobote (CNPJ abaixo) começou a operar a integração
+// com o ERP Millennium para um cliente, com contrato ou nota que prove (decisoes/cmo-cases-nexus.md, item 4).
+// null = a frase "desde AAAA" não aparece. Só o dono da empresa preenche, por escrito. Tempo na Opaque não conta.
+export const INTEGRACAO_MILLENNIUM_DESDE: number | null = null;
+
 // Indexação: false = todas as páginas saem com <meta name="robots" content="noindex">.
 // Trocar para true só na abertura.
 export const INDEXAR = false;
