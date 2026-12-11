@@ -1,0 +1,72 @@
+---
+// Um produto da página /veja-a-ia: o cadastro de entrada e o texto que a IA entregou para cada canal (sem edição).
+import { htmlSeguro, type ProdutoIa } from "../data/vejaIa";
+interface Props { produto: ProdutoIa; indice: number }
+const { produto: p, indice } = Astro.props;
+const id = `ia-${p.codigo.toLowerCase()}`;
+const canais = [
+  { chave: "loja" as const, rotulo: "Loja virtual" },
+  { chave: "marketplace" as const, rotulo: "Mercado Livre" },
+];
+const LIMITE_AVISOS = 4;
+---
+<article class="overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_-30px_rgba(76,29,149,0.4)] ring-1 ring-slate-900/10">
+  <div class="grid lg:grid-cols-[0.7fr_1.3fr]">
+    <div class="border-b border-slate-100 bg-slate-50 p-6 lg:border-r lg:border-b-0">
+      <p class="text-xs font-semibold tracking-wide text-slate-500 uppercase">Produto {indice + 1} · Como está no cadastro</p>
+      <h2 class="mt-3 text-xl font-bold text-tinta">{p.nome}</h2>
+      <dl class="mt-4 space-y-2 text-sm">
+        <div><dt class="inline text-slate-500">Marca: </dt><dd class="inline">{p.marca}</dd></div>
+        <div><dt class="inline text-slate-500">Categoria: </dt><dd class="inline">{p.categoria}</dd></div>
+        <div><dt class="inline text-slate-500">Cores: </dt><dd class="inline">{p.cores.join(", ")}</dd></div>
+        <div><dt class="inline text-slate-500">Tamanhos: </dt><dd class="inline">{p.tamanhos.join(", ")}</dd></div>
+        <div><dt class="inline text-slate-500">Descrição: </dt><dd class="inline italic text-slate-400">vazia</dd></div>
+        <div><dt class="inline text-slate-500">Ficha técnica: </dt><dd class="inline italic text-slate-400">vazia</dd></div>
+      </dl>
+      <p class="mt-5 text-sm leading-6 text-slate-600">Foi só isso que a IA recebeu. Ela pesquisou o produto e escreveu o texto de cada canal ao lado.</p>
+    </div>
+
+    <div class="abas p-6">
+      <p class="text-xs font-semibold tracking-wide text-marca uppercase">O que a IA entregou</p>
+      <input type="radio" name={id} id={`${id}-loja`} class="sr-only" checked />
+      <input type="radio" name={id} id={`${id}-ml`} class="sr-only" />
+      <div class="rotulos mt-3 inline-flex rounded-xl bg-slate-100 p-1 text-sm font-semibold text-slate-600">
+        <label for={`${id}-loja`} class="cursor-pointer rounded-lg px-3 py-1.5">Loja virtual</label>
+        <label for={`${id}-ml`} class="cursor-pointer rounded-lg px-3 py-1.5">Mercado Livre</label>
+      </div>
+      <div class="paineis mt-5">
+        {canais.map(({ chave }) => {
+          const c = p.canais[chave];
+          const avisos = c.a_confirmar.slice(0, LIMITE_AVISOS);
+          const resto = c.a_confirmar.length - avisos.length;
+          return (
+            <div>
+              <p class="text-xs text-slate-500">Título <span class="ml-1">{[...c.titulo].length} caracteres</span></p>
+              <p class="mt-1 text-lg font-semibold text-tinta">{c.titulo}</p>
+              {chave === "loja" && c.seo_titulo && (
+                <div class="mt-4 rounded-xl border border-slate-200/80 p-3">
+                  <p class="text-xs text-slate-500">Como aparece no Google</p>
+                  <p class="mt-1 text-[#1a0dab]">{c.seo_titulo}</p>
+                  <p class="mt-0.5 text-sm text-slate-600">{c.seo_meta}</p>
+                </div>
+              )}
+              <p class="mt-5 text-xs text-slate-500">Descrição</p>
+              {chave === "loja"
+                ? <div class="texto-ia mt-1 text-sm leading-6 text-slate-700" set:html={htmlSeguro(c.descricao)} />
+                : <div class="mt-1 text-sm leading-6 whitespace-pre-line text-slate-700">{c.descricao}</div>}
+              <p class="mt-5 text-xs text-slate-500">Ficha técnica</p>
+              <dl class="mt-2 flex flex-wrap gap-1.5 text-xs">
+                {c.atributos.map((a) => <div class="rounded-md bg-marca-suave px-2 py-1"><dt class="inline text-slate-500">{a.nome}: </dt><dd class="inline font-medium text-marca-escura">{a.valor}</dd></div>)}
+              </dl>
+              <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+                <p class="font-semibold">Confira antes de aprovar</p>
+                <ul class="mt-2 list-disc space-y-1 pl-5 leading-6">{avisos.map((a) => <li>{a}</li>)}</ul>
+                {resto > 0 && <p class="mt-2 text-xs text-amber-800">E mais {resto} {resto === 1 ? "aviso" : "avisos"} no sistema.</p>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</article>

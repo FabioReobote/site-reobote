@@ -45,7 +45,7 @@ export const faqQuando: Pergunta = {
   p: "Quando posso começar?",
   r: CADASTRO_ABERTO
     ? "Agora: crie sua conta e comece o teste."
-    : "A previsão é que o teste grátis comece em janeiro de 2027. Até lá, veja um exemplo do texto da IA na página inicial.",
+    : "A previsão é que o teste grátis comece em janeiro de 2027. Até lá, veja a IA escrever 3 produtos de demonstração em reobotenexo.com.br/veja-a-ia.",
 };
 export const faqCondicao: Pergunta | null = CONDICAO_LANCAMENTO_VIGENTE
   ? {

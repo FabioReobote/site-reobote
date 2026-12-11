@@ -221,3 +221,16 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+
+/* Descrição da loja gerada pela IA (HTML do sistema, já limpo por htmlSeguro). */
+.texto-ia h3,
+.texto-ia h4 {
+  @apply mt-4 font-semibold text-tinta;
+}
+.texto-ia p + p {
+  @apply mt-2;
+}
+.texto-ia ul,
+.texto-ia ol {
+  @apply mt-2 list-disc space-y-1 pl-5;
+}

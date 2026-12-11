@@ -1,0 +1,317 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "fonte": "diretoria/site-insumos/veja_a_ia.json (erp-d7, 11/12/2026)",
+ "produtos": [
+  {
+   "codigo": "AUR-VES-001",
+   "nome": "Vestido Midi Linho",
+   "marca": "Aurora",
+   "categoria": "Vestidos",
+   "cores": [
+    "Areia",
+    "Verde-oliva"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G"
+   ],
+   "canais": {
+    "loja": {
+     "titulo": "Vestido Midi de Linho Aurora",
+     "descricao": "<p>O Vestido Midi Linho Aurora é uma peça feminina de comprimento midi, feita em linho, para quem busca um look leve e elegante tanto no dia a dia quanto em ocasiões mais arrumadas. Disponível nas cores areia e verde-oliva.</p><h3>Destaques</h3><ul><li>Comprimento midi, que combina com looks casuais e produções mais sofisticadas</li><li>Tecido de linho, conhecido pela leveza e pelo toque natural</li><li>Duas cores versáteis: areia e verde-oliva</li><li>Grade de tamanhos P, M e G</li></ul><h3>Especificações</h3><ul><li>Marca: Aurora</li><li>Categoria: Vestidos</li><li>Modelo: Vestido midi</li><li>Material: linho</li><li>Cores: areia e verde-oliva</li><li>Tamanhos: P, M e G</li></ul>",
+     "seo_titulo": "Vestido Midi de Linho Aurora em Areia ou Verde-oliva",
+     "seo_meta": "Vestido midi de linho da Aurora nas cores areia e verde-oliva, nos tamanhos P, M e G. Garanta o seu e renove o guarda-roupa com leveza e estilo.",
+     "palavras_chave": "vestido midi linho, vestido de linho, vestido midi feminino, vestido Aurora, vestido areia, vestido verde-oliva",
+     "atributos": [
+      {
+       "nome": "Marca",
+       "valor": "Aurora"
+      },
+      {
+       "nome": "Categoria",
+       "valor": "Vestidos"
+      },
+      {
+       "nome": "Tipo",
+       "valor": "Vestido midi"
+      },
+      {
+       "nome": "Material",
+       "valor": "Linho (composição percentual a confirmar)"
+      },
+      {
+       "nome": "Cor",
+       "valor": "Areia, Verde-oliva"
+      },
+      {
+       "nome": "Tamanho",
+       "valor": "P, M, G"
+      }
+     ],
+     "a_confirmar": [
+      "Composição exata do tecido (percentual de linho e de outras fibras); o cadastro informa apenas 'Linho' no nome do produto.",
+      "Medidas da peça (comprimento, busto, cintura, quadril) e tabela de medidas por tamanho.",
+      "Tipo de forro, fechamento (zíper, botões, amarração), decote, alças e mangas: nenhuma informação no cadastro.",
+      "Instruções de lavagem e cuidados com a peça.",
+      "Procedência/país de fabricação e eventuais certificações.",
+      "Garantia e prazo de troca, se forem divulgados.",
+      "Não foi encontrada nenhuma ficha técnica oficial deste produto (código AUR-VES-001). Os resultados de busca encontrados referem-se a outros vestidos de marcas diferentes com nome parecido, por isso não foram usados como fonte.",
+      "Se a internet indicar outra marca, EAN ou composição para vestidos 'Aurora', prevalecem os dados do cadastro, que informam marca Aurora e variações areia/verde-oliva e P/M/G.",
+      "Confirmar se o item 'Modelo: Vestido midi' deve constar como atributo oficial ou se há nome de linha/modelo a ser incluído no título."
+     ],
+     "gerado_em": "2026-12-11 20:21:38"
+    },
+    "marketplace": {
+     "titulo": "Vestido Midi Linho Aurora Feminino Areia",
+     "descricao": "Vestido Midi Linho Aurora, peça da categoria Vestidos com comprimento midi.\n\nDisponível nas cores Areia e Verde-oliva, nos tamanhos P, M e G.\n\nPrincipais características:\n- Comprimento midi\n- Modelo com tecido de linho (composição a confirmar)\n- Disponível em duas cores: Areia e Verde-oliva\n- Tamanhos P, M e G\n\nEspecificações técnicas:\n- Marca: Aurora\n- Código interno: AUR-VES-001\n- Cores: Areia e Verde-oliva\n- Tamanhos: P, M e G\n\nCuidados:\n- Confira a etiqueta da peça antes de lavar e siga as orientações de lavagem indicadas nela.\n- Para escolher o tamanho, compare as suas medidas com a tabela do anúncio.",
+     "seo_titulo": "",
+     "seo_meta": "",
+     "palavras_chave": "vestido midi linho, vestido linho feminino, vestido midi aurora, vestido areia, vestido verde-oliva, vestido midi feminino, vestido linho midi",
+     "atributos": [
+      {
+       "nome": "Marca",
+       "valor": "Aurora"
+      },
+      {
+       "nome": "Modelo",
+       "valor": "Vestido Midi Linho"
+      },
+      {
+       "nome": "Categoria",
+       "valor": "Vestidos"
+      },
+      {
+       "nome": "Comprimento",
+       "valor": "Midi"
+      },
+      {
+       "nome": "Cor",
+       "valor": "Areia, Verde-oliva"
+      },
+      {
+       "nome": "Tamanho",
+       "valor": "P, M, G"
+      }
+     ],
+     "a_confirmar": [
+      "Composição do tecido (percentual de linho e de outras fibras): não encontrei fonte para este produto",
+      "Gênero do produto (feminino) não consta no cadastro; confirmar antes de publicar",
+      "Medidas do vestido e tabela de tamanhos (busto, cintura, quadril, comprimento): sem fonte",
+      "Tipo de forro, fechamento, decote, manga e outros detalhes de modelagem: sem fonte",
+      "Instruções de lavagem: não há fonte; substituir pelo que consta na etiqueta da peça",
+      "EAN/código de barras: não informado no cadastro; a pesquisa não localizou este produto com a marca Aurora. Os resultados encontrados eram de outras marcas ou de outros modelos com o nome Aurora, por isso nenhum dado técnico foi usado",
+      "Origem da peça, certificações e garantia: sem fonte",
+      "Confirmar se o nome 'Linho' se refere a linho puro ou a mistura, já que isso define o que pode ser anunciado"
+     ],
+     "gerado_em": "2026-12-11 20:21:48"
+    }
+   }
+  },
+  {
+   "codigo": "AUR-CAS-001",
+   "nome": "Blazer Alfaiataria",
+   "marca": "Aurora",
+   "categoria": "Casacos",
+   "cores": [
+    "Preto",
+    "Caramelo"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G"
+   ],
+   "canais": {
+    "loja": {
+     "titulo": "Blazer Alfaiataria Aurora em Preto e Caramelo",
+     "descricao": "<p>O Blazer Alfaiataria Aurora é uma peça de casaco com modelagem de alfaiataria, pensada para quem quer compor looks mais arrumados no dia a dia ou em ocasiões especiais.</p><h3>Destaques</h3><ul><li>Modelagem de alfaiataria, com visual clássico e estruturado.</li><li>Disponível em duas cores: Preto e Caramelo.</li><li>Grade de tamanhos P, M e G para diferentes medidas.</li><li>Combina com peças sociais e também com looks casuais.</li></ul><h3>Especificações</h3><ul><li>Marca: Aurora</li><li>Modelo: Blazer Alfaiataria</li><li>Categoria: Casacos</li><li>Cores: Preto e Caramelo</li><li>Tamanhos: P, M e G</li><li>Código do produto: AUR-CAS-001</li></ul>",
+     "seo_titulo": "Blazer Alfaiataria Aurora Preto e Caramelo - Casacos",
+     "seo_meta": "Conheça o Blazer Alfaiataria Aurora em Preto ou Caramelo, tamanhos P, M e G. Peça versátil para looks de trabalho e eventos. Escolha o seu agora!",
+     "palavras_chave": "blazer alfaiataria, blazer aurora, blazer preto, blazer caramelo, casaco alfaiataria",
+     "atributos": [
+      {
+       "nome": "Marca",
+       "valor": "Aurora"
+      },
+      {
+       "nome": "Modelo",
+       "valor": "Blazer Alfaiataria"
+      },
+      {
+       "nome": "Categoria",
+       "valor": "Casacos"
+      },
+      {
+       "nome": "Cor",
+       "valor": "Preto, Caramelo"
+      },
+      {
+       "nome": "Tamanho",
+       "valor": "P, M, G"
+      },
+      {
+       "nome": "Código interno",
+       "valor": "AUR-CAS-001"
+      }
+     ],
+     "a_confirmar": [
+      "Composição do tecido e do forro: não encontrei ficha técnica oficial deste produto. As fichas encontradas na pesquisa são de outros fabricantes e variam bastante, então não as usei.",
+      "Medidas por tamanho (busto, cintura, quadril, comprimento e ombro): confirmar com a grade interna da marca antes de publicar.",
+      "Tipo de fechamento, número de botões, bolsos, forro e ombreiras: não confirmados.",
+      "Gênero do público (feminino ou unissex): não consta no cadastro; o título e a descrição não especificam.",
+      "Instruções de lavagem e cuidados: não confirmadas para este produto.",
+      "Não encontrei na internet página oficial da marca com este modelo e código AUR-CAS-001; os resultados eram de outros produtos com nome parecido. Confirmar o EAN, se houver, e a ficha técnica interna."
+     ],
+     "gerado_em": "2026-12-11 20:22:03"
+    },
+    "marketplace": {
+     "titulo": "Blazer Aurora Alfaiataria Casaco Preto",
+     "descricao": "Blazer Aurora em estilo alfaiataria, uma peça para compor looks de dia a noite.\n\nPrincipais características:\n- Estilo alfaiataria, com visual estruturado\n- Disponível nas cores Preto e Caramelo\n- Tamanhos P, M e G\n\nEspecificações técnicas:\n- Marca: Aurora\n- Categoria: Casacos\n- Cores: Preto e Caramelo\n- Tamanhos: P, M e G\n\nConsulte as informações de composição, medidas e cuidados antes da compra.",
+     "seo_titulo": "",
+     "seo_meta": "",
+     "palavras_chave": "blazer alfaiataria, blazer aurora, casaco alfaiataria, blazer feminino, blazer preto, blazer caramelo",
+     "atributos": [
+      {
+       "nome": "Marca",
+       "valor": "Aurora"
+      },
+      {
+       "nome": "Categoria",
+       "valor": "Casacos"
+      },
+      {
+       "nome": "Cor",
+       "valor": "Preto; Caramelo"
+      },
+      {
+       "nome": "Tamanho",
+       "valor": "P; M; G"
+      }
+     ],
+     "a_confirmar": [
+      "Código interno AUR-CAS-001 não é modelo nem EAN: confirmar o EAN/código de barras e o modelo oficial do produto.",
+      "Composição do tecido e do forro: não encontrada fonte para este produto.",
+      "Medidas (comprimento, ombro, busto, cintura, manga) por tamanho: não encontradas para este produto.",
+      "Tipo de fechamento, número de botões, bolsos e demais detalhes de acabamento: confirmar com a ficha técnica.",
+      "Público (feminino ou masculino): não consta no cadastro; confirmar antes de incluir no título e na ficha.",
+      "Cuidados de lavagem e passagem: sem fonte, confirmar com o fabricante.",
+      "Conteúdo da embalagem, garantia e certificações: não informados.",
+      "As buscas retornaram apenas produtos de outras marcas ou lojas, com composições e medidas diferentes. Por isso, nenhum dado foi usado neste anúncio.",
+      "Não foi encontrada página oficial da marca Aurora para este blazer específico."
+     ],
+     "gerado_em": "2026-12-11 20:22:12"
+    }
+   }
+  },
+  {
+   "codigo": "AUR-BLU-002",
+   "nome": "Camisa Linho Manga Longa",
+   "marca": "Aurora",
+   "categoria": "Blusas e camisas",
+   "cores": [
+    "Off-white",
+    "Azul-céu"
+   ],
+   "tamanhos": [
+    "P",
+    "M",
+    "G",
+    "GG"
+   ],
+   "canais": {
+    "loja": {
+     "titulo": "Camisa Linho Manga Longa Aurora - Off-white e Azul-céu",
+     "descricao": "<p>A Camisa Linho Manga Longa Aurora é uma peça de manga longa feita em linho, para quem quer um visual prático e arejado para o dia a dia. Está disponível nas cores off-white e azul-céu, em tamanhos do P ao GG.</p><h3>Destaques</h3><ul><li>Manga longa, boa opção para compor looks casuais</li><li>Tecido de linho, com toque natural</li><li>Duas cores neutras e fáceis de combinar: off-white e azul-céu</li><li>Grade de tamanhos P, M, G e GG</li></ul><h3>Especificações</h3><ul><li>Marca: Aurora</li><li>Tipo de manga: longa</li><li>Material: linho</li><li>Cores: off-white e azul-céu</li><li>Tamanhos: P, M, G e GG</li></ul>",
+     "seo_titulo": "Camisa Linho Manga Longa Aurora: Off-white e Azul-céu",
+     "seo_meta": "Camisa de linho manga longa Aurora nas cores off-white e azul-céu, tamanhos P ao GG. Escolha a sua e monte looks para o dia a dia. Compre agora!",
+     "palavras_chave": "camisa linho masculina, camisa linho manga longa, camisa linho Aurora, camisa linho off-white, camisa linho azul-céu, camisa linho casual",
+     "atributos": [
+      {
+       "nome": "Marca",
+       "valor": "Aurora"
+      },
+      {
+       "nome": "Modelo",
+       "valor": "Camisa Linho Manga Longa"
+      },
+      {
+       "nome": "Tipo de manga",
+       "valor": "Longa"
+      },
+      {
+       "nome": "Material",
+       "valor": "Linho (composição exata a confirmar)"
+      },
+      {
+       "nome": "Cor",
+       "valor": "Off-white; Azul-céu"
+      },
+      {
+       "nome": "Tamanho",
+       "valor": "P; M; G; GG"
+      },
+      {
+       "nome": "Categoria",
+       "valor": "Blusas e camisas"
+      },
+      {
+       "nome": "Código interno",
+       "valor": "AUR-BLU-002"
+      }
+     ],
+     "a_confirmar": [
+      "Composição exata do tecido (percentual de linho e de outras fibras); hoje só o nome do cadastro indica linho.",
+      "Modelagem/caimento, fechamento (botões), tipo de gola e presença de bolso: não encontrados em fonte confiável para este produto.",
+      "Medidas da peça por tamanho (busto, comprimento, manga, ombro).",
+      "Instruções de lavagem e passadoria.",
+      "Garantia e certificações: nenhuma informação encontrada; não foram incluídas.",
+      "Não foi encontrada ficha técnica oficial da marca Aurora para este modelo nem EAN. As buscas retornaram produtos de outras marcas (Columbia, Zaiko, Kinky, Madri, Foxton), que não foram usados como referência. Confirmar com o fornecedor ou no cadastro.",
+      "Benefícios do linho (leveza, frescor, respirabilidade) foram descritos de forma genérica; confirmar com a equipe se a peça tem tratamento ou acabamento especial que mereça destaque."
+     ],
+     "gerado_em": "2026-12-11 20:22:25"
+    },
+    "marketplace": {
+     "titulo": "Camisa Linho Aurora Manga Longa",
+     "descricao": "Camisa Linho Manga Longa da marca Aurora, peça de manga longa com a proposta de linho para compor o look do dia a dia.\n\nDisponível nas cores Off-white e Azul-céu e nos tamanhos P, M, G e GG. Escolha a cor e o tamanho nas opções do anúncio.\n\nPrincipais características\n- Modelo de manga longa\n- Tecido de linho, conforme o nome do produto no cadastro\n- Opções de cor: Off-white e Azul-céu\n- Opções de tamanho: P, M, G e GG\n\nEspecificações técnicas\n- Marca: Aurora\n- Tipo de manga: Longa\n- Cores: Off-white e Azul-céu\n- Tamanhos: P, M, G e GG\n\nCuidados\n- Siga as instruções de lavagem indicadas na etiqueta da peça.",
+     "seo_titulo": "",
+     "seo_meta": "",
+     "palavras_chave": "camisa linho, camisa linho manga longa, camisa aurora, camisa off-white, camisa azul céu, camisa manga longa linho",
+     "atributos": [
+      {
+       "nome": "Marca",
+       "valor": "Aurora"
+      },
+      {
+       "nome": "Tipo de manga",
+       "valor": "Longa"
+      },
+      {
+       "nome": "Material principal",
+       "valor": "Linho"
+      },
+      {
+       "nome": "Cor",
+       "valor": "Off-white, Azul-céu"
+      },
+      {
+       "nome": "Tamanho",
+       "valor": "P, M, G, GG"
+      }
+     ],
+     "a_confirmar": [
+      "Composição exata do tecido (percentuais de linho e de outras fibras): a pesquisa não trouxe ficha técnica confiável desta peça; só o nome do cadastro indica linho.",
+      "Gênero/público da peça (masculino, feminino ou unissex): não consta no cadastro nem em fonte.",
+      "Medidas de cada tamanho (busto, comprimento, manga) para a tabela de medidas.",
+      "Instruções de lavagem e passagem: não encontradas em fonte confiável; preencher com a etiqueta real da peça.",
+      "Modelagem, tipo de gola, fechamento e demais detalhes de acabamento: não confirmados.",
+      "Código interno AUR-BLU-002 não é EAN; o EAN/código de barras de cada variação precisa ser informado. Não há fonte oficial da marca encontrada para esta peça.",
+      "Garantia e certificações: não informadas; não foram incluídas.",
+      "Pesquisa encontrou apenas peças de outras marcas ou modelos com nomes parecidos (Aurora de outras marcas); nenhum dado deles foi usado para este anúncio."
+     ],
+     "gerado_em": "2026-12-11 20:22:36"
+    }
+   }
+  }
+ ]
+}

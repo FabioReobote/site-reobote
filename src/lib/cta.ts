@@ -86,15 +86,16 @@ export function ctaPrincipal(plano?: CodigoPlano, origem = "site") {
       cadastro: true,
     };
   }
-  // Cadastro fechado (ata do autoatendimento, 3.1, plano B): o botão leva ao exemplo do texto da IA na home.
-  // Quando os textos de /veja-a-ia forem gerados de verdade pela IA, o botão vira "Veja a IA escrever um produto".
-  // Nenhum botão leva ao WhatsApp: o contato fica só no rodapé e no fim da /ajuda, por e-mail.
+  // Cadastro fechado (ata do autoatendimento, 3.1): o botão leva a /veja-a-ia, com o texto que a IA do sistema
+  // gerou de verdade (sem edição) para 3 produtos fictícios. Nenhum botão leva ao WhatsApp: o contato fica só no
+  // rodapé e no fim da /ajuda, por e-mail. Na abertura (3.2): "Veja a IA escrever seu produto", só com a tela do
+  // primeiro produto e a entrada direta pelo e-mail em produção; senão, "Começar teste grátis".
   return {
-    rotulo: "Ver um exemplo do texto da IA",
-    rotuloPlano: "Ver um exemplo do texto da IA",
+    rotulo: "Veja a IA escrever um produto",
+    rotuloPlano: "Veja a IA escrever um produto",
     rotuloCurto: "Veja a IA",
     linha: `Cadastro grátis a partir de janeiro de 2027. Teste de ${TESTE_DIAS} dias, sem cartão.`,
-    href: "/#exemplo-ia",
+    href: "/veja-a-ia",
     externo: false,
     cadastro: false,
   };
