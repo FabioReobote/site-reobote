@@ -32,7 +32,7 @@ export const INDEXAR = false;
 // Shopify e Nuvemshop em produção, o site marca esses canais como "em liberação" e não fala da conexão como pronta.
 export const CANAIS_LIBERADOS = false;
 // Contador da IA por produto (PR #89 do sistema). Sem ele, o sistema conta textos (um por canal) e o site diz "textos de produto".
-export const IA_CONTA_POR_PRODUTO = false;
+export const IA_CONTA_POR_PRODUTO = true; // PR #89 em produção (1d7f204), 12/12
 export const UNIDADE_IA = IA_CONTA_POR_PRODUTO ? "produtos" : "textos de produto";
 
 // Domínios: site em reobotenexo.com.br, sistema em app.reobotenexo.com.br.
