@@ -1,6 +1,6 @@
 # Termos de Uso e Contrato de Assinatura do Reobote Nexo
 
-**Versão 1.2 — vigente a partir da publicação**
+**Versão 1.2.1 — vigente a partir da publicação**
 
 Estes Termos de Uso ("Termos") regem a criação de conta, o teste, a contratação e o uso do Reobote Nexo ("Plataforma"),
 sistema de gestão em nuvem disponível em reobotenexo.com.br e app.reobotenexo.com.br, oferecido por **REOBOTE SISTEMAS
@@ -26,6 +26,8 @@ Este resumo ajuda na leitura, mas não substitui o texto completo.
 - A assinatura renova sozinha todo mês e pode ser cancelada a qualquer momento em "Meu plano", sem multa.
 - Na primeira contratação paga, você pode desistir em até 7 dias do primeiro pagamento e receber todo o valor de volta.
 - Se um pagamento falhar, você tem 10 dias para regularizar antes de a conta ficar só para consulta.
+- **Atendimento:** dentro do sistema, um assistente virtual com IA faz o primeiro atendimento. Quando quiser, uma pessoa
+  responde por e-mail em até 1 dia útil, em todos os Planos.
 - Seus dados são seus. Depois do fim do teste sem assinatura ou do cancelamento, a conta fica só para consulta por 90
   dias, e avisamos com pelo menos 15 dias de antecedência antes de excluir qualquer dado.
 - As sugestões da inteligência artificial podem errar. Revise antes de aprovar ou usar.
@@ -49,6 +51,8 @@ Este resumo ajuda na leitura, mas não substitui o texto completo.
 - **Plano:** o conjunto de funções e limites contratado, descrito na cláusula 3.2 e na página de preços.
 - **Enriquecimento de produtos:** a função em que a IA pesquisa informações públicas na internet e escreve título,
   descrição, termos de busca e atributos de produtos para cada canal de venda.
+- **Assistente de atendimento:** o assistente virtual com inteligência artificial que faz o primeiro atendimento dentro
+  da Plataforma (cláusula 10.2).
 - **Canais de venda:** lojas virtuais e marketplaces que o Cliente conecta à Plataforma.
 - **Serviços de terceiros:** sistemas de outras empresas que o Cliente escolhe conectar ou usar com a Plataforma, como
   canais de venda, sistemas de onde importa dados, Secretarias da Fazenda, prefeituras, bancos e meios de pagamento.
@@ -99,15 +103,15 @@ parte da contratação até serem incluídas na página de preços.
 | Preço mensal | R$ 149 | R$ 349 |
 | Produtos reescritos pela IA por mês (Enriquecimento de produtos, com aprovação) | 150 | 400 |
 | Usuários | até 5 | até 15 |
-| Meta de primeira resposta do suporte (cláusula 10.2) | 1 dia útil | 4 horas úteis |
-| Sessão de orientação de 30 minutos, por vídeo, ao assinar | — | 1 sessão |
+| Meta de primeira resposta de uma pessoa (cláusula 10.2) | 1 dia útil | 1 dia útil |
 
 Os dois Planos incluem: catálogo e estoque (variações, códigos, tabelas de preço, estoque por local e planilha);
 Enriquecimento de produtos com aprovação; conexão aos canais de venda listados na página de preços e na tela de
 conexão (catálogo, preço, estoque, pedidos e conteúdo aprovado); clientes e pedidos; entrada de nota de compra por XML;
 consulta das notas fiscais recebidas na Secretaria da Fazenda (exige CNPJ e certificado A1); lançamento de contas a
-pagar e a receber; assistente e automações de IA com limite diário; e importação, sem custo, de planilhas e do sistema
-anterior (cláusula 3.6).
+pagar e a receber; assistente e automações de IA com limite diário; atendimento da cláusula 10.2; e importação, sem
+custo, de planilhas e do sistema anterior (cláusula 3.6). Os Planos não incluem sessão individual de implantação,
+treinamento ou consultoria.
 
 3.3. **O que não faz parte dos Planos.** Nesta versão, **não fazem parte da contratação**: a emissão de NF-e, NFC-e e
 NFS-e; o PDV (frente de caixa); a emissão de boletos e PIX por integração bancária; integrações com sistemas de gestão
@@ -189,30 +193,31 @@ b) **Para um Plano menor:** a troca fica agendada e vale a partir da próxima co
 Plano já pago. A quantidade de usuários ativos precisa caber no limite do novo Plano.
 c) Nenhum dado é apagado na troca.
 
-5.8. **Condição de lançamento.**
+5.8. **Condição de lançamento: preço sem reajuste por 24 meses.**
 a) **Quem tem direito:** o Cliente cuja Conta de teste tenha sido **criada até 31/03/2027** e que assinar qualquer
 Plano, mesmo que a assinatura aconteça depois dessa data, dentro do próprio teste.
-b) **O que inclui:** (i) uma **sessão de implantação de 30 minutos**, por vídeo, com a equipe que desenvolve a
-Plataforma, agendada por ordem de pedido, com até 6 sessões por semana; se a semana estiver completa, a sessão é
-agendada na semana seguinte; no Plano Profissional, essa sessão é a mesma da cláusula 3.2, e não uma segunda; e (ii)
-**preço sem reajuste por 24 meses**: o Cliente paga o preço de tabela do Plano vigente na data da assinatura, sem o
-reajuste da cláusula 5.6, por 24 meses contados da primeira cobrança, enquanto a assinatura continuar ativa sem
-interrupção. Se o Cliente trocar de Plano nesse período, a garantia continua e se aplica ao preço de tabela do novo
-Plano vigente na data da assinatura original.
+b) **O que inclui:** o Cliente paga o preço de tabela do Plano vigente na data da assinatura, sem o reajuste da
+cláusula 5.6, por **24 meses** contados da primeira cobrança, enquanto a assinatura continuar ativa sem interrupção.
+Se o Cliente trocar de Plano nesse período, a garantia continua e se aplica ao preço de tabela do novo Plano vigente
+na data da assinatura original.
 c) **Interrupção:** a garantia de preço termina se a assinatura for cancelada e o período pago acabar, ou se a Conta
 ficar em somente consulta por falta de pagamento por mais de 30 dias. Uma nova assinatura depois disso segue a tabela
 vigente.
-d) **O que não inclui:** desconto, implantação assistida ou outros serviços avulsos. A condição não se acumula com
-outras ofertas.
+d) **O que não inclui:** desconto, sessão de implantação, treinamento ou qualquer outro serviço. A condição não se
+acumula com outras ofertas.
 e) A data de 31/03/2027 não será prorrogada.
 
-5.9. **Serviços avulsos.** A implantação assistida e outros serviços avulsos são opcionais, têm preço e escopo
-informados na página de preços e na proposta ou ordem de serviço própria, e não fazem parte da assinatura.
+5.9. **Serviços fora da assinatura.** A assinatura não inclui implantação assistida, treinamento individual nem
+consultoria, e a Reobote não os oferece junto com a Plataforma nesta versão. Se vier a oferecer algum serviço avulso,
+ele terá preço, escopo e contrato próprios e não altera estes Termos.
 
 ## 6. Cancelamento e reembolso
 
 6.1. O Cliente pode cancelar a qualquer momento, **sem multa**, pela tela "Meu plano", com a mesma facilidade da
-contratação, ou pelos canais da cláusula 16, a partir do e-mail do Administrador. Enviamos confirmação do cancelamento
+contratação, ou por e-mail ao atendimento (cláusula 16.2), a partir do e-mail do Administrador. O assistente de
+atendimento indica o botão e, se o Administrador pedir, registra o pedido para uma pessoa confirmar em até 1 dia útil.
+O pedido feito por e-mail ou registrado pelo assistente vale a partir da data do registro, mesmo que a confirmação
+chegue depois. Falar com o assistente nunca é passo obrigatório para cancelar. Enviamos confirmação do cancelamento
 por e-mail.
 
 6.2. O cancelamento interrompe as próximas cobranças. O acesso completo continua até o fim do período já pago (ou até o
@@ -222,11 +227,11 @@ se aplica a cláusula 11.
 6.3. **Direito de desistência (7 dias).** Na **primeira** contratação paga, o Cliente pode desistir em até 7 dias
 corridos contados do primeiro pagamento aprovado e receber o valor integral de volta, no mesmo cartão. Aplicamos essa
 regra a todos os Clientes, sejam ou não consumidores, mesmo que tenham usado o teste. A desistência é feita pelo botão
-"Desistir e receber reembolso" em "Meu plano" ou pelos canais da cláusula 16. Enviamos confirmação imediata por e-mail
-e pedimos o estorno ao Mercado Pago imediatamente, no máximo em 2 dias úteis do pedido; o prazo para o crédito
-aparecer na fatura depende do emissor do cartão. Depois da desistência, a Conta passa a somente consulta e se aplica a
-cláusula 11. Os serviços avulsos ligados à assinatura ficam cancelados sem multa, com devolução do valor das sessões
-ainda não realizadas.
+"Desistir e receber reembolso" em "Meu plano" ou por e-mail ao atendimento (cláusula 16.2); o pedido feito por e-mail
+ou registrado pelo assistente de atendimento dentro dos 7 dias vale, mesmo que a confirmação chegue depois. Enviamos
+confirmação imediata por e-mail e pedimos o estorno ao Mercado Pago imediatamente, no máximo em 2 dias úteis do
+pedido; o prazo para o crédito aparecer na fatura depende do emissor do cartão. Depois da desistência, a Conta passa a
+somente consulta e se aplica a cláusula 11.
 
 6.4. Fora do prazo da cláusula 6.3, não há devolução do mês já iniciado, salvo nos casos da cláusula 3.4 e de falha da
 Reobote que impeça o uso da Plataforma.
@@ -279,15 +284,16 @@ aprovou, quando, o quê e em qual canal.
 
 O uso da Plataforma deve seguir a **Política de Uso Aceitável**, que faz parte destes Termos. Entre outros, é proibido
 usar a Plataforma para publicar anúncio falso ou enganoso, emitir documento fiscal inidôneo, inserir dados pessoais sem
-base legal, tentar acessar dados de outras empresas, testar vulnerabilidades sem autorização escrita, revender o acesso
-ou burlar os limites do Plano ou do teste.
+base legal, tentar acessar dados de outras empresas, testar vulnerabilidades sem autorização escrita, revender o acesso,
+burlar os limites do Plano ou do teste ou manipular o assistente de atendimento para obter condição fora destes Termos.
 
 ## 9. Inteligência artificial
 
 9.1. A Plataforma usa modelos de inteligência artificial de terceiros para: o **Enriquecimento de produtos**, que
 pesquisa informações públicas na internet e escreve título, descrição, termos de busca e atributos por canal; o
-assistente; resumos; alertas; e sugestões. **Resultados de IA podem conter erros** e devem ser revisados pelo Cliente
-antes de qualquer uso com efeito fiscal, financeiro, comercial ou perante terceiros.
+assistente; o **assistente de atendimento** (cláusula 10.2); resumos; alertas; e sugestões. **Resultados de IA podem
+conter erros** e devem ser revisados pelo Cliente antes de qualquer uso com efeito fiscal, financeiro, comercial ou
+perante terceiros.
 
 9.2. **Aprovação.** O conteúdo de produto gerado pela IA **só é publicado nos canais de venda depois que o Cliente o
 aprova**. Informações que a IA trouxe da internet, e não do cadastro do Cliente, aparecem marcadas para conferência. As
@@ -297,23 +303,44 @@ alteram preço, geram compra ou respondem a compradores dependem da aprovação 
 9.3. **Limites de IA.** O Enriquecimento de produtos tem **franquia mensal por Plano** (cláusula 3.2) e franquia de 50
 produtos no teste; conta cada produto com conteúdo gerado e concluído, e a Plataforma avisa quando o uso chega a 80% e
 a 100%. Atingida a franquia, novos enriquecimentos ficam pausados até a renovação da franquia ou a troca para um Plano
-maior. Também pode haver um limite diário de segurança por empresa. O assistente e as automações têm limite diário de
-uso; ao atingi-lo, essas funções ficam pausadas até o dia seguinte. Em todos os casos, as demais funções continuam
-funcionando. O contador de uso fica em "Meu plano".
+maior. Também pode haver um limite diário de segurança por empresa. O assistente, as automações e o assistente de
+atendimento têm limite diário de uso; ao atingi-lo, essas funções ficam pausadas até o dia seguinte. Em todos os casos,
+as demais funções continuam funcionando e o atendimento por e-mail (cláusula 10.2) continua disponível. O contador de
+uso fica em "Meu plano".
 
 9.4. O **Aviso sobre Inteligência Artificial** detalha como a IA é usada e quais dados são enviados aos provedores.
 
-## 10. Disponibilidade, suporte e segurança
+## 10. Disponibilidade, atendimento e segurança
 
 10.1. Trabalhamos para manter a Plataforma disponível de forma contínua, mas não garantimos funcionamento ininterrupto
 ou livre de falhas. Manutenções programadas são avisadas com pelo menos 48 horas de antecedência, de preferência fora
 do horário comercial. Falhas de serviços de terceiros fora do nosso controle (canais de venda, Secretarias da Fazenda,
 prefeituras, bancos, meios de pagamento, provedores de IA e de internet) podem afetar funções que dependem deles.
 
-10.2. **Suporte** por e-mail e WhatsApp, pelos canais da cláusula 16, de segunda a sexta-feira, das 9h às 18h (horário
-de Brasília), exceto feriados nacionais. As metas de primeira resposta de cada Plano estão na cláusula 3.2; no teste, a
-meta é de 1 dia útil. Para incidente crítico (Plataforma fora do ar para o Cliente), a meta é de até 2 horas úteis em
-qualquer Plano. São metas de resposta, não prazos de solução.
+10.2. **Atendimento.**
+a) **Assistente virtual.** Dentro da Plataforma, no ícone "?", o primeiro atendimento pode ser feito por um assistente
+virtual com inteligência artificial, a qualquer hora, dentro do limite diário de uso (cláusula 9.3). Ele se identifica
+como IA na primeira mensagem, responde com base na Ajuda, nestes Termos e na página de preços, pode consultar a
+situação da Conta sem alterar nada e indica o botão para assinar, trocar de Plano, cancelar ou desistir; quem clica é
+o Cliente. O assistente não cancela, não reembolsa, não altera nem apaga dados e não concede desconto, brinde, prazo
+ou exceção a estes Termos. Cancelar e desistir nunca dependem do assistente (cláusula 6). Se o assistente não estiver
+disponível, o ícone "?" mostra os artigos da Ajuda e o e-mail do atendimento.
+b) **Falar com uma pessoa.** O Cliente pode pedir para falar com uma pessoa a qualquer momento, pelo botão "Falar com
+uma pessoa", sempre visível na conversa (que segue junto), ou pelo e-mail da cláusula 16.2. O atendimento por pessoa é
+feito **por e-mail**, de segunda a sexta-feira, das 9h às 18h (horário de Brasília), exceto feriados nacionais. A meta
+de primeira resposta de uma pessoa é de **1 dia útil**, em todos os Planos e no teste. É meta de resposta, não prazo de
+solução.
+c) **Incidente crítico** (Plataforma fora do ar para o Cliente): avisamos os Clientes afetados, na Plataforma ou por
+e-mail, em até 2 horas úteis da ciência, e informamos a normalização pelo mesmo meio.
+d) **Registro.** Cada conversa com o assistente e cada pedido por e-mail recebem um número de protocolo e ficam
+registrados por 2 anos, conforme a Política de Privacidade. O Cliente pode pedir cópia pelo e-mail da cláusula 16.2. As
+conversas não são usadas para treinar modelos de IA.
+e) **Valor das respostas.** As respostas do assistente sobre preço, Plano, teste, cancelamento e reembolso seguem estes
+Termos. Se uma resposta divergir destes Termos sobre regra prevista aqui, vale o que for mais favorável ao Cliente. Se o
+assistente, por erro, informar desconto, brinde ou exceção que não pode conceder (alínea a), a Reobote corrige a
+informação e, se o Cliente tiver contratado com base nela, ele pode cancelar e receber de volta o valor pago. Não
+obriga a Reobote a resposta obtida por manipulação deliberada do assistente, como instruções para que ele ignore as
+suas regras (Política de Uso Aceitável, 1.7).
 
 10.3. **Segurança.** Adotamos medidas técnicas e administrativas compatíveis com o serviço, entre elas: separação dos
 dados de cada empresa, conexão cifrada (HTTPS), senhas guardadas de forma irreversível, certificados e credenciais
@@ -322,8 +349,9 @@ fora do servidor principal e acesso interno restrito a quem precisa. Nenhum sist
 se ocorrer um incidente com dados pessoais, seguiremos o Anexo I e a regulamentação da Autoridade Nacional de Proteção
 de Dados (ANPD).
 
-10.4. Só acessamos os dados de uma Conta quando é necessário para atender um pedido de suporte, corrigir uma falha,
-investigar um incidente de segurança ou abuso, ou cumprir obrigação legal.
+10.4. Só acessamos os dados de uma Conta quando é necessário para atender um pedido de atendimento, corrigir uma falha,
+investigar um incidente de segurança ou abuso, ou cumprir obrigação legal. A consulta automática do assistente de
+atendimento à situação da Conta se limita ao necessário para responder à pergunta feita.
 
 ## 11. Dados do Cliente: propriedade, exportação e exclusão
 
@@ -333,7 +361,7 @@ prestar o serviço, conforme o Anexo I.
 11.2. **Exportação.** O Cliente pode, a qualquer momento, inclusive durante o período somente consulta, exportar
 produtos e contatos (clientes, fornecedores e demais contatos) por planilha e baixar o XML de cada nota fiscal
 registrada na Plataforma. Os demais Dados do Cliente são entregues pela Reobote **a pedido**, em formato aberto
-(planilha CSV e arquivos XML), em até 15 dias do pedido feito pelos canais da cláusula 16.
+(planilha CSV e arquivos XML), em até 15 dias do pedido feito por e-mail ao atendimento (cláusula 16.2).
 
 11.3. **Somente consulta e exclusão.** Depois do fim do teste sem assinatura, do cancelamento, da desistência ou do
 encerramento previsto na cláusula 5.4, a Conta fica em somente consulta por **90 dias**. Ao fim desse prazo, depois de
@@ -384,9 +412,9 @@ pela Reobote ou outra hipótese em que a lei não admita limitação.
 ## 14. Dados pessoais
 
 14.1. O tratamento de dados pessoais segue a **Política de Privacidade** quando a Reobote é controladora (dados da
-Conta, do aceite, de acesso, de cobrança, de atendimento, de comunicação comercial e da consulta pública do CNPJ e do
-quadro de sócios) e o **Anexo I — Acordo de Tratamento de Dados Pessoais** quando a Reobote é operadora (Dados do
-Cliente). O Anexo I faz parte destes Termos.
+Conta, do aceite, de acesso, de cobrança, de atendimento, inclusive as conversas com o assistente de atendimento, de
+comunicação comercial e da consulta pública do CNPJ e do quadro de sócios) e o **Anexo I — Acordo de Tratamento de
+Dados Pessoais** quando a Reobote é operadora (Dados do Cliente). O Anexo I faz parte destes Termos.
 
 14.2. Antes do Vínculo da empresa, o Titular da conta é o controlador dos dados pessoais que inserir. No Vínculo, a
 empresa assume essa posição (cláusula 2.2).
@@ -398,16 +426,20 @@ serão avisadas ao Administrador por e-mail e na Plataforma com **30 dias** de a
 primeiro acesso depois da vigência. Quem não concordar pode cancelar sem multa antes da vigência. Contas criadas sob uma
 versão mantêm o prazo de teste prometido nela.
 
-15.2. As versões anteriores ficam disponíveis mediante pedido pelos canais da cláusula 16.
+15.2. As versões anteriores ficam disponíveis mediante pedido pelo e-mail da cláusula 16.2.
 
 ## 16. Comunicações e contato
 
 16.1. Comunicações oficiais são feitas pelo e-mail do Administrador e dentro da Plataforma.
 
 16.2. **Canais de atendimento:**
-- E-mail: **comercial@reobote.dev.br**
-- WhatsApp: **(11) 94116-6964**, de segunda a sexta-feira, das 9h às 18h (horário de Brasília)
-- Endereço: Av. Marcondes de Brito, 1250, sala 2, Chácara Seis de Outubro, São Paulo/SP, CEP 03509-000
+- E-mail: **suporte@reobotenexo.com.br**. Uma pessoa responde de segunda a sexta-feira, das 9h às 18h (horário de Brasília),
+  exceto feriados nacionais, em até 1 dia útil.
+- Dentro da Plataforma, para quem tem Conta: assistente virtual de atendimento, no ícone "?", com o botão "Falar com
+  uma pessoa" (cláusula 10.2).
+- Endereço: Av. Marcondes de Brito, 1250, sala 2, Chácara Seis de Outubro, São Paulo/SP, CEP 03509-000.
+
+A Reobote não faz atendimento por WhatsApp nem por telefone.
 
 ## 17. Disposições gerais
 
@@ -440,7 +472,8 @@ venda e aprovações de publicação feitas na Plataforma; e os pedidos escritos
 fornecedores, funcionários e usuários do Cliente. Dados: identificação e contato (nome, CPF ou CNPJ, e-mail, telefone,
 endereço), pedidos, compras, documentos fiscais e interações registradas na Plataforma. A Plataforma **não foi feita
 para dados pessoais sensíveis** (LGPD, art. 5º, II), e o Cliente não deve inseri-los. O Enriquecimento de produtos
-trata dados de produtos, e não dados de compradores.
+trata dados de produtos, e não dados de compradores. O assistente de atendimento consulta a situação da Conta (Plano,
+teste, assinatura e uso dos limites), e não os dados de clientes ou compradores do Cliente.
 
 **I.3. Deveres da Reobote como operadora:**
 a) tratar os dados apenas conforme as instruções do Cliente e avisá-lo se considerar uma instrução ilegal;
@@ -462,10 +495,10 @@ h) disponibilizar informações razoáveis para demonstrar o cumprimento deste A
 | Suboperador | Serviço | Local do tratamento |
 |---|---|---|
 | Hostinger | Hospedagem do servidor da Plataforma | Conforme a região do servidor contratado |
-| Cloudflare | Rede, proteção contra ataques e robôs, entrega e armazenamento das cópias de segurança cifradas | Global, inclusive EUA |
+| Cloudflare | Rede, proteção contra ataques e robôs, entrega, armazenamento das cópias de segurança cifradas e recebimento do e-mail do atendimento | Global, inclusive EUA |
 | Brevo | Envio de e-mails da Plataforma | União Europeia |
-| HostGator | Caixas de e-mail do atendimento | EUA e Brasil |
-| Anthropic | Modelos de inteligência artificial | EUA |
+| Google | Caixa de e-mail do atendimento | Global, inclusive EUA |
+| Anthropic | Modelos de inteligência artificial, inclusive do assistente de atendimento | EUA |
 | OpenAI | Modelos de inteligência artificial (provedor alternativo) | EUA |
 | Focus NFe | Emissão e transmissão de documentos fiscais, somente quando essa função for liberada ao Cliente | Brasil |
 
@@ -487,5 +520,5 @@ LGPD ou as instruções lícitas do Cliente.
 
 **I.7. Prazo.** Este Anexo vigora enquanto a Reobote tratar Dados do Cliente.
 
-**I.8. Versão assinada.** O Cliente que precisar deste Anexo em documento assinado separadamente pode pedi-lo pelos
-canais da cláusula 16 dos Termos. O conteúdo será o deste Anexo.
+**I.8. Versão assinada.** O Cliente que precisar deste Anexo em documento assinado separadamente pode pedi-lo pelo
+e-mail da cláusula 16.2 dos Termos. O conteúdo será o deste Anexo.

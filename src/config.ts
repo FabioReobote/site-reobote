@@ -80,7 +80,7 @@ export const CONDICAO_LANCAMENTO_VIGENTE =
 // atualiza a Política (seção 3) e a versão abaixo muda junto.
 export type CategoriaCookie = "medicao" | "publicidade";
 export const COOKIES_OPCIONAIS: CategoriaCookie[] = [];
-export const COOKIES_POLITICA_VERSAO = "1.2";
+export const COOKIES_POLITICA_VERSAO = "1.2.1";
 // A escolha vale por no máximo 12 meses; depois o aviso aparece de novo.
 export const COOKIES_VALIDADE_MESES = 12;
 

@@ -1,6 +1,6 @@
 # Política de Privacidade do Reobote Nexo
 
-**Versão 1.2 — vigente a partir da publicação**
+**Versão 1.2.1 — vigente a partir da publicação**
 
 Esta Política explica como tratamos os dados pessoais pelos quais somos **controladores**: os de quem visita o site,
 fala com a gente, cria conta, vincula uma empresa, contrata, paga e usa o Reobote Nexo, e os dados públicos dos sócios
@@ -15,8 +15,10 @@ Outubro, São Paulo/SP, CEP 03509-000 ("Reobote", "nós"), oferece o site reobot
 nuvem Reobote Nexo, em app.reobotenexo.com.br.
 
 **Canal de comunicação com titulares de dados (LGPD):**
-- E-mail: **comercial@reobote.dev.br** (use o assunto "Privacidade")
-- WhatsApp: **(11) 94116-6964**, de segunda a sexta-feira, das 9h às 18h (horário de Brasília)
+- E-mail: **suporte@reobotenexo.com.br** (use o assunto "Privacidade"). Uma pessoa responde de segunda a sexta-feira, das 9h às
+  18h (horário de Brasília), exceto feriados nacionais.
+- Dentro do sistema, você também pode fazer o pedido ao assistente de atendimento (ícone "?"). Ele não decide pedidos
+  sobre dados pessoais: registra o pedido e o passa a uma pessoa.
 
 Neste documento, chamamos esses contatos de "nosso canal de privacidade".
 
@@ -24,8 +26,8 @@ Neste documento, chamamos esses contatos de "nosso canal de privacidade".
 
 | Situação | Nosso papel | Documento |
 |---|---|---|
-| Você visita o site ou fala com a gente por WhatsApp ou e-mail | Controladora | Esta Política |
-| Você cria conta, vincula uma empresa, contrata, paga, recebe atendimento ou usa o sistema como usuário | Controladora dos dados de conta, aceite, acesso, cobrança e atendimento | Esta Política |
+| Você visita o site ou nos escreve por e-mail | Controladora | Esta Política |
+| Você cria conta, vincula uma empresa, contrata, paga, recebe atendimento (inclusive do assistente virtual de IA) ou usa o sistema como usuário | Controladora dos dados de conta, aceite, acesso, cobrança e atendimento | Esta Política |
 | Você é sócio ou administrador de uma empresa cujo CNPJ foi informado no sistema | Controladora dos dados públicos do quadro de sócios consultados para validar a empresa | Esta Política |
 | Dados que uma empresa cliente (ou a pessoa titular da conta, antes de vincular a empresa) insere no sistema: clientes, compradores, pedidos, documentos fiscais | **Operadora**: quem decide é a empresa cliente | Anexo I dos Termos de Uso |
 
@@ -36,27 +38,29 @@ guardou, fale com ela. Se nos procurar, encaminharemos o seu pedido a ela.
 
 | Dados | Para quê | Base legal (LGPD, art. 7º) | Por quanto tempo |
 |---|---|---|---|
-| **Conta:** nome, e-mail, senha (guardada de forma irreversível) e a resposta a "Onde você vende hoje?" | Criar e administrar a conta, confirmar o e-mail, autenticar o acesso (inclusive a verificação em duas etapas) e montar os primeiros passos do sistema | Execução de contrato e procedimentos preliminares (V) | Enquanto a conta existir e, depois, pelo prazo de prescrição aplicável para defesa em processos (VI) |
-| **WhatsApp** (opcional) | Atendimento e, só se você marcar a autorização no cadastro, uma mensagem de ajuda para usar o teste. **Não enviamos ofertas por WhatsApp** | Execução de contrato e procedimentos preliminares (V); para a mensagem de ajuda, consentimento (I), que você pode retirar a qualquer momento | Enquanto a conta existir ou até você retirar a autorização ou pedir a exclusão |
+| **Conta:** nome, e-mail, senha (guardada de forma irreversível) e, se você responder, "Onde você vende hoje?" (opcional) | Criar e administrar a conta, confirmar o e-mail, autenticar o acesso (inclusive a verificação em duas etapas) e, se você respondeu à pergunta opcional, montar os primeiros passos do sistema | Execução de contrato e procedimentos preliminares (V) | Enquanto a conta existir e, depois, pelo prazo de prescrição aplicável para defesa em processos (VI) |
 | Cadastro iniciado e não confirmado | Concluir o cadastro e evitar contas repetidas | Procedimentos preliminares (V) e legítimo interesse (IX) | Até 6 meses |
 | **Empresa:** CNPJ, razão social, nome fantasia, endereço, atividade, situação cadastral e regime tributário, obtidos na consulta pública ao CNPJ | Preencher o cadastro, validar que a empresa está ativa, emitir a nota fiscal da assinatura e evitar mais de um teste por empresa | Execução de contrato (V) e obrigação legal (II) | Enquanto a conta existir e, depois, pelo prazo de prescrição e o prazo fiscal aplicáveis |
 | **Quadro de sócios e administradores** da empresa informada (nomes e qualificação, como constam na base pública da Receita Federal) e o resultado da conferência com o nome de quem vinculou a empresa ("verificado" ou "poderes declarados") | Conferir os poderes de quem contrata em nome da empresa e prevenir fraudes | Legítimo interesse (IX) e prevenção à fraude, com dados de acesso público tratados de acordo com a finalidade da sua publicação (§§ 3º e 7º) | Enquanto a empresa estiver vinculada e, depois, pelo prazo de prescrição aplicável (VI) |
 | Registro do aceite dos termos em cada etapa (versão e hash do texto, data e hora, usuário, empresa e dados técnicos da conexão) | Comprovar a contratação | Exercício regular de direitos (VI) | Enquanto houver prazo de prescrição aplicável, no mínimo 5 anos |
 | Endereço IP e porta, data e hora de acesso ao sistema e registros de segurança | Segurança, prevenção a fraudes e cumprimento do Marco Civil da Internet | Obrigação legal (II), art. 15 da Lei 12.965/2014, e legítimo interesse (IX) para segurança | No mínimo 6 meses; até 12 meses para segurança |
 | IP, verificação anti-robô, tentativas de cadastro e de código de acesso e domínio do e-mail | Limitar tentativas, bloquear robôs, e-mails descartáveis e contas em série | Legítimo interesse (IX) | Pelo tempo necessário ao controle e nos registros acima |
-| Origem do cadastro (parâmetros do link de acesso, como campanha e página de origem, quando presentes) | Saber quais canais de divulgação trazem cadastros | Legítimo interesse (IX) | Até 12 meses, ou de forma agregada |
+| Origem do cadastro: página ou botão de onde você veio e os parâmetros de campanha do link (UTM: origem, meio, campanha, termo e conteúdo), quando presentes. Ficam gravados junto com a sua conta | Medir de quais canais de divulgação vêm os clientes | Legítimo interesse (IX) | Até 12 meses depois do cadastro; depois, só em números agregados, sem ligação com a conta |
 | Plano, pagamentos, situação da assinatura, desistências e notas fiscais da assinatura | Cobrança, reembolso, emissão da nota fiscal da assinatura e contabilidade | Execução de contrato (V) e obrigação legal (II) | 5 anos ou o prazo fiscal aplicável |
 | Dados do cartão | Pagamento da assinatura. **São informados diretamente na página do Mercado Pago; não recebemos nem guardamos o número do cartão nem o código de segurança.** O cartão pode ser de pessoa diferente da empresa contratante | Execução de contrato (V) | Conforme a política do Mercado Pago |
-| Mensagens de atendimento (e-mail e WhatsApp) e registros de sessões de implantação | Atender, resolver problemas e melhorar o atendimento | Execução de contrato e procedimentos preliminares (V) | Até 2 anos após o último atendimento |
-| Nome, telefone ou e-mail e informações sobre a sua empresa enviados quando você fala com a gente antes de criar conta | Responder a você e apresentar o sistema | Procedimentos preliminares a pedido do titular (V) | Até 12 meses após o último contato ou até você pedir a exclusão |
-| E-mails de orientação durante o teste (boas-vindas, primeiros passos, lembretes de fim do teste) e e-mails sobre o uso e a cobrança (aviso antes da 1ª cobrança, recusa, cancelamento, desistência, avisos de segurança e de exclusão) | Executar o contrato e informar o que é necessário | Execução de contrato e procedimentos preliminares (V) | Enquanto a conta existir |
+| **Mensagens de atendimento** (e-mail e chat, inclusive conversas com o assistente virtual de IA), com o número de protocolo, e a situação da conta que o assistente consulta para responder (plano, teste, assinatura e uso dos limites) | Atender, resolver problemas, passar a conversa a uma pessoa quando você pedir, comprovar o que foi informado e melhorar os artigos da Ajuda. **As conversas não são usadas para treinar modelos de IA** | Execução de contrato e procedimentos preliminares (V); exercício regular de direitos (VI) para a comprovação; legítimo interesse (IX) para melhorar a Ajuda | Até 2 anos após o último atendimento |
+| Mensagens enviadas ao número de WhatsApp que a Reobote divulgava antes | Enviar uma resposta automática que indica a Ajuda e o e-mail do atendimento. **Não há atendimento por WhatsApp** | Procedimentos preliminares a pedido do titular (V) | Até 12 meses após a última mensagem |
+| Nome, e-mail e informações sobre a sua empresa enviados quando você nos escreve antes de criar conta | Responder a você e apresentar o sistema | Procedimentos preliminares a pedido do titular (V) | Até 12 meses após o último contato ou até você pedir a exclusão |
+| E-mails do teste (boas-vindas e lembretes de fim do teste: quando faltam 5 dias, quando falta 1 dia e quando o teste acaba) e e-mails sobre o uso e a cobrança (aviso antes da 1ª cobrança, recusa, cancelamento, desistência, avisos de segurança e de exclusão) | Executar o contrato e informar o que é necessário | Execução de contrato e procedimentos preliminares (V) | Enquanto a conta existir |
 | E-mail para novidades e ofertas da Reobote, inclusive depois do fim do teste | Comunicação comercial própria | Legítimo interesse (IX) para quem criou conta, ou consentimento (I) para os demais, sempre com descadastro simples em cada mensagem | Até o descadastro |
 | Registros técnicos de uso e de erros do sistema e registro das aprovações de conteúdo feitas por cada usuário | Manter, corrigir e melhorar o produto; comprovar quem aprovou cada publicação | Legítimo interesse (IX) e exercício regular de direitos (VI) | Registros técnicos: até 12 meses, ou de forma anonimizada. Registro de aprovações: enquanto a conta existir e pelo prazo de prescrição |
 
-**O que não fazemos.** Não tratamos dados sensíveis de propósito. Não tomamos decisões exclusivamente automatizadas que
-afetem seus interesses (LGPD, art. 20): quando a conferência com o quadro de sócios não encontra o seu nome, você pode
-seguir com uma declaração, e qualquer bloqueio por suspeita de fraude pode ser revisto pelo nosso canal de
-privacidade. Não vendemos dados pessoais. O serviço é destinado a uso empresarial e não se dirige a menores de 18 anos.
+**O que não fazemos.** Não tratamos dados sensíveis de propósito; não escreva senhas, números de cartão nem dados de
+outras pessoas nas mensagens de atendimento. Não tomamos decisões exclusivamente automatizadas que afetem seus
+interesses (LGPD, art. 20): quando a conferência com o quadro de sócios não encontra o seu nome, você pode seguir com
+uma declaração, qualquer bloqueio por suspeita de fraude pode ser revisto pelo nosso canal de privacidade, e o
+assistente de atendimento não decide nada sobre você nem sobre a sua conta. Não vendemos dados pessoais. Não enviamos
+mensagens por WhatsApp. O serviço é destinado a uso empresarial e não se dirige a menores de 18 anos.
 
 **Legítimo interesse.** Quando usamos essa base, avaliamos o equilíbrio entre o nosso interesse e os seus direitos e
 expectativas. Você pode se opor pelo nosso canal de privacidade.
@@ -66,11 +70,13 @@ expectativas. Você pode se opor pelo nosso canal de privacidade.
 Compartilhamos somente o necessário com:
 - **Hospedagem e infraestrutura:** Hostinger (servidor) e Cloudflare (rede, proteção contra robôs e ataques, entrega do
   site e do sistema e guarda das cópias de segurança cifradas).
-- **Envio de e-mails:** Brevo (e-mails do sistema) e HostGator (caixas de e-mail do atendimento).
+- **Envio de e-mails:** Brevo (e-mails do sistema); Cloudflare (recebimento do e-mail do atendimento) e Google (caixa de e-mail do atendimento).
 - **Pagamentos:** Mercado Pago.
-- **Atendimento:** WhatsApp (Meta), quando você fala com a gente por esse canal ou autoriza a mensagem de ajuda.
+- **WhatsApp (Meta):** somente as mensagens que você enviar ao número que a Reobote divulgava antes, que recebem
+  resposta automática.
 - **Inteligência artificial:** Anthropic e, como provedor alternativo, OpenAI, somente o conteúdo necessário para gerar a
-  resposta pedida dentro do sistema (veja o Aviso sobre Inteligência Artificial).
+  resposta pedida dentro do sistema e as respostas do assistente de atendimento (a sua mensagem, o histórico da
+  conversa e a situação da conta necessária para responder). Veja o Aviso sobre Inteligência Artificial.
 - **Emissão de notas fiscais:** prefeitura competente, para a nota fiscal da assinatura.
 - **Contador, advogados e auditores** da Reobote, sob dever de sigilo.
 - **Autoridades**, quando houver obrigação legal ou ordem judicial.
@@ -81,7 +87,7 @@ consultada pela BrasilAPI, serviço público e gratuito. Nessa consulta enviamos
 
 ## 5. Transferência internacional
 
-Alguns fornecedores (Cloudflare, Brevo, Meta, Anthropic e OpenAI, entre outros) podem tratar dados fora do Brasil.
+Alguns fornecedores (Cloudflare, Brevo, Google, Meta, Anthropic e OpenAI, entre outros) podem tratar dados fora do Brasil.
 Fazemos essas transferências com base em mecanismo previsto no art. 33 da LGPD, como as cláusulas-padrão contratuais
 aprovadas pela ANPD (Resolução CD/ANPD nº 19/2024).
 
@@ -104,7 +110,8 @@ empresa cliente em até 48 horas, para que ela faça as comunicações que a lei
 - Dados excluídos saem das cópias de segurança cifradas no ciclo de rotação, em até 6 meses, e não são usados para
   nenhuma outra finalidade nesse período.
 - Guardamos depois da exclusão só o que a lei exige ou o necessário para o exercício regular de direitos (LGPD, art.
-  16), como registros de acesso, registros de aceite e documentos fiscais e de cobrança.
+  16), como registros de acesso, registros de aceite, registros de atendimento pelo prazo da seção 3 e documentos
+  fiscais e de cobrança.
 
 ## 8. Seus direitos
 
@@ -115,10 +122,11 @@ possibilidade de não consentir e suas consequências; revogação do consentime
 legítimo interesse; e revisão de decisões tomadas com base em tratamento automatizado.
 
 **Como pedir:** pelo nosso canal de privacidade (seção 1). Podemos pedir informações para confirmar a sua identidade.
-Respondemos em até **15 dias**. Você também pode apresentar reclamação à ANPD (www.gov.br/anpd).
+Respondemos em até **15 dias**, contados do seu e-mail ou do registro do pedido pelo assistente de atendimento. Você
+também pode pedir cópia de uma conversa de atendimento pelo mesmo canal. Você pode apresentar reclamação à ANPD
+(www.gov.br/anpd).
 
-Para retirar a autorização de mensagem por WhatsApp, responda "parar" na própria conversa ou fale com o nosso canal de
-privacidade. Para deixar de receber ofertas por e-mail, use o link de descadastro da mensagem.
+Para deixar de receber ofertas por e-mail, use o link de descadastro da mensagem.
 
 ## 9. Cookies
 

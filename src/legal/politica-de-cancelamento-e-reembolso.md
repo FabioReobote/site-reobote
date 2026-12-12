@@ -1,6 +1,6 @@
 # Teste grátis, assinatura, cancelamento e reembolso
 
-**Versão 1.2 — vigente a partir da publicação**
+**Versão 1.2.1 — vigente a partir da publicação**
 
 Reobote Nexo — REOBOTE SISTEMAS E INTEGRACAO LTDA, CNPJ 58.312.210/0001-03, Av. Marcondes de Brito, 1250, sala 2,
 Chácara Seis de Outubro, São Paulo/SP, CEP 03509-000.
@@ -15,7 +15,7 @@ vale o que for mais favorável a você. Os canais de atendimento estão no fim d
 | Teste grátis | **30 dias, contados da confirmação do seu e-mail**, **sem cartão** e sem CNPJ para começar. Não vira cobrança sozinho. |
 | Como é o teste | Funções do plano Profissional, com limites: até **50 produtos** reescritos pela IA, até **5 usuários** e assistente de IA com limite diário. Sem emissão de nota fiscal. |
 | Um teste por empresa | Cada CNPJ tem um único teste. |
-| Planos | **Essencial: R$ 149 por mês** (150 produtos reescritos pela IA por mês, até 5 usuários). **Profissional: R$ 349 por mês** (400 produtos por mês, até 15 usuários). Você escolhe o plano na tela Assinar. |
+| Planos | **Essencial: R$ 149 por mês** (150 produtos reescritos pela IA por mês, até 5 usuários). **Profissional: R$ 349 por mês** (400 produtos por mês, até 15 usuários). Nos dois, resposta de uma pessoa em até 1 dia útil. Você escolhe o plano na tela Assinar. |
 | Nota fiscal e PDV | Emissão de NF-e, NFC-e e NFS-e e PDV **não fazem parte dos planos** nesta versão. |
 | Para assinar | Informe o CNPJ da empresa (ativo na Receita Federal). Não é preciso certificado digital. |
 | Assinar durante o teste | Os dias grátis que faltam continuam. A 1ª cobrança é no dia seguinte ao fim do teste; a data aparece na tela e no botão, e avisamos por e-mail 3 dias antes. |
@@ -56,20 +56,16 @@ você confirmar, e mandamos um e-mail pelo menos 3 dias antes da cobrança.
 
 2.3. Se cancelar antes dessa data, você não é cobrado.
 
-## 3. Condição de lançamento
+## 3. Condição de lançamento: preço sem reajuste por 24 meses
 
 Vale para quem **criar a conta de teste até 31/03/2027** e assinar qualquer plano, mesmo que a assinatura aconteça
-depois dessa data, dentro do próprio teste. Você ganha:
-- uma **sessão de implantação de 30 minutos**, por vídeo, com quem faz o sistema, agendada por ordem de pedido (até 6
-  por semana; se a semana estiver completa, a sessão vai para a semana seguinte). No plano Profissional, é a mesma
-  sessão que o plano já inclui, e não uma segunda; e
-- **preço sem reajuste por 24 meses**: você paga o preço de tabela do plano vigente na data da assinatura, sem
-  reajuste, por 24 meses contados da primeira cobrança, enquanto a assinatura continuar ativa. Se trocar de plano, a
-  garantia continua, aplicada ao preço de tabela do novo plano vigente na data da sua assinatura.
+depois dessa data, dentro do próprio teste. Você paga o preço de tabela do plano vigente na data da assinatura, **sem
+reajuste, por 24 meses** contados da primeira cobrança, enquanto a assinatura continuar ativa. Se trocar de plano, a
+garantia continua, aplicada ao preço de tabela do novo plano vigente na data da sua assinatura.
 
 A garantia de preço termina se a assinatura for cancelada e o mês pago acabar, ou se a conta ficar só para consulta
-por falta de pagamento por mais de 30 dias. A condição não é desconto, não inclui a implantação assistida, não se
-acumula com outras ofertas e a data não será prorrogada.
+por falta de pagamento por mais de 30 dias. A condição não é desconto, não inclui sessão de implantação, treinamento
+nem qualquer outro serviço, não se acumula com outras ofertas e a data não será prorrogada.
 
 ## 4. Assinatura e cobrança
 
@@ -92,8 +88,10 @@ cobrança autorizada por serviço já prestado pode levar à suspensão da conta
 5.1. Em **Meu plano > Cancelar assinatura**. Não pedimos ligação, conversa com vendedor nem justificativa (se quiser,
 conte o motivo).
 
-5.2. Você também pode pedir o cancelamento pelo e-mail ou pelo WhatsApp do atendimento, a partir do e-mail do
-administrador da conta. Confirmamos em até 1 dia útil.
+5.2. Você também pode pedir o cancelamento por e-mail ao atendimento, a partir do e-mail do administrador da conta.
+Confirmamos em até 1 dia útil. O assistente virtual do sistema indica o botão e, se você pedir, registra o pedido para
+uma pessoa confirmar em até 1 dia útil. Por e-mail ou pelo assistente, o cancelamento vale a partir da data em que o
+pedido foi registrado, mesmo que a confirmação chegue depois. Falar com o assistente nunca é obrigatório para cancelar.
 
 5.3. Depois do cancelamento, não há novas cobranças. O acesso completo continua até o fim do mês já pago (ou até o fim
 do teste, se você cancelar antes da primeira cobrança); depois, a conta fica só para consulta por 90 dias.
@@ -102,23 +100,19 @@ do teste, se você cancelar antes da primeira cobrança); depois, a conta fica s
 
 6.1. **Primeira contratação paga:** você pode desistir em até 7 dias corridos do primeiro pagamento aprovado e recebe
 **todo o valor** de volta, no mesmo cartão. Vale para todas as empresas, mesmo depois do teste. Use o botão **"Desistir
-e receber reembolso"** em Meu plano ou peça pelo atendimento.
+e receber reembolso"** em Meu plano ou peça por e-mail ao atendimento. O pedido feito por e-mail ou registrado pelo
+assistente dentro dos 7 dias vale, mesmo que a confirmação chegue depois.
 
 6.2. Mandamos a confirmação por e-mail na hora e pedimos o estorno ao Mercado Pago imediatamente, no máximo em 2 dias
 úteis do seu pedido. O prazo para o crédito aparecer na fatura depende do emissor do cartão (normalmente 1 ou 2
 faturas).
 
-6.3. Depois da desistência, a conta fica só para consulta por 90 dias (item 8). A implantação assistida ligada à
-assinatura é cancelada sem multa, com devolução do valor das sessões ainda não realizadas.
+6.3. Depois da desistência, a conta fica só para consulta por 90 dias (item 8).
 
 6.4. Depois dos 7 dias, não há devolução do mês já iniciado.
 
 6.5. **Falha nossa:** se retirarmos uma função essencial do seu plano ou uma falha nossa impedir o uso do sistema, você
 pode cancelar e receber o valor proporcional ao período pago e não usado.
-
-6.6. **Implantação assistida e outros serviços avulsos:** são opcionais e contratados à parte. Você pode desistir em até
-7 dias do pagamento e receber todo o valor de volta se nenhuma sessão tiver sido realizada. Depois que o serviço
-começa, devolvemos o valor das sessões ainda não realizadas, se você desistir.
 
 ## 7. Troca de plano e reajuste
 
@@ -145,5 +139,8 @@ cópias de segurança cifradas, saem no ciclo de rotação, em até 6 meses. Gua
 
 ## Atendimento
 
-E-mail **comercial@reobote.dev.br** · WhatsApp **(11) 94116-6964**, de segunda a sexta-feira, das 9h às 18h (horário de
-Brasília).
+- **No sistema:** assistente virtual com IA, no ícone "?", com o botão "Falar com uma pessoa".
+- **Por e-mail:** **suporte@reobotenexo.com.br**. Uma pessoa responde de segunda a sexta-feira, das 9h às 18h (horário de
+  Brasília), exceto feriados nacionais, em até 1 dia útil.
+
+Não há atendimento por WhatsApp nem por telefone.
