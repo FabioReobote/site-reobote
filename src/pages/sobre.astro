@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import Clientes from "../components/Clientes.astro";
-import { EMPRESA, EMAIL, DESCRITOR, PRODUTO } from "../config";
+import { EMPRESA, EMAIL, EMAIL_SUPORTE, DESCRITOR, PRODUTO } from "../config";
 ---
 <Base titulo="Sobre a Reobote" descricao="A Reobote é uma empresa de São Paulo que faz o Reobote Nexo, sistema de gestão com IA, e projetos sob medida de integração e dados para o varejo.">
   <Introducao trilha={[{ href: "", rotulo: "Sobre" }]} titulo="Sobre a Reobote" texto={`A Reobote é uma empresa de São Paulo que faz o ${PRODUTO}, ${DESCRITOR.toLowerCase()}, e projetos sob medida de integração e dados para o varejo.`} />
@@ -23,7 +23,7 @@ import { EMPRESA, EMAIL, DESCRITOR, PRODUTO } from "../config";
         <div><dt class="text-slate-500">Razão social</dt><dd class="font-medium">{EMPRESA.razaoSocial}</dd></div>
         <div><dt class="text-slate-500">CNPJ</dt><dd class="font-medium">{EMPRESA.cnpj}</dd></div>
         <div><dt class="text-slate-500">Endereço</dt><dd class="font-medium">{EMPRESA.endereco}</dd></div>
-        <div><dt class="text-slate-500">E-mail</dt><dd><a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+        <div><dt class="text-slate-500">E-mail</dt><dd><a class="link" href={`mailto:${EMAIL_SUPORTE}`}>{EMAIL_SUPORTE}</a></dd></div>
         <div><dt class="text-slate-500">Horário de atendimento</dt><dd class="font-medium">{EMPRESA.horario}</dd></div>
       </dl>
     </aside>

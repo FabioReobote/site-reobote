@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
-import { EMAIL, PRODUTO } from "../config";
+import { EMAIL, EMAIL_SUPORTE, PRODUTO } from "../config";
 
 const medidas = [
   ["Dados isolados por empresa", "Cada empresa só enxerga os próprios dados. Os usuários de uma empresa não têm acesso aos dados de outra."],
@@ -33,7 +33,7 @@ const medidas = [
       </div>
       <div>
         <h2 class="titulo-secao">Se algo acontecer</h2>
-        <p class="mt-4 text-slate-700">Em caso de incidente de segurança, avisamos a sua empresa em até 48 horas, para que ela possa comunicar a ANPD e os titulares quando a lei exigir. Para os dados de cadastro e cobrança, pelos quais a Reobote é a controladora, nós mesmos fazemos essa comunicação. Se você encontrar uma falha de segurança, escreva para <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>. Não faça testes ativos sem autorização por escrito (Termos, cláusula 8).</p>
+        <p class="mt-4 text-slate-700">Em caso de incidente de segurança, avisamos a sua empresa em até 48 horas, para que ela possa comunicar a ANPD e os titulares quando a lei exigir. Para os dados de cadastro e cobrança, pelos quais a Reobote é a controladora, nós mesmos fazemos essa comunicação. Se você encontrar uma falha de segurança, escreva para <a class="link" href={`mailto:${EMAIL_SUPORTE}`}>{EMAIL_SUPORTE}</a>. Não faça testes ativos sem autorização por escrito (Termos, cláusula 8).</p>
         <p class="mt-4 text-sm text-slate-600">Não temos certificações de segurança e não oferecemos garantia de disponibilidade (SLA). Os detalhes estão nos <a href="/termos" class="link">Termos de Uso</a>.</p>
       </div>
     </div>

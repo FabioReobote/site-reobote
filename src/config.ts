@@ -44,11 +44,10 @@ export const URL_CADASTRO = `${URL_APP}/cadastro`;
 export const WHATSAPP = "5511941166964";
 export const WHATSAPP_EXIBICAO = "(11) 94116-6964";
 export const EMAIL = "comercial@reobote.dev.br";
-// Canal de privacidade (LGPD). Trocar por privacidade@ quando o endereço existir.
-export const EMAIL_PRIVACIDADE = EMAIL;
-// Canal de pessoa do site: só e-mail (ata do autoatendimento de 11/12/2026, decisão 2). Trocar para
-// "suporte@reobotenexo.com.br" quando essa caixa existir e chegar ao dono da empresa (hoje o domínio não recebe e-mail).
-export const EMAIL_SUPORTE = EMAIL;
+// Atendimento e canal de privacidade (LGPD): suporte@reobotenexo.com.br, testado em 12/12/2026 (Email Routing da
+// Cloudflare para a caixa do dono da empresa). É o endereço dos textos legais 1.2.1 (Privacidade 1: assunto "Privacidade").
+export const EMAIL_SUPORTE = "suporte@reobotenexo.com.br";
+export const EMAIL_PRIVACIDADE = EMAIL_SUPORTE;
 
 // Marca: empresa "Reobote", produto "Reobote Nexo". Nunca escrever o nome do produto pela metade.
 export const EMPRESA_NOME = "Reobote";

@@ -7,7 +7,7 @@ import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Check from "../components/Check.astro";
 import Faq from "../components/Faq.astro";
 import {
-  CADASTRO_ABERTO, AVISO_ABERTURA, EMPRESA, EMAIL, TESTE_DIAS, TESTE_ENRIQUECIMENTOS, UNIDADE_IA,
+  CADASTRO_ABERTO, AVISO_ABERTURA, EMPRESA, EMAIL, EMAIL_SUPORTE, TESTE_DIAS, TESTE_ENRIQUECIMENTOS, UNIDADE_IA,
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
@@ -41,7 +41,7 @@ const regras = [
   {
     titulo: "Cancelamento e desistência",
     itens: [
-      `Você cancela pela tela “Meu plano” (ou pelo e-mail ${EMAIL}), sem multa e sem fidelidade.`,
+      `Você cancela pela tela “Meu plano” (ou pelo e-mail ${EMAIL_SUPORTE}), sem multa e sem fidelidade.`,
       "O acesso completo continua até o fim do mês já pago.",
       "Na primeira contratação paga, você pode desistir em até 7 dias corridos do primeiro pagamento e recebe o valor integral de volta.",
       "Depois dos 7 dias, não há reembolso do mês já iniciado.",
