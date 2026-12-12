@@ -1,7 +1,7 @@
 // Perguntas sobre o teste grátis, usadas na home e em /ajuda.
 // Nota fiscal de venda e caixa de loja física ficam fora daqui enquanto FISCAL_NO_AR = false.
 import {
-  SHOPIFY_NO_AR, CADASTRO_ABERTO, TESTE_DIAS, TESTE_ENRIQUECIMENTOS,
+  SHOPIFY_NO_AR, CADASTRO_ABERTO, TESTE_DIAS, TESTE_ENRIQUECIMENTOS, CANAIS_LIBERADOS, UNIDADE_IA,
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
 import { produtosIaPorPlano } from "./planos";
@@ -10,11 +10,11 @@ export type Pergunta = { p: string; r: string };
 
 export const faqCnpj: Pergunta = {
   p: "Preciso de CNPJ para testar?",
-  r: `Não para criar a conta e testar a IA: você entra com nome, e-mail e senha. Para conectar ${SHOPIFY_NO_AR ? "Nuvemshop, Shopify ou Mercado Livre" : "Nuvemshop ou Mercado Livre"} e enviar os textos aos canais, informe o CNPJ da empresa em “Meu plano”. O CNPJ também é pedido para assinar.`,
+  r: `Não para criar a conta e testar a IA: você entra com nome, e-mail e senha. Para conectar ${SHOPIFY_NO_AR ? "Nuvemshop, Shopify ou Mercado Livre" : "Nuvemshop ou Mercado Livre"} e enviar os textos aos canais${CANAIS_LIBERADOS ? "" : " (conexão em liberação)"}, informe o CNPJ da empresa em “Meu plano”. O CNPJ também é pedido para assinar.`,
 };
 export const faqFranquia: Pergunta = {
   p: "Quantos produtos a IA reescreve?",
-  r: `Até ${produtosIaPorPlano()}. No teste, até ${TESTE_ENRIQUECIMENTOS} produtos. O sistema mostra quanto você já usou em “Meu plano”.`,
+  r: `Até ${produtosIaPorPlano()}. No teste, até ${TESTE_ENRIQUECIMENTOS} ${UNIDADE_IA}. O sistema mostra quanto você já usou em “Meu plano”.`,
 };
 export const faqIaFonte: Pergunta = {
   p: "De onde a IA tira as informações? E se errar?",
@@ -31,7 +31,7 @@ export const faqDuracao: Pergunta = {
 };
 export const faqNoTeste: Pergunta = {
   p: "O que posso fazer no teste?",
-  r: `Você usa o plano Profissional: a IA reescreve até ${TESTE_ENRIQUECIMENTOS} produtos, com até 5 usuários e o assistente de IA com limite diário. Para conectar sua loja e assinar, informe o CNPJ. Você escolhe o plano só na hora de assinar.`,
+  r: `Você usa o plano Profissional: a IA reescreve até ${TESTE_ENRIQUECIMENTOS} ${UNIDADE_IA}, com até 5 usuários e o assistente de IA com limite diário. Para conectar sua loja e assinar, informe o CNPJ. Você escolhe o plano só na hora de assinar.`,
 };
 export const faqMaisProdutos: Pergunta = {
   p: "E se eu usar todos os produtos da IA antes de acabar o teste?",

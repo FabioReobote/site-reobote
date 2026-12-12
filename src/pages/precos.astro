@@ -7,7 +7,7 @@ import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Check from "../components/Check.astro";
 import Faq from "../components/Faq.astro";
 import {
-  CADASTRO_ABERTO, AVISO_ABERTURA, EMPRESA, EMAIL, TESTE_DIAS, TESTE_ENRIQUECIMENTOS,
+  CADASTRO_ABERTO, AVISO_ABERTURA, EMPRESA, EMAIL, TESTE_DIAS, TESTE_ENRIQUECIMENTOS, UNIDADE_IA,
   CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
 } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
@@ -20,7 +20,7 @@ const valor = (l: { chave?: string; todos?: Celula }, p: (typeof PLANOS)[number]
 const comoFuncionaTeste = [
   `${TESTE_DIAS} dias corridos, contados da confirmação do e-mail, sem cartão e sem CNPJ para criar a conta e testar a IA.`,
   "Você usa o plano Profissional e escolhe o plano só na hora de assinar.",
-  `A IA reescreve até ${TESTE_ENRIQUECIMENTOS} produtos no teste. Assistente de IA incluído, com limite diário.`,
+  `A IA reescreve até ${TESTE_ENRIQUECIMENTOS} ${UNIDADE_IA} no teste. Assistente de IA incluído, com limite diário.`,
   "Para conectar sua loja e assinar, informe o CNPJ da empresa.",
   "Assine durante o teste e os dias grátis que faltam continuam: a primeira cobrança é no dia seguinte ao fim do teste.",
   "Se não assinar, nada é apagado. A conta fica em somente consulta por 90 dias; antes de qualquer exclusão, avisamos por e-mail com pelo menos 15 dias de antecedência.",
@@ -63,7 +63,7 @@ const faq = [
   { p: "Tem plano anual?", r: "Ainda não. No lançamento, só o plano mensal." },
   { p: "Qual a diferença entre o Essencial e o Profissional?", r: `Os recursos são os mesmos. Muda o limite: a IA reescreve até ${produtosIaPorPlano()}; são até 5 usuários no Essencial e até 15 no Profissional. O suporte responde em até 1 dia útil nos dois planos.` },
   { p: "Vocês integram com o meu ERP?", r: 'Sim. A integração com ERPs é um serviço à parte, sob orçamento. Veja a página de <a href="/consultoria">consultoria</a>.' },
-  { p: "A IA tem custo extra?", r: `Não. Cada plano tem uma quantidade de produtos reescritos pela IA por mês (${produtosIaPorPlano()}), e o assistente e as automações de IA estão incluídos, com um limite diário de uso. As automações que não usam IA continuam funcionando mesmo depois do limite.` },
+  { p: "A IA tem custo extra?", r: `Não. Cada plano tem uma quantidade de ${UNIDADE_IA} reescritos pela IA por mês (${produtosIaPorPlano()}), e o assistente e as automações de IA estão incluídos, com um limite diário de uso. As automações que não usam IA continuam funcionando mesmo depois do limite.` },
 ];
 ---
 <Base

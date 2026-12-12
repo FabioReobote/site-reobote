@@ -4,14 +4,14 @@ import Introducao from "../components/Introducao.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
 import Cta from "../components/Cta.astro";
 import MockConteudo from "../components/mockups/MockConteudo.astro";
-import { SHOPIFY_NO_AR } from "../config";
+import { SHOPIFY_NO_AR, CANAIS_LIBERADOS } from "../config";
 import Tela from "../components/Tela.astro";
 
 // Cartões (reavaliação de 10/12/2026). Nota fiscal de venda e caixa voltam com FISCAL_NO_AR.
 const modulos = [
   { href: "/funcionalidades/conteudo-de-produto-com-ia", titulo: "Conteúdo de produto com IA", texto: "A IA pesquisa o produto e escreve título, descrição, ficha técnica e SEO, um texto para cada canal, em um produto ou em centenas. Você aprova." },
   { href: "/funcionalidades/estoque-e-produtos", titulo: "Catálogo e estoque", texto: "Variações, código de barras, NCM, fotos e tabelas de preço. Estoque por local, histórico e custo médio. Planilha com simulação antes de gravar." },
-  { href: "/integracoes", titulo: "Integrações", texto: SHOPIFY_NO_AR ? "Nuvemshop, Shopify e Mercado Livre: preço e estoque sincronizados e os pedidos dentro do sistema." : "Nuvemshop e Mercado Livre: preço e estoque sincronizados e os pedidos dentro do sistema." },
+  { href: "/integracoes", titulo: "Integrações", texto: !CANAIS_LIBERADOS ? "Nuvemshop, Shopify e Mercado Livre: conexão em liberação. Até lá, a IA escreve o texto de cada canal para você copiar." : SHOPIFY_NO_AR ? "Nuvemshop, Shopify e Mercado Livre: preço e estoque sincronizados e os pedidos dentro do sistema." : "Nuvemshop e Mercado Livre: preço e estoque sincronizados e os pedidos dentro do sistema." },
   { href: "/funcionalidades/notas-recebidas", titulo: "Notas de compra recebidas", texto: "A nota emitida contra o seu CNPJ chega sozinha e vira entrada de estoque e conta a pagar com um clique." },
   { href: "/funcionalidades/ia", titulo: "Assistente e alertas", texto: "Sugestões de reposição, produtos parados, respostas para o Mercado Livre, alertas e resumo do negócio." },
   { href: "/trocar-de-sistema", titulo: "Trocar de sistema", texto: "Vindo de outro sistema de gestão ou de planilha? Seus produtos e preços entram por importação. Clientes, por planilha." },

@@ -3,19 +3,30 @@ import PaginaFuncionalidade from "../components/PaginaFuncionalidade.astro";
 import Tela from "../components/Tela.astro";
 import ListaIntegracoes from "../components/ListaIntegracoes.astro";
 import MockCanais from "../components/mockups/MockCanais.astro";
-import { SHOPIFY_NO_AR, ENRIQUECIMENTO_ENVIA } from "../config";
+import { SHOPIFY_NO_AR, ENRIQUECIMENTO_ENVIA, CANAIS_LIBERADOS } from "../config";
+// Ata de 12/12 (condição 9): com CANAIS_LIBERADOS = false, os blocos dos canais dizem "em liberação" e não descrevem a conexão como pronta.
+const emLiberacao = (canal: string, faz: string) => [
+  "Em liberação: a conexão com novas contas ainda não está aberta",
+  `Quando liberar: ${faz}`,
+  `Até lá, a IA escreve o título, a descrição e a ficha técnica, e você copia para ${canal}`,
+];
 // Antiga /funcionalidades/mercado-livre-e-nuvemshop (301 em public/_redirects).
 // Shopify só aparece com SHOPIFY_NO_AR (critério da seção 5 da ata de reavaliação).
 const conteudo = ENRIQUECIMENTO_ENVIA ? "Texto aprovado pela IA enviado ao canal, com o texto anterior guardado" : "Texto escrito pela IA para o canal, pronto para publicar depois da sua aprovação";
 ---
 <PaginaFuncionalidade
-  tituloPagina="Integrações: Shopify, Nuvemshop, VTEX, Mercado Livre, Amazon, Magalu e mais"
-  descricao="ERPs, lojas virtuais e marketplaces no mesmo estoque: Shopify, Nuvemshop, VTEX, Mercado Livre, Amazon, Magalu, TikTok Shop, SHEIN e mais."
+  tituloPagina="Integrações: Shopify, Nuvemshop, VTEX, Mercado Livre e ERPs"
+  descricao="Lojas virtuais, Mercado Livre, pagamentos, marketing e o seu ERP ligados aos mesmos produtos e ao mesmo estoque."
   nome="Integrações"
   titulo="Todos os seus canais no mesmo estoque, com um texto para cada canal."
-  texto="Mantenha preço e estoque sincronizados, receba os pedidos dentro do sistema e use o texto que a IA escreveu para cada canal."
+  texto={CANAIS_LIBERADOS ? "Mantenha preço e estoque sincronizados, receba os pedidos dentro do sistema e use o texto que a IA escreveu para cada canal." : "A conexão com Mercado Livre, Nuvemshop e Shopify está em liberação. Enquanto isso, a IA já escreve o texto de cada canal para você copiar."}
   plano="profissional"
   blocos={[
+    ...(!CANAIS_LIBERADOS ? [
+      { titulo: "Mercado Livre · em liberação", itens: emLiberacao("o anúncio", "publicar ou vincular anúncios, preço e estoque sincronizados, pedidos no sistema e rascunho de resposta às perguntas") },
+      { titulo: "Nuvemshop · em liberação", itens: emLiberacao("a loja", "publicar produtos, preço e estoque sincronizados e pedidos no sistema") },
+      ...(SHOPIFY_NO_AR ? [{ titulo: "Shopify · em liberação", itens: emLiberacao("a loja", "preço e estoque sincronizados e pedidos no sistema") }] : []),
+    ] : [
     { titulo: "Mercado Livre", itens: [
       "Conexão com a sua conta: você entra no Mercado Livre e autoriza o sistema, pela tela de autorização do próprio Mercado Livre",
       "Publicar produtos ou vincular cada anúncio que você já tem ao produto correspondente",
@@ -37,6 +48,7 @@ const conteudo = ENRIQUECIMENTO_ENVIA ? "Texto aprovado pela IA enviado ao canal
       "Pedidos viram pedidos de venda no sistema",
       conteudo,
     ]}] : []),
+    ]),
     { titulo: "Antes de conectar", itens: [
       "Para conectar um canal, informe o CNPJ da empresa (leva 1 minuto). Para testar a IA, não precisa",
     ]},
@@ -49,5 +61,5 @@ const conteudo = ENRIQUECIMENTO_ENVIA ? "Texto aprovado pela IA enviado ao canal
   ]}
 >
   <ListaIntegracoes slot="topo" titulo="Todas as integrações" subtitulo="Seu ERP, lojas virtuais, marketplaces, pagamentos e marketing ligados aos mesmos produtos, ao mesmo estoque e aos mesmos pedidos." />
-  <Tela nome="canais" titulo="Pedidos dos canais" alt="Pedidos do Mercado Livre e da Nuvemshop no sistema"><MockCanais /></Tela>
+  {CANAIS_LIBERADOS && <Tela nome="canais" titulo="Pedidos dos canais" alt="Pedidos do Mercado Livre e da Nuvemshop no sistema"><MockCanais /></Tela>}
 </PaginaFuncionalidade>

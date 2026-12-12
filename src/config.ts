@@ -28,6 +28,12 @@ export const SERVICOS_NO_AR = false;
 // Indexação: false = todas as páginas saem com <meta name="robots" content="noindex">.
 // Trocar para true só na abertura.
 export const INDEXAR = false;
+// Convidados de 16 a 18/12 (ATA_2026-12-12_LANCAR_HOJE, condição 9; parecer do CPO). Enquanto a A7 trava Mercado Livre,
+// Shopify e Nuvemshop em produção, o site marca esses canais como "em liberação" e não fala da conexão como pronta.
+export const CANAIS_LIBERADOS = false;
+// Contador da IA por produto (PR #89 do sistema). Sem ele, o sistema conta textos (um por canal) e o site diz "textos de produto".
+export const IA_CONTA_POR_PRODUTO = false;
+export const UNIDADE_IA = IA_CONTA_POR_PRODUTO ? "produtos" : "textos de produto";
 
 // Domínios: site em reobotenexo.com.br, sistema em app.reobotenexo.com.br.
 export const SITE_URL = "https://reobotenexo.com.br";

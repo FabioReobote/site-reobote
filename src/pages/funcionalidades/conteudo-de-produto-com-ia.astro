@@ -3,7 +3,7 @@ import PaginaFuncionalidade from "../../components/PaginaFuncionalidade.astro";
 import Tela from "../../components/Tela.astro";
 import AntesDepoisIa from "../../components/AntesDepoisIa.astro";
 import MockConteudo from "../../components/mockups/MockConteudo.astro";
-import { ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR, TESTE_ENRIQUECIMENTOS } from "../../config";
+import { ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR, TESTE_ENRIQUECIMENTOS, UNIDADE_IA } from "../../config";
 import { produtosIaPorPlano } from "../../data/planos";
 
 const loja = SHOPIFY_NO_AR ? "a sua loja (Nuvemshop ou Shopify)" : "a sua loja na Nuvemshop";
@@ -35,11 +35,11 @@ const loja = SHOPIFY_NO_AR ? "a sua loja (Nuvemshop ou Shopify)" : "a sua loja n
     ]},
     { titulo: "Quanto a IA escreve", itens: [
       `Até ${produtosIaPorPlano()}`,
-      `No teste grátis, até ${TESTE_ENRIQUECIMENTOS} produtos`,
+      `No teste grátis, até ${TESTE_ENRIQUECIMENTOS} ${UNIDADE_IA}`,
       "O uso do mês aparece em “Meu plano”, com aviso quando passar de 80%",
     ]},
   ]}
-  planos="Todos os planos, com o limite de produtos por mês de cada plano."
+  planos="Todos os planos, com o limite mensal de cada plano."
   aindaNao={[
     "Mudar preço ou publicar sem a sua aprovação",
     "Acertar sempre: a IA pode errar, e por isso todo texto passa pela sua revisão",

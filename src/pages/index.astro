@@ -16,7 +16,7 @@ import { TODAS_INTEGRACOES } from "../data/integracoes";
 import type { NomeRecorte } from "../data/recortes";
 import {
   PRODUTO, DESCRITOR, TESTE_DIAS, ENRIQUECIMENTO_ENVIA, SHOPIFY_NO_AR, CADASTRO_ABERTO, OFERTA_DEMO,
-  CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO,
+  CONDICAO_LANCAMENTO_VIGENTE, CONDICAO_LANCAMENTO_ATE_TEXTO, CANAIS_LIBERADOS,
 } from "../config";
 import { softwareApplication, faqPage } from "../data/jsonld";
 import { CASOS } from "../data/casos";
@@ -46,7 +46,8 @@ const bento: { titulo: string; texto: string; apoio?: string; recorte: NomeRecor
   },
   {
     titulo: "Loja virtual e Mercado Livre no mesmo estoque",
-    texto: "Preço e estoque sincronizados com os anúncios. Os pedidos chegam direto no sistema.",
+    texto: CANAIS_LIBERADOS ? "Preço e estoque sincronizados com os anúncios. Os pedidos chegam direto no sistema." : "Preço e estoque sincronizados com os anúncios e os pedidos dentro do sistema.",
+    apoio: CANAIS_LIBERADOS ? undefined : "Conexão em liberação. Até lá, a IA escreve e você copia para o canal.",
     recorte: "pedidos-ml", href: "/integracoes", classe: "md:col-span-3",
   },
   {
@@ -109,6 +110,7 @@ const faq = [
     <div class="container-site py-10 text-center">
       <h2 id="titulo-conecta" class="t-eyebrow !text-slate-500">Conecta com</h2>
       <p class="mt-4 text-lg font-semibold text-tinta sm:text-xl">{CANAIS.join(" · ")}</p>
+      {!CANAIS_LIBERADOS && <p class="mt-1 text-sm text-amber-700">Conexão em liberação. Até lá, a IA escreve o texto e você copia para o canal.</p>}
       <p class="mx-auto mt-3 max-w-3xl text-sm leading-7 text-slate-600">
         {OUTRAS.join(" · ")} ·{" "}
         <a href="/consultoria" class="inline-flex items-center rounded-full bg-marca-suave px-2.5 py-0.5 font-semibold text-marca hover:bg-marca-clara">Integramos com ERPs</a>

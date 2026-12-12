@@ -1,6 +1,6 @@
 ---
 // Grade com todas as integrações (src/data/integracoes.ts). Só nomes em texto: nada de logo de terceiros.
-import { INTEGRACOES, ERP } from "../data/integracoes";
+import { INTEGRACOES, ERP, EM_BREVE, EM_LIBERACAO } from "../data/integracoes";
 interface Props { titulo?: string; subtitulo?: string; id?: string }
 const { titulo = "Integrações", subtitulo, id = "todas-integracoes" } = Astro.props;
 const ICONES: Record<string, string> = {
@@ -36,9 +36,11 @@ const ICONES: Record<string, string> = {
           </div>
         </div>
         <ul class="mt-5 flex flex-wrap gap-2">
-          {g.itens.map((n) => <li class="rounded-lg border border-borda bg-fundo px-3 py-1.5 text-sm font-medium text-slate-700">{n}</li>)}
+          {g.itens.map((n) => <li class="rounded-lg border border-borda bg-fundo px-3 py-1.5 text-sm font-medium text-slate-700">{n}{EM_LIBERACAO.includes(n) && <span class="ml-1.5 text-xs font-normal text-amber-700">em liberação</span>}</li>)}
         </ul>
       </div>
     ))}
   </div>
+  {EM_LIBERACAO.length > 0 && <p class="mt-4 text-sm text-slate-600"><strong class="font-semibold text-tinta">Em liberação:</strong> a conexão com novas contas ainda não está aberta. Até lá, a IA escreve o texto de cada canal e você copia para a loja ou o anúncio.</p>}
+  <p class="mt-2 text-sm text-slate-500">Em breve: {EM_BREVE.join(", ")}.</p>
 </section>

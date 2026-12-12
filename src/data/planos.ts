@@ -11,7 +11,7 @@
 // Outros sistemas de gestão aparecem só como origem de dados na troca de sistema.
 // O `codigo` é o que vai no ?plano= do cadastro (só pré-seleciona o cartão na tela Assinar).
 
-import { CONDICAO_LANCAMENTO_VIGENTE, ENRIQUECIMENTO_ENVIA } from "../config";
+import { CONDICAO_LANCAMENTO_VIGENTE, ENRIQUECIMENTO_ENVIA, UNIDADE_IA, IA_CONTA_POR_PRODUTO } from "../config";
 
 /** Sessão grátis de implantação no Essencial: só pela condição de lançamento. */
 const CONDICAO: boolean | string = CONDICAO_LANCAMENTO_VIGENTE ? "condição de lançamento (até 31/03/2027)" : false;
@@ -47,9 +47,9 @@ export const PLANOS: Plano[] = [
     nome: "Essencial",
     preco: 149,
     produtosIa: 150,
-    paraQuem: "Para a loja que quer reescrever até 150 produtos por mês, com até 5 pessoas.",
+    paraQuem: `Para a loja que quer reescrever até 150 ${UNIDADE_IA} por mês, com até 5 pessoas.`,
     itens: [
-      "A IA reescreve até 150 produtos por mês: título, descrição, ficha técnica e SEO para cada canal, com a sua aprovação",
+      `A IA reescreve até 150 ${UNIDADE_IA} por mês: título, descrição, ficha técnica e SEO para cada canal, com a sua aprovação`,
       "Catálogo e estoque: variações, código de barras, NCM, tabela de preço, estoque por local e planilha",
       `Nuvemshop e Mercado Livre: catálogo, preço e estoque, pedidos e ${conteudoCanais}`,
       "Clientes, pedidos e notas de compra que chegam sozinhas (com CNPJ e certificado A1)",
@@ -67,11 +67,11 @@ export const PLANOS: Plano[] = [
     nome: "Profissional",
     preco: 349,
     produtosIa: 400,
-    paraQuem: "Para a loja com mais produtos e mais gente: 400 por mês e até 15 pessoas.",
+    paraQuem: `Para a loja com mais produtos e mais gente: 400 ${UNIDADE_IA} por mês e até 15 pessoas.`,
     destaque: true,
     itens: [
       "Tudo do Essencial",
-      "A IA reescreve até 400 produtos por mês",
+      `A IA reescreve até 400 ${UNIDADE_IA} por mês`,
       "Limite diário do assistente e das automações de IA em dobro",
       "Até 15 usuários",
     ],
@@ -89,7 +89,7 @@ export const COMPARATIVO: { grupo: string; linhas: { rotulo: string; chave?: str
   {
     grupo: "Limites",
     linhas: [
-      { rotulo: "Produtos reescritos pela IA por mês", chave: "produtosIa" },
+      { rotulo: IA_CONTA_POR_PRODUTO ? "Produtos reescritos pela IA por mês" : "Textos de produto escritos pela IA por mês", chave: "produtosIa" },
       { rotulo: "Usuários", chave: "usuarios" },
       { rotulo: "Uso diário do assistente e das automações", chave: "ia" },
       { rotulo: "Pedidos de venda", todos: "sem limite" },
@@ -137,4 +137,4 @@ export const usuariosPorPlano = () => lista(PLANOS.map((p) => `${p.tabela.usuari
 
 /** Franquia de IA, ex.: "150 produtos por mês no Essencial e 400 no Profissional". */
 export const produtosIaPorPlano = () =>
-  lista(PLANOS.map((p, i) => (i === 0 ? `${fmt(p.produtosIa)} produtos por mês no ${p.nome}` : `${fmt(p.produtosIa)} no ${p.nome}`)));
+  lista(PLANOS.map((p, i) => (i === 0 ? `${fmt(p.produtosIa)} ${UNIDADE_IA} por mês no ${p.nome}` : `${fmt(p.produtosIa)} no ${p.nome}`)));

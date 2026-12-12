@@ -1,4 +1,5 @@
 ---
+import { CANAIS_LIBERADOS } from "../config";
 import Base from "../layouts/Base.astro";
 import Introducao from "../components/Introducao.astro";
 import ChamadaFinal from "../components/ChamadaFinal.astro";
@@ -46,7 +47,7 @@ const faq = [
       <ListaSim class="mt-6 text-slate-700" itens={[
         "<strong>Produtos, sem redigitar:</strong> de alguns sistemas de gestão, o sistema traz direto pela conexão: variações, SKU, código de barras, preço, marca, categoria e fotos (a lista aparece na tela de importação). De outros sistemas, você preenche o nosso modelo de planilha com produtos, variações, códigos e preços; as fotos e o saldo de estoque você lança depois, no sistema",
         "<strong>Clientes e fornecedores:</strong> por planilha, com simulação antes de gravar",
-        "<strong>Nuvemshop e Mercado Livre:</strong> você reconecta suas contas direto no sistema (com o CNPJ da empresa) e vincula cada anúncio ao produto correspondente",
+        "<strong>Nuvemshop e Mercado Livre:</strong> você reconecta suas contas direto no sistema (com o CNPJ da empresa) e vincula cada anúncio ao produto correspondente" + (CANAIS_LIBERADOS ? "" : ". A conexão está em liberação"),
       ]} />
       <h3 class="mt-8 text-lg font-semibold">O que não é trazido</h3>
       <ul class="mt-4 space-y-2 text-slate-700">
